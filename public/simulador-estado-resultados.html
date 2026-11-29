@@ -277,165 +277,168 @@
             <!-- COLUMNA IZQUIERDA: ESTADO DE RESULTADOS INTERACTIVO (7 cols) -->
             <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden print-card">
                 <!-- Encabezado de Tabla -->
-                <div class="bg-slate-900 text-white px-5 sm:px-6 py-4 grid grid-cols-12 items-center text-[11px] font-black uppercase tracking-wider">
-                    <div class="col-span-6 sm:col-span-6">Concepto</div>
-                    <div class="col-span-4 sm:col-span-4 text-right">Valor ($ USD)</div>
-                    <div class="col-span-2 sm:col-span-2 text-right">Margen %</div>
+                <div class="bg-slate-900 text-white px-4 sm:px-6 py-3.5 sm:py-4 grid grid-cols-12 items-center gap-2 text-[10px] sm:text-[11px] font-black uppercase tracking-tight sm:tracking-wider">
+                    <div class="col-span-5 sm:col-span-6">Concepto</div>
+                    <div class="col-span-4 sm:col-span-4 text-right whitespace-nowrap">
+                        <span class="sm:hidden">Valor ($)</span>
+                        <span class="hidden sm:inline">Valor ($ USD)</span>
+                    </div>
+                    <div class="col-span-3 sm:col-span-2 text-right whitespace-nowrap">Margen %</div>
                 </div>
 
                 <div class="divide-y divide-slate-100">
 
                     <!-- 01 · VENTAS -->
-                    <div class="bg-slate-50/80 px-5 sm:px-6 py-2.5">
+                    <div class="bg-slate-50/80 px-4 sm:px-6 py-2.5">
                         <span class="text-[11px] font-black uppercase tracking-wider text-brand-orange-dark">01 · Ventas</span>
                     </div>
 
-                    <div class="px-5 sm:px-6 py-3.5 grid grid-cols-12 items-center gap-2">
-                        <div class="col-span-6">
+                    <div class="px-4 sm:px-6 py-3.5 grid grid-cols-12 items-center gap-2">
+                        <div class="col-span-5 sm:col-span-6">
                             <label for="input-ventas" class="text-xs sm:text-sm font-bold text-slate-800 block">Ventas totales del mes</label>
                             <span class="text-[11px] text-slate-500 hidden sm:block">Facturación bruta mensual sin ITBMS</span>
                         </div>
                         <div class="col-span-4">
                             <div class="relative">
-                                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-900">$</span>
+                                <span class="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-900">$</span>
                                 <input type="number" id="input-ventas" min="0" step="100" value="12000"
                                     oninput="calcularEstadoResultados()"
-                                    class="w-full pl-6 pr-2.5 py-2 text-right text-sm font-extrabold text-slate-900 bg-amber-100/90 border-2 border-amber-400/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange transition">
+                                    class="w-full pl-5 sm:pl-6 pr-2 sm:pr-2.5 py-2 text-right text-xs sm:text-sm font-extrabold text-slate-900 bg-amber-100/90 border-2 border-amber-400/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange transition">
                             </div>
                         </div>
-                        <div class="col-span-2 text-right text-xs font-bold text-slate-400">100.0%</div>
+                        <div class="col-span-3 sm:col-span-2 text-right text-xs font-bold text-slate-400 whitespace-nowrap">100.0%</div>
                     </div>
 
                     <!-- 02 · COSTO DE VENTAS -->
-                    <div class="bg-slate-50/80 px-5 sm:px-6 py-2.5">
+                    <div class="bg-slate-50/80 px-4 sm:px-6 py-2.5">
                         <span class="text-[11px] font-black uppercase tracking-wider text-brand-orange-dark">02 · Costo de ventas <span class="font-medium normal-case text-slate-500">(lo que gastas para producir o entregar lo que vendes)</span></span>
                     </div>
 
-                    <div class="px-5 sm:px-6 py-3.5 grid grid-cols-12 items-center gap-2">
-                        <div class="col-span-6">
+                    <div class="px-4 sm:px-6 py-3.5 grid grid-cols-12 items-center gap-2">
+                        <div class="col-span-5 sm:col-span-6">
                             <label for="input-costo-ventas" class="text-xs sm:text-sm font-semibold text-slate-700 block">Costo de ventas</label>
                             <span class="text-[11px] text-slate-500 block leading-tight">Insumos, mercancía, empaque, mano de obra directa</span>
                         </div>
                         <div class="col-span-4">
                             <div class="relative">
-                                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-900">$</span>
+                                <span class="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-900">$</span>
                                 <input type="number" id="input-costo-ventas" min="0" step="50" value="3600"
                                     oninput="calcularEstadoResultados()"
-                                    class="w-full pl-6 pr-2.5 py-2 text-right text-sm font-extrabold text-slate-900 bg-amber-100/90 border-2 border-amber-400/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange transition">
+                                    class="w-full pl-5 sm:pl-6 pr-2 sm:pr-2.5 py-2 text-right text-xs sm:text-sm font-extrabold text-slate-900 bg-amber-100/90 border-2 border-amber-400/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange transition">
                             </div>
                         </div>
-                        <div id="pct-costo-ventas" class="col-span-2 text-right text-xs font-semibold text-slate-500">30.0%</div>
+                        <div id="pct-costo-ventas" class="col-span-3 sm:col-span-2 text-right text-xs font-semibold text-slate-500 whitespace-nowrap">30.0%</div>
                     </div>
 
                     <!-- UTILIDAD BRUTA -->
-                    <div class="bg-brand-blue/5 px-5 sm:px-6 py-3.5 grid grid-cols-12 items-center gap-2 border-l-4 border-brand-blue">
-                        <div class="col-span-6 text-xs sm:text-sm font-black uppercase tracking-wide text-slate-900">Utilidad Bruta</div>
-                        <div id="val-utilidad-bruta" class="col-span-4 text-right text-sm sm:text-base font-black text-brand-blue">$8,400.00</div>
-                        <div id="pct-margen-bruto" class="col-span-2 text-right text-xs sm:text-sm font-black text-brand-blue">70.0%</div>
+                    <div class="bg-brand-blue/5 px-4 sm:px-6 py-3.5 grid grid-cols-12 items-center gap-2 border-l-4 border-brand-blue">
+                        <div class="col-span-5 sm:col-span-6 text-xs sm:text-sm font-black uppercase tracking-wide text-slate-900">Utilidad Bruta</div>
+                        <div id="val-utilidad-bruta" class="col-span-4 text-right text-xs sm:text-base font-black text-brand-blue whitespace-nowrap">$8,400.00</div>
+                        <div id="pct-margen-bruto" class="col-span-3 sm:col-span-2 text-right text-xs sm:text-sm font-black text-brand-blue whitespace-nowrap">70.0%</div>
                     </div>
 
                     <!-- 03 · GASTOS FIJOS -->
-                    <div class="bg-slate-50/80 px-5 sm:px-6 py-2.5">
+                    <div class="bg-slate-50/80 px-4 sm:px-6 py-2.5">
                         <span class="text-[11px] font-black uppercase tracking-wider text-brand-orange-dark">03 · Gastos fijos <span class="font-medium normal-case text-slate-500">(operativos, administrativos y de ventas)</span></span>
                     </div>
 
-                    <div class="px-5 sm:px-6 py-3 grid grid-cols-12 items-center gap-2">
-                        <label for="input-arriendo" class="col-span-6 text-xs sm:text-sm font-medium text-slate-700">Alquiler / Arriendo</label>
+                    <div class="px-4 sm:px-6 py-3 grid grid-cols-12 items-center gap-2">
+                        <label for="input-arriendo" class="col-span-5 sm:col-span-6 text-xs sm:text-sm font-medium text-slate-700">Alquiler / Arriendo</label>
                         <div class="col-span-4">
                             <div class="relative">
-                                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-900">$</span>
+                                <span class="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-900">$</span>
                                 <input type="number" id="input-arriendo" min="0" step="50" value="950"
                                     oninput="calcularEstadoResultados()"
-                                    class="w-full pl-6 pr-2.5 py-2 text-right text-sm font-extrabold text-slate-900 bg-amber-100/90 border-2 border-amber-400/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange transition">
+                                    class="w-full pl-5 sm:pl-6 pr-2 sm:pr-2.5 py-2 text-right text-xs sm:text-sm font-extrabold text-slate-900 bg-amber-100/90 border-2 border-amber-400/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange transition">
                             </div>
                         </div>
-                        <div class="col-span-2 text-right text-xs text-slate-400">-</div>
+                        <div class="col-span-3 sm:col-span-2 text-right text-xs text-slate-400">-</div>
                     </div>
 
-                    <div class="px-5 sm:px-6 py-3 grid grid-cols-12 items-center gap-2">
-                        <div class="col-span-6">
+                    <div class="px-4 sm:px-6 py-3 grid grid-cols-12 items-center gap-2">
+                        <div class="col-span-5 sm:col-span-6">
                             <label for="input-nomina" class="text-xs sm:text-sm font-medium text-slate-700 block">Nómina</label>
                             <span class="text-[11px] text-slate-500 block leading-tight">Salarios, décimo, prestaciones y CSS patronal</span>
                         </div>
                         <div class="col-span-4">
                             <div class="relative">
-                                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-900">$</span>
+                                <span class="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-900">$</span>
                                 <input type="number" id="input-nomina" min="0" step="50" value="2800"
                                     oninput="calcularEstadoResultados()"
-                                    class="w-full pl-6 pr-2.5 py-2 text-right text-sm font-extrabold text-slate-900 bg-amber-100/90 border-2 border-amber-400/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange transition">
+                                    class="w-full pl-5 sm:pl-6 pr-2 sm:pr-2.5 py-2 text-right text-xs sm:text-sm font-extrabold text-slate-900 bg-amber-100/90 border-2 border-amber-400/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange transition">
                             </div>
                         </div>
-                        <div class="col-span-2 text-right text-xs text-slate-400">-</div>
+                        <div class="col-span-3 sm:col-span-2 text-right text-xs text-slate-400">-</div>
                     </div>
 
-                    <div class="px-5 sm:px-6 py-3 grid grid-cols-12 items-center gap-2">
-                        <label for="input-servicios" class="col-span-6 text-xs sm:text-sm font-medium text-slate-700">Servicios públicos y software</label>
+                    <div class="px-4 sm:px-6 py-3 grid grid-cols-12 items-center gap-2">
+                        <label for="input-servicios" class="col-span-5 sm:col-span-6 text-xs sm:text-sm font-medium text-slate-700">Servicios públicos y software</label>
                         <div class="col-span-4">
                             <div class="relative">
-                                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-900">$</span>
+                                <span class="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-900">$</span>
                                 <input type="number" id="input-servicios" min="0" step="25" value="350"
                                     oninput="calcularEstadoResultados()"
-                                    class="w-full pl-6 pr-2.5 py-2 text-right text-sm font-extrabold text-slate-900 bg-amber-100/90 border-2 border-amber-400/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange transition">
+                                    class="w-full pl-5 sm:pl-6 pr-2 sm:pr-2.5 py-2 text-right text-xs sm:text-sm font-extrabold text-slate-900 bg-amber-100/90 border-2 border-amber-400/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange transition">
                             </div>
                         </div>
-                        <div class="col-span-2 text-right text-xs text-slate-400">-</div>
+                        <div class="col-span-3 sm:col-span-2 text-right text-xs text-slate-400">-</div>
                     </div>
 
-                    <div class="px-5 sm:px-6 py-3 grid grid-cols-12 items-center gap-2">
-                        <label for="input-otros-fijos" class="col-span-6 text-xs sm:text-sm font-medium text-slate-700">Otros gastos fijos (seguros, pauta, contabilidad)</label>
+                    <div class="px-4 sm:px-6 py-3 grid grid-cols-12 items-center gap-2">
+                        <label for="input-otros-fijos" class="col-span-5 sm:col-span-6 text-xs sm:text-sm font-medium text-slate-700">Otros gastos fijos (seguros, pauta, contabilidad)</label>
                         <div class="col-span-4">
                             <div class="relative">
-                                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-900">$</span>
+                                <span class="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-900">$</span>
                                 <input type="number" id="input-otros-fijos" min="0" step="25" value="600"
                                     oninput="calcularEstadoResultados()"
-                                    class="w-full pl-6 pr-2.5 py-2 text-right text-sm font-extrabold text-slate-900 bg-amber-100/90 border-2 border-amber-400/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange transition">
+                                    class="w-full pl-5 sm:pl-6 pr-2 sm:pr-2.5 py-2 text-right text-xs sm:text-sm font-extrabold text-slate-900 bg-amber-100/90 border-2 border-amber-400/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange transition">
                             </div>
                         </div>
-                        <div class="col-span-2 text-right text-xs text-slate-400">-</div>
+                        <div class="col-span-3 sm:col-span-2 text-right text-xs text-slate-400">-</div>
                     </div>
 
                     <!-- TOTAL GASTOS FIJOS -->
-                    <div class="bg-slate-50 px-5 sm:px-6 py-3 grid grid-cols-12 items-center gap-2">
-                        <div class="col-span-6 text-xs sm:text-sm font-bold text-slate-700 pl-2">Total gastos fijos</div>
-                        <div id="val-total-fijos" class="col-span-4 text-right text-sm font-bold text-slate-900">$4,700.00</div>
-                        <div id="pct-total-fijos" class="col-span-2 text-right text-xs font-bold text-slate-600">39.2%</div>
+                    <div class="bg-slate-50 px-4 sm:px-6 py-3 grid grid-cols-12 items-center gap-2">
+                        <div class="col-span-5 sm:col-span-6 text-xs sm:text-sm font-bold text-slate-700 sm:pl-2">Total gastos fijos</div>
+                        <div id="val-total-fijos" class="col-span-4 text-right text-xs sm:text-sm font-bold text-slate-900 whitespace-nowrap">$4,700.00</div>
+                        <div id="pct-total-fijos" class="col-span-3 sm:col-span-2 text-right text-xs font-bold text-slate-600 whitespace-nowrap">39.2%</div>
                     </div>
 
                     <!-- UTILIDAD OPERACIONAL -->
-                    <div class="bg-amber-50/90 px-5 sm:px-6 py-3.5 grid grid-cols-12 items-center gap-2 border-l-4 border-brand-orange">
-                        <div class="col-span-6 text-xs sm:text-sm font-black uppercase tracking-wide text-slate-900">Utilidad Operacional</div>
-                        <div id="val-utilidad-operacional" class="col-span-4 text-right text-sm sm:text-base font-black text-slate-900">$3,700.00</div>
-                        <div id="pct-margen-operacional" class="col-span-2 text-right text-xs sm:text-sm font-black text-slate-900">30.8%</div>
+                    <div class="bg-amber-50/90 px-4 sm:px-6 py-3.5 grid grid-cols-12 items-center gap-2 border-l-4 border-brand-orange">
+                        <div class="col-span-5 sm:col-span-6 text-xs sm:text-sm font-black uppercase tracking-wide text-slate-900">Utilidad Operacional</div>
+                        <div id="val-utilidad-operacional" class="col-span-4 text-right text-xs sm:text-base font-black text-slate-900 whitespace-nowrap">$3,700.00</div>
+                        <div id="pct-margen-operacional" class="col-span-3 sm:col-span-2 text-right text-xs sm:text-sm font-black text-slate-900 whitespace-nowrap">30.8%</div>
                     </div>
 
                     <!-- 04 · INTERESES E IMPUESTOS -->
-                    <div class="bg-slate-50/80 px-5 sm:px-6 py-2.5">
+                    <div class="bg-slate-50/80 px-4 sm:px-6 py-2.5">
                         <span class="text-[11px] font-black uppercase tracking-wider text-brand-orange-dark">04 · Intereses e impuestos (Panamá)</span>
                     </div>
 
-                    <div class="px-5 sm:px-6 py-3 grid grid-cols-12 items-center gap-2">
-                        <label for="input-financieros" class="col-span-6 text-xs sm:text-sm font-medium text-slate-700">Gastos financieros (intereses de créditos)</label>
+                    <div class="px-4 sm:px-6 py-3 grid grid-cols-12 items-center gap-2">
+                        <label for="input-financieros" class="col-span-5 sm:col-span-6 text-xs sm:text-sm font-medium text-slate-700">Gastos financieros (intereses de créditos)</label>
                         <div class="col-span-4">
                             <div class="relative">
-                                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-900">$</span>
+                                <span class="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-900">$</span>
                                 <input type="number" id="input-financieros" min="0" step="25" value="100"
                                     oninput="calcularEstadoResultados()"
-                                    class="w-full pl-6 pr-2.5 py-2 text-right text-sm font-extrabold text-slate-900 bg-amber-100/90 border-2 border-amber-400/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange transition">
+                                    class="w-full pl-5 sm:pl-6 pr-2 sm:pr-2.5 py-2 text-right text-xs sm:text-sm font-extrabold text-slate-900 bg-amber-100/90 border-2 border-amber-400/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange transition">
                             </div>
                         </div>
-                        <div class="col-span-2 text-right text-xs text-slate-400">-</div>
+                        <div class="col-span-3 sm:col-span-2 text-right text-xs text-slate-400">-</div>
                     </div>
 
                     <!-- UTILIDAD ANTES DE IMPUESTOS -->
-                    <div class="bg-slate-50 px-5 sm:px-6 py-3 grid grid-cols-12 items-center gap-2">
-                        <div class="col-span-6 text-xs sm:text-sm font-bold text-slate-700 pl-2">Utilidad antes de impuestos</div>
-                        <div id="val-uai" class="col-span-4 text-right text-sm font-bold text-slate-900">$3,600.00</div>
-                        <div id="pct-uai" class="col-span-2 text-right text-xs font-bold text-slate-600">30.0%</div>
+                    <div class="bg-slate-50 px-4 sm:px-6 py-3 grid grid-cols-12 items-center gap-2">
+                        <div class="col-span-5 sm:col-span-6 text-xs sm:text-sm font-bold text-slate-700 sm:pl-2">Utilidad antes de impuestos</div>
+                        <div id="val-uai" class="col-span-4 text-right text-xs sm:text-sm font-bold text-slate-900 whitespace-nowrap">$3,600.00</div>
+                        <div id="pct-uai" class="col-span-3 sm:col-span-2 text-right text-xs font-bold text-slate-600 whitespace-nowrap">30.0%</div>
                     </div>
 
                     <!-- TASA ISR PANAMA -->
-                    <div class="px-5 sm:px-6 py-3.5 grid grid-cols-12 items-center gap-2">
-                        <div class="col-span-6">
+                    <div class="px-4 sm:px-6 py-3.5 grid grid-cols-12 items-center gap-2">
+                        <div class="col-span-5 sm:col-span-6">
                             <label for="input-tasa-isr" class="text-xs sm:text-sm font-semibold text-slate-700 block">Tasa de impuesto de renta (ISR)</label>
                             <div class="no-print flex flex-wrap gap-1.5 mt-1.5">
                                 <button type="button" onclick="setTasaISR(25)" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 hover:bg-brand-blue hover:text-white text-slate-700 transition cursor-pointer">25% S.A. / DGI</button>
@@ -447,24 +450,24 @@
                             <div class="relative">
                                 <input type="number" id="input-tasa-isr" min="0" max="100" step="0.5" value="25"
                                     oninput="calcularEstadoResultados()"
-                                    class="w-full pl-3 pr-7 py-2 text-right text-sm font-extrabold text-slate-900 bg-amber-100/90 border-2 border-amber-400/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange transition">
-                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-900">%</span>
+                                    class="w-full pl-2.5 sm:pl-3 pr-6 sm:pr-7 py-2 text-right text-xs sm:text-sm font-extrabold text-slate-900 bg-amber-100/90 border-2 border-amber-400/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange transition">
+                                <span class="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-900">%</span>
                             </div>
                         </div>
-                        <div class="col-span-2 text-right text-xs text-slate-400">-</div>
+                        <div class="col-span-3 sm:col-span-2 text-right text-xs text-slate-400">-</div>
                     </div>
 
-                    <div class="px-5 sm:px-6 py-3 grid grid-cols-12 items-center gap-2">
-                        <div class="col-span-6 text-xs sm:text-sm font-semibold text-slate-700 pl-2">Impuestos estimados</div>
-                        <div id="val-impuestos" class="col-span-4 text-right text-sm font-bold text-slate-800">$900.00</div>
-                        <div id="pct-impuestos" class="col-span-2 text-right text-xs font-semibold text-slate-500">7.5%</div>
+                    <div class="px-4 sm:px-6 py-3 grid grid-cols-12 items-center gap-2">
+                        <div class="col-span-5 sm:col-span-6 text-xs sm:text-sm font-semibold text-slate-700 sm:pl-2">Impuestos estimados</div>
+                        <div id="val-impuestos" class="col-span-4 text-right text-xs sm:text-sm font-bold text-slate-800 whitespace-nowrap">$900.00</div>
+                        <div id="pct-impuestos" class="col-span-3 sm:col-span-2 text-right text-xs font-semibold text-slate-500 whitespace-nowrap">7.5%</div>
                     </div>
 
                     <!-- UTILIDAD NETA -->
-                    <div id="row-utilidad-neta" class="bg-slate-900 text-white px-5 sm:px-6 py-4 grid grid-cols-12 items-center gap-2">
-                        <div class="col-span-6 text-sm sm:text-base font-black uppercase tracking-wide">Utilidad Neta</div>
-                        <div id="val-utilidad-neta" class="col-span-4 text-right text-base sm:text-lg font-black text-brand-orange-light">$2,700.00</div>
-                        <div id="pct-margen-neto" class="col-span-2 text-right text-xs sm:text-sm font-black text-brand-orange-light">22.5%</div>
+                    <div id="row-utilidad-neta" class="bg-slate-900 text-white px-4 sm:px-6 py-4 grid grid-cols-12 items-center gap-2">
+                        <div class="col-span-5 sm:col-span-6 text-xs sm:text-base font-black uppercase tracking-wide">Utilidad Neta</div>
+                        <div id="val-utilidad-neta" class="col-span-4 text-right text-sm sm:text-lg font-black text-brand-orange-light whitespace-nowrap">$2,700.00</div>
+                        <div id="pct-margen-neto" class="col-span-3 sm:col-span-2 text-right text-xs sm:text-sm font-black text-brand-orange-light whitespace-nowrap">22.5%</div>
                     </div>
 
                 </div>
