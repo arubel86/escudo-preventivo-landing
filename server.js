@@ -978,6 +978,16 @@ app.get(['/calculadora-gastos-cierre.html', '/calculadora-cierre', '/calculadora
   res.redirect(301, '/calculadora-gastos-cierre' + query);
 });
 
+// 10.8.2. Simulador de Estado de Resultados (Canónica: /simulador-estado-resultados)
+app.get('/simulador-estado-resultados', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'simulador-estado-resultados.html'));
+});
+
+app.get(['/simulador-estado-resultados.html', '/estado-de-resultados', '/estado-de-resultados.html', '/calculadora-rentabilidad', '/calculadora-rentabilidad.html'], (req, res) => {
+  const query = req.url.includes('?') ? req.url.substring(req.url.indexOf('?')) : '';
+  res.redirect(301, '/simulador-estado-resultados' + query);
+});
+
 // 10.9. Cotización Comercial Ejecutiva (Canónica: /cotizacion)
 app.get('/cotizacion', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'cotizacion.html'));
