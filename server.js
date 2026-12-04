@@ -988,6 +988,16 @@ app.get(['/simulador-estado-resultados.html', '/estado-de-resultados', '/estado-
   res.redirect(301, '/simulador-estado-resultados' + query);
 });
 
+// 10.8.3. Simulador de Burn Rate & Runway (Canónica: /simulador-runway)
+app.get('/simulador-runway', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'simulador-runway.html'));
+});
+
+app.get(['/simulador-runway.html', '/simulador-burn-rate', '/simulador-burn-rate.html', '/simulador-burn-rate-runway', '/simulador-burn-rate-runway.html', '/burn-rate', '/runway'], (req, res) => {
+  const query = req.url.includes('?') ? req.url.substring(req.url.indexOf('?')) : '';
+  res.redirect(301, '/simulador-runway' + query);
+});
+
 // 10.9. Cotización Comercial Ejecutiva (Canónica: /cotizacion)
 app.get('/cotizacion', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'cotizacion.html'));

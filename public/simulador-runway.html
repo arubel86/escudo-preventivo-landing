@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth overflow-x-hidden">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <title>Simulador de Burn Rate y Runway (24 Meses) | Aizprua S.E.</title>
+    <meta name="description"
+        content="Simulador interactivo de Burn Rate y Runway en USD para empresas y startups en Panamá. Proyecta tu liquidez a 24 meses, evalúa escenarios de estrés y calcula tu punto de equilibrio.">
+
+    <!-- URL Canónica -->
+    <link rel="canonical" href="https://aizprua.com/simulador-runway">
+
+    <!-- Favicon & Iconos Oficiales -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#3849C8">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://aizprua.com/simulador-runway">
+    <meta property="og:title" content="Simulador de Burn Rate y Runway (24 Meses) | Aizprua S.E.">
+    <meta property="og:description"
+        content="Diagnostica cuántos meses de vida tiene la caja de tu negocio, simula escenarios Optimista, Realista y Pesimista y proyecta tu punto de equilibrio.">
+    <meta property="og:image" content="https://aizprua.com/assets/aizprua-shield-og.jpg">
+    <meta property="og:image:secure_url" content="https://aizprua.com/assets/aizprua-shield-og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1080">
+    <meta property="og:image:height" content="1080">
+    <meta property="og:locale" content="es_PA">
+    <meta property="og:site_name" content="Aizprua S.E.">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Simulador de Burn Rate y Runway (24 Meses) | Aizprua S.E.">
+    <meta name="twitter:description" content="Diagnóstico financiero de liquidez, runway mensual y punto de equilibrio en USD para empresas en Panamá.">
+    <meta name="twitter:image" content="https://aizprua.com/assets/aizprua-shield-og.jpg">
+
+    <!-- Schema.org WebApplication & FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Simulador de Burn Rate y Runway en Panamá",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "All",
+          "url": "https://aizprua.com/simulador-runway",
+          "description": "Simulador financiero interactivo en USD para calcular Burn Rate bruto y neto, meses de Runway de caja disponible, pruebas de estrés y punto de equilibrio a 24 meses.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "provider": {
+            "@type": "LegalService",
+            "name": "Aizprua S.E.",
+            "url": "https://aizprua.com",
+            "telephone": "+50765461527"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Qué es el Burn Rate y cómo se calcula?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "El Burn Rate Bruto es el total de dinero que tu empresa gasta cada mes en operación (fijos y variables). El Burn Rate Neto es la diferencia real de caja perdida al mes tras descontar los ingresos generados (Gastos totales menos Ingresos totales)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Qué es el Runway y cuántos meses recomiendan mantener en caja?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "El Runway indica cuántos meses puede operar tu negocio con el efectivo disponible en banco antes de llegar a cero. Se recomienda mantener un colchón superior a 6 meses; por debajo de 3 meses representa alerta crítica de liquidez."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Por qué simular escenarios Optimista, Realista y Pesimista?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Las pruebas de estrés te permiten anticipar qué ocurre con tu liquidez si tus ventas caen un 20% o tus costos suben un 15%, ayudándote a tomar decisiones preventivas sobre contratos, nómina o financiamiento antes de quedarte sin flujo."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-blue': '#3849C8',
+                        'brand-blue-dark': '#2D3A9F',
+                        'brand-blue-light': '#4F5ED4',
+                        'brand-orange': '#FF8A1E',
+                        'brand-orange-dark': '#E67A15',
+                        'brand-orange-light': '#FFA04A',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Chart.js & Lucide Icons -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tipografía Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            background: #E2E8F0;
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #3849C8;
+            cursor: pointer;
+            border: 2px solid #ffffff;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+            background: #2D3A9F;
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #3849C8;
+            cursor: pointer;
+            border: 2px solid #ffffff;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #F1F5F9;
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+
+        @media print {
+            header, #announcement-bar, #progress-bar, footer, #cta-banner, .no-print {
+                display: none !important;
+            }
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            main {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .print-card {
+                box-shadow: none !important;
+                border: 1px solid #E2E8F0 !important;
+                break-inside: avoid;
+            }
+            #table-wrapper {
+                max-height: none !important;
+                overflow: visible !important;
+            }
+        }
+    </style>
+
+    <!-- Google Analytics 4 -->
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CXEYK5X3WB"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-CXEYK5X3WB');
+    </script>
+</head>
+
+<body class="min-h-screen flex flex-col antialiased overflow-x-hidden selection:bg-brand-blue selection:text-white">
+
+    <!-- Barra de Progreso Canónica en Naranja Corporativo -->
+    <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-brand-orange z-[60] transition-all duration-75" style="width:0%"></div>
+
+    <!-- Barra Superior de Anuncios Canónica (relative) -->
+    <div id="announcement-bar" class="relative bg-slate-900 text-white text-xs py-2 px-4 z-50 border-b border-slate-800 text-center font-medium">
+        <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 flex-wrap">
+            <span class="inline-flex items-center gap-1.5 bg-brand-orange/20 text-brand-orange-light px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider">
+                <i data-lucide="activity" class="w-3.5 h-3.5 shrink-0"></i>
+                Control de Liquidez Panamá 2026
+            </span>
+            <span>Mide cuántos meses de oxígeno financiero tiene tu empresa antes de comprometer flujo de caja.</span>
+            <a href="https://wa.me/50765461527?text=Hola%20Aizprua%20S.E.%2C%20deseo%20evaluar%20la%20estructura%20de%20costos%20y%20liquidez%20de%20mi%20empresa."
+                target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 text-brand-orange hover:text-brand-orange-light font-bold underline ml-1 transition">
+                <span>Consultar por WhatsApp</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 shrink-0"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Navbar Canónico Oficial (h-20 / logo h-28 a la izquierda) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="/" class="flex items-center -my-4 group shrink-0" aria-label="Aizprua S.E. Inicio">
+                <img src="/assets/LOGOS PARA DIGITAL INDIVIDUALES-07.svg"
+                    onerror="this.onerror=null; this.src='assets/LOGOS PARA DIGITAL INDIVIDUALES-07.svg';"
+                    alt="Logo Aizprua S.E. - Firma Legal y Empresarial en Panamá"
+                    class="h-28 w-auto object-contain transition duration-200 sm:group-hover:scale-105"
+                    width="112" height="112">
+            </a>
+
+            <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+                <a href="/recursos"
+                    class="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-bold text-slate-700 hover:text-brand-blue bg-slate-100 hover:bg-slate-200/80 px-3 sm:px-3.5 py-2 rounded-xl transition whitespace-nowrap">
+                    <i data-lucide="arrow-left" class="w-4 h-4 shrink-0"></i>
+                    <span class="hidden sm:inline">Volver a</span> Recursos
+                </a>
+
+                <a id="header-wa-btn" href="https://wa.me/50765461527?text=Hola%20Aizprua%20S.E.%2C%20tengo%20consultas%20sobre%20el%20Burn%20Rate%20y%20Runway%20de%20mi%20empresa."
+                    target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold p-2 sm:py-2.5 sm:px-4 rounded-xl shadow-sm hover:shadow transition whitespace-nowrap"
+                    aria-label="Escribir a un Consultor por WhatsApp">
+                    <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+                    <span class="hidden sm:inline text-xs sm:text-sm">Escribir a un Consultor</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notificación Toast -->
+    <div id="toast-notification" class="fixed bottom-5 left-4 right-4 sm:left-auto sm:right-5 z-50 flex justify-center sm:justify-end transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 border border-slate-700">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+            <span id="toast-message">Resumen copiado al portapapeles</span>
+        </div>
+    </div>
+
+    <!-- Contenedor Principal -->
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-12">
+
+        <!-- Hero & Acciones Rápidas -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-6 sm:mb-8">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-1.5 sm:gap-2 bg-brand-blue/10 text-brand-blue border border-brand-blue/20 px-3 sm:px-3.5 py-1 rounded-full text-[10px] sm:text-xs font-extrabold uppercase tracking-wider mb-3">
+                    <i data-lucide="trending-up" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span>Simulador de Liquidez · Proyección 24 Meses (USD)</span>
+                </div>
+                <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-black text-slate-900 tracking-tight leading-tight mb-2.5 sm:mb-3">
+                    Simulador de <span class="text-brand-blue">Burn Rate</span> &amp; Runway
+                </h1>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    Diagnóstico de flujo de caja, proyección dinámica a 24 meses y cálculo exacto del mes en que tu operación alcanza el punto de equilibrio.
+                </p>
+            </div>
+
+            <!-- Botones de Acción Rápida -->
+            <div class="no-print grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 w-full sm:w-auto shrink-0">
+                <button id="btn-reset" type="button"
+                    class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2.5 text-[11px] sm:text-xs font-bold text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-xl transition cursor-pointer shadow-xs whitespace-nowrap">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span>Restablecer</span>
+                </button>
+                <button id="btn-copy-summary" type="button"
+                    class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2.5 text-[11px] sm:text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-xl shadow-sm transition cursor-pointer whitespace-nowrap">
+                    <i data-lucide="copy" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span id="copy-btn-text"><span class="sm:hidden">Copiar</span><span class="hidden sm:inline">Copiar resumen</span></span>
+                </button>
+                <button type="button" onclick="window.print()"
+                    class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2.5 text-[11px] sm:text-xs font-bold text-white bg-brand-blue hover:bg-brand-blue-dark rounded-xl shadow-sm transition cursor-pointer whitespace-nowrap">
+                    <i data-lucide="printer" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span><span class="sm:hidden">PDF</span><span class="hidden sm:inline">Imprimir / PDF</span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Selector de Escenarios de Estrés -->
+        <section class="no-print mb-8 bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+                <div>
+                    <span class="text-[11px] font-black uppercase tracking-wider text-brand-orange-dark block mb-1">Simulación de estrés</span>
+                    <h2 class="text-base sm:text-lg font-black text-slate-900">Escenario de proyección</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Aplica variaciones instantáneas sobre tus ingresos y gastos base para evaluar resiliencia.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full lg:w-auto">
+                    <button type="button" data-scenario="optimista" class="scenario-btn px-4 py-3 rounded-2xl border text-left transition cursor-pointer border-slate-200 bg-slate-50 hover:bg-emerald-50/60">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-sm font-bold text-slate-800">Optimista</span>
+                            <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 whitespace-nowrap">+20% Ing / -10% Gst</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-1">Tracción acelerada y eficiencia</p>
+                    </button>
+
+                    <button type="button" data-scenario="realista" class="scenario-btn px-4 py-3 rounded-2xl border text-left transition cursor-pointer border-brand-blue bg-blue-50/70 ring-2 ring-brand-blue/20">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-sm font-bold text-slate-900">Realista</span>
+                            <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-brand-blue/10 text-brand-blue whitespace-nowrap">100% Base</span>
+                        </div>
+                        <p class="text-[11px] text-slate-600 mt-1">Tus parámetros exactos</p>
+                    </button>
+
+                    <button type="button" data-scenario="pesimista" class="scenario-btn px-4 py-3 rounded-2xl border text-left transition cursor-pointer border-slate-200 bg-slate-50 hover:bg-rose-50/60">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-sm font-bold text-slate-800">Pesimista</span>
+                            <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 whitespace-nowrap">-20% Ing / +15% Gst</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-1">Caída de ventas y sobrecostos</p>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grid Principal: Izquierda Controles (5 cols) | Derecha KPIs, Gráfico y Tabla (7 cols) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- COLUMNA IZQUIERDA: PANEL DE CONTROLES -->
+            <aside class="lg:col-span-5 space-y-5">
+
+                <!-- Bloque 1: Caja y Egresos -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-5 print-card">
+                    <div class="border-b border-slate-100 pb-3 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brand-blue shrink-0"></span>
+                        <h3 class="text-xs font-black text-slate-900 uppercase tracking-wider">01 · Caja disponible y egresos</h3>
+                    </div>
+
+                    <!-- Efectivo Inicial -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="input-cash" class="text-xs sm:text-sm font-semibold text-slate-700 leading-snug">Efectivo inicial en caja ($)</label>
+                            <div class="relative w-28 sm:w-36 shrink-0">
+                                <span class="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs font-bold">$</span>
+                                <input id="input-cash" type="number" min="0" max="5000000" step="1000" value="60000"
+                                    class="w-full pl-5 sm:pl-6 pr-2.5 sm:pr-3 py-1.5 text-right text-sm font-extrabold text-slate-900 bg-amber-50/70 border-2 border-amber-300/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange focus:bg-white transition">
+                            </div>
+                        </div>
+                        <input id="slider-cash" type="range" min="0" max="500000" step="1000" value="60000" class="no-print">
+                        <div class="flex justify-between text-[11px] text-slate-400">
+                            <span>$0</span>
+                            <span>Liquidez inmediata hoy</span>
+                            <span>$500k+</span>
+                        </div>
+                    </div>
+
+                    <!-- Gastos Fijos Mensuales -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="input-fixed-expenses" class="text-xs sm:text-sm font-semibold text-slate-700 leading-snug">Gastos fijos mensuales ($)</label>
+                            <div class="relative w-28 sm:w-36 shrink-0">
+                                <span class="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs font-bold">$</span>
+                                <input id="input-fixed-expenses" type="number" min="0" max="1000000" step="250" value="12000"
+                                    class="w-full pl-5 sm:pl-6 pr-2.5 sm:pr-3 py-1.5 text-right text-sm font-extrabold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue focus:bg-white transition">
+                            </div>
+                        </div>
+                        <input id="slider-fixed-expenses" type="range" min="0" max="100000" step="250" value="12000" class="no-print">
+                        <p class="text-[11px] text-slate-400">Nómina, CSS, alquiler, software, servicios esenciales</p>
+                    </div>
+
+                    <!-- Gastos Variables -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="input-var-expenses" class="text-xs sm:text-sm font-semibold text-slate-700 leading-snug">Gastos variables / extra ($)</label>
+                            <div class="relative w-28 sm:w-36 shrink-0">
+                                <span class="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs font-bold">$</span>
+                                <input id="input-var-expenses" type="number" min="0" max="500000" step="250" value="3000"
+                                    class="w-full pl-5 sm:pl-6 pr-2.5 sm:pr-3 py-1.5 text-right text-sm font-extrabold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue focus:bg-white transition">
+                            </div>
+                        </div>
+                        <input id="slider-var-expenses" type="range" min="0" max="50000" step="250" value="3000" class="no-print">
+                        <p class="text-[11px] text-slate-400">Marketing variable, comisiones, insumos e imprevistos</p>
+                    </div>
+                </div>
+
+                <!-- Bloque 2: Ingresos Mensuales -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-5 print-card">
+                    <div class="border-b border-slate-100 pb-3 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+                        <h3 class="text-xs font-black text-slate-900 uppercase tracking-wider">02 · Ingresos mensuales</h3>
+                    </div>
+
+                    <!-- Ingresos Recurrentes -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="input-recurring-rev" class="text-xs sm:text-sm font-semibold text-slate-700 leading-snug">Ingresos recurrentes ($)</label>
+                            <div class="relative w-28 sm:w-36 shrink-0">
+                                <span class="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs font-bold">$</span>
+                                <input id="input-recurring-rev" type="number" min="0" max="1000000" step="250" value="5000"
+                                    class="w-full pl-5 sm:pl-6 pr-2.5 sm:pr-3 py-1.5 text-right text-sm font-extrabold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue focus:bg-white transition">
+                            </div>
+                        </div>
+                        <input id="slider-recurring-rev" type="range" min="0" max="100000" step="250" value="5000" class="no-print">
+                        <p class="text-[11px] text-slate-400">Igualas mensuales, suscripciones o contratos fijos activos</p>
+                    </div>
+
+                    <!-- Ingresos Proyectados Adicionales -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="input-projected-rev" class="text-xs sm:text-sm font-semibold text-slate-700 leading-snug">Ingresos proyectados extra ($)</label>
+                            <div class="relative w-28 sm:w-36 shrink-0">
+                                <span class="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs font-bold">$</span>
+                                <input id="input-projected-rev" type="number" min="0" max="1000000" step="250" value="1500"
+                                    class="w-full pl-5 sm:pl-6 pr-2.5 sm:pr-3 py-1.5 text-right text-sm font-extrabold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue focus:bg-white transition">
+                            </div>
+                        </div>
+                        <input id="slider-projected-rev" type="range" min="0" max="100000" step="250" value="1500" class="no-print">
+                        <p class="text-[11px] text-slate-400">Nuevos cierres estimados o ventas puntuales del mes</p>
+                    </div>
+                </div>
+
+                <!-- Bloque 3: Dinámica de Crecimiento Mensual -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-5 print-card">
+                    <div class="border-b border-slate-100 pb-3 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brand-orange shrink-0"></span>
+                        <h3 class="text-xs font-black text-slate-900 uppercase tracking-wider">03 · Dinámica de crecimiento</h3>
+                    </div>
+
+                    <!-- Crecimiento mensual de ingresos -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="input-rev-growth" class="text-xs sm:text-sm font-semibold text-slate-700">Crecimiento ingresos (% / mes)</label>
+                            <div class="relative w-28 shrink-0">
+                                <input id="input-rev-growth" type="number" min="-50" max="100" step="0.5" value="8"
+                                    class="w-full pl-3 pr-7 py-1.5 text-right text-sm font-extrabold text-emerald-700 bg-emerald-50/70 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-emerald-600 text-xs font-bold">%</span>
+                            </div>
+                        </div>
+                        <input id="slider-rev-growth" type="range" min="-20" max="40" step="0.5" value="8" class="no-print">
+                    </div>
+
+                    <!-- Crecimiento mensual de gastos -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="input-exp-growth" class="text-xs sm:text-sm font-semibold text-slate-700">Crecimiento gastos (% / mes)</label>
+                            <div class="relative w-28 shrink-0">
+                                <input id="input-exp-growth" type="number" min="-50" max="100" step="0.5" value="2"
+                                    class="w-full pl-3 pr-7 py-1.5 text-right text-sm font-extrabold text-rose-700 bg-rose-50/70 border border-rose-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500 transition">
+                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-rose-600 text-xs font-bold">%</span>
+                            </div>
+                        </div>
+                        <input id="slider-exp-growth" type="range" min="-20" max="40" step="0.5" value="2" class="no-print">
+                    </div>
+                </div>
+            </aside>
+
+            <!-- COLUMNA DERECHA: BANNER SEMÁFORO, KPIs, GRÁFICO Y TABLA -->
+            <div class="lg:col-span-7 space-y-6">
+
+                <!-- Banner de Diagnóstico / Semáforo -->
+                <div id="alert-banner" class="rounded-3xl border p-4 sm:p-5 transition-colors duration-300 bg-amber-50 border-amber-200 text-amber-950 print-card">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div id="alert-icon-container" class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-amber-100 text-amber-700">
+                            <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0"></i>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 min-w-0">
+                            <span id="alert-badge" class="text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-200/80 text-amber-900">Precaución</span>
+                            <h3 id="alert-title" class="text-sm sm:text-base font-black leading-snug">Zona de vigilancia de liquidez</h3>
+                        </div>
+                    </div>
+                    <p id="alert-description" class="text-xs sm:text-sm opacity-90 leading-relaxed sm:pl-12">
+                        Tu caja actual te otorga entre 3 y 6 meses de operación. Es recomendable optimizar costos variables o acelerar cierres comerciales antes de bajar de los 3 meses.
+                    </p>
+                </div>
+
+                <!-- Grid de 4 Tarjetas KPI -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                    <!-- KPI 1: Burn Rate Bruto -->
+                    <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm print-card">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-black uppercase tracking-wider text-slate-500">Burn Rate Bruto (Mes 1)</span>
+                            <span class="p-1.5 rounded-lg bg-slate-100 text-slate-600 shrink-0">
+                                <i data-lucide="credit-card" class="w-4 h-4 shrink-0"></i>
+                            </span>
+                        </div>
+                        <div id="kpi-gross-burn" class="text-2xl sm:text-3xl font-black text-slate-900 mt-2 tracking-tight">$15,000</div>
+                        <p class="text-xs text-slate-500 mt-1">Salida operativa total sin descontar ventas</p>
+                    </div>
+
+                    <!-- KPI 2: Burn Rate Neto -->
+                    <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm print-card">
+                        <div class="flex items-center justify-between gap-2">
+                            <span id="kpi-net-burn-label" class="text-[11px] font-black uppercase tracking-wider text-slate-500">Burn Rate Neto (Mes 1)</span>
+                            <span id="kpi-net-burn-pill" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 whitespace-nowrap">Déficit mensual</span>
+                        </div>
+                        <div id="kpi-net-burn" class="text-2xl sm:text-3xl font-black text-rose-600 mt-2 tracking-tight">$8,500</div>
+                        <p id="kpi-net-burn-sub" class="text-xs text-slate-500 mt-1">Gastos ($15,000) - Ingresos ($6,500)</p>
+                    </div>
+
+                    <!-- KPI 3: Runway Estimado -->
+                    <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm print-card">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-black uppercase tracking-wider text-slate-500">Runway Estimado</span>
+                            <span id="kpi-runway-dot" class="w-3 h-3 rounded-full bg-amber-500 ring-4 ring-amber-100 shrink-0"></span>
+                        </div>
+                        <div id="kpi-runway" class="text-2xl sm:text-3xl font-black text-slate-900 mt-2 tracking-tight">7.8 meses</div>
+                        <p id="kpi-runway-sub" class="text-xs text-slate-500 mt-1">Proyección dinámica considerando crecimiento</p>
+                    </div>
+
+                    <!-- KPI 4: Punto de Equilibrio -->
+                    <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm print-card">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-black uppercase tracking-wider text-slate-500">Punto de Equilibrio</span>
+                            <span class="p-1.5 rounded-lg bg-brand-blue/10 text-brand-blue shrink-0">
+                                <i data-lucide="target" class="w-4 h-4 shrink-0"></i>
+                            </span>
+                        </div>
+                        <div id="kpi-breakeven" class="text-2xl sm:text-3xl font-black text-brand-blue mt-2 tracking-tight">Mes 16</div>
+                        <p id="kpi-breakeven-sub" class="text-xs text-slate-500 mt-1">Mes en que ingresos &ge; gastos</p>
+                    </div>
+                </div>
+
+                <!-- Gráfico Interactivo (24 meses) -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm print-card">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+                        <div>
+                            <h3 class="text-base font-black text-slate-900">Proyección de Caja, Ingresos y Gastos (24 meses)</h3>
+                            <p class="text-xs text-slate-500">Evolución del saldo bancario frente a flujos operativos mensuales</p>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs font-semibold shrink-0">
+                            <span class="inline-flex items-center gap-1.5 text-slate-600">
+                                <span class="w-2.5 h-2.5 rounded-full bg-brand-blue"></span> Caja
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-slate-600">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Ingresos
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-slate-600">
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Gastos
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="relative w-full h-72 sm:h-80">
+                        <canvas id="runwayChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Tabla Desglose Mes a Mes -->
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden print-card">
+                    <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+                        <div>
+                            <h3 class="text-base font-black text-slate-900">Detalle Financiero Mes a Mes</h3>
+                            <p class="text-xs text-slate-500">Flujo proyectado a 24 meses con alertas de quiebre de caja o equilibrio</p>
+                        </div>
+                        <button id="btn-toggle-table" type="button"
+                            class="no-print text-xs font-bold text-brand-blue hover:text-brand-blue-dark bg-brand-blue/10 hover:bg-brand-blue/20 px-3.5 py-1.5 rounded-xl transition self-start sm:self-auto cursor-pointer whitespace-nowrap">
+                            Expandir 24 meses
+                        </button>
+                    </div>
+
+                    <div id="table-wrapper" class="overflow-x-auto max-h-80 custom-scrollbar transition-all">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-slate-900 text-white sticky top-0 z-10">
+                                <tr class="text-[10px] sm:text-[11px] font-black uppercase tracking-wider">
+                                    <th class="py-3 px-3 sm:px-4 whitespace-nowrap">Mes</th>
+                                    <th class="py-3 px-2.5 sm:px-4 text-right whitespace-nowrap">Ingresos</th>
+                                    <th class="py-3 px-2.5 sm:px-4 text-right whitespace-nowrap">Gastos</th>
+                                    <th class="py-3 px-2.5 sm:px-4 text-right whitespace-nowrap">Burn Neto</th>
+                                    <th class="py-3 px-2.5 sm:px-4 text-right whitespace-nowrap">Caja</th>
+                                    <th class="py-3 px-3 sm:px-4 text-center whitespace-nowrap">Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="projection-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                                <!-- Filas dinámicas JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="sm:hidden px-4 py-2 bg-slate-50 border-t border-slate-100 text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
+                        <i data-lucide="move-horizontal" class="w-3.5 h-3.5 shrink-0"></i>
+                        <span>Desliza la tabla horizontalmente para ver todas las columnas</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 04 · GLOSARIO DE INDICADORES -->
+        <section class="mt-12 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm print-card">
+            <div class="flex items-center gap-2.5 mb-6">
+                <div class="w-8 h-8 rounded-xl bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0">
+                    <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
+                </div>
+                <div>
+                    <span class="text-[11px] font-black uppercase tracking-wider text-brand-orange block">04 · Glosario Financiero</span>
+                    <h2 class="text-xl sm:text-2xl font-black text-slate-900">¿Qué mide este diagnóstico de liquidez?</h2>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4">
+                    <h3 class="font-bold text-slate-900 text-sm mb-1.5">Burn Rate Bruto</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Total de egresos mensuales (nómina, alquiler, CSS, marketing y costos variables) antes de contar las ventas cobradas.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4">
+                    <h3 class="font-bold text-slate-900 text-sm mb-1.5">Burn Rate Neto</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Efectivo real que consume tu operación cada mes (Gastos menos Ingresos). Cuando los ingresos superan los gastos, pasas a superávit.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4">
+                    <h3 class="font-bold text-slate-900 text-sm mb-1.5">Runway (Pista de Caja)</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Cantidad de meses que puede operar tu empresa con el efectivo actual antes de quedarse sin fondos bancarios.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4">
+                    <h3 class="font-bold text-slate-900 text-sm mb-1.5">Punto de Equilibrio</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">El mes exacto en que tus ingresos proyectados igualan o superan tus gastos, volviendo autosostenible el negocio.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BANNER CTA ESCUDO PREVENTIVO / COMPLEMENTO -->
+        <section id="cta-banner" class="no-print mt-10 bg-slate-900 text-white rounded-3xl p-6 sm:p-10 relative overflow-hidden shadow-2xl">
+            <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                <div class="max-w-2xl">
+                    <span class="inline-flex items-center gap-1.5 bg-brand-orange/20 text-brand-orange-light px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider mb-3">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5 shrink-0"></i>
+                        Blindaje Financiero y Legal
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black tracking-tight mb-2">
+                        ¿Necesitas blindar tus contratos o analizar tu margen mensual?
+                    </h2>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Evita fugas de caja por multas ante DGI/Mitradel o contratos mal redactados. Complementa este análisis con nuestro Simulador de Estado de Resultados o agenda una revisión preventiva.
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
+                    <a href="/simulador-estado-resultados"
+                        class="w-full sm:w-auto whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-2 bg-brand-orange hover:bg-brand-orange-dark text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-lg transition">
+                        <span>Ver Estado de Resultados</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
+                    </a>
+                    <a id="cta-wa-btn" href="https://wa.me/50765461527" target="_blank" rel="noopener noreferrer"
+                        class="w-full sm:w-auto whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold text-sm px-6 py-3.5 rounded-xl border border-white/20 transition">
+                        <span>Hablar con un Consultor</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Canónico Oficial -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- Columna 1: Marca y Redes -->
+                <div class="flex flex-col items-start">
+                    <a href="/" class="text-xl font-bold text-white tracking-tight mb-3 hover:text-brand-orange transition inline-block">Aizprua S.E.</a>
+                    <p class="text-sm text-slate-400 mb-3 leading-relaxed">Tu aliado legal y empresarial en Panamá.</p>
+                    <div class="flex gap-3">
+                        <a target="_blank" rel="noopener noreferrer" href="https://instagram.com/aizpruase"
+                            class="w-10 h-10 bg-slate-800 hover:bg-pink-600 rounded-full flex items-center justify-center text-white transition"
+                            aria-label="Instagram">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                            </svg>
+                        </a>
+                        <a target="_blank" rel="noopener noreferrer" href="https://facebook.com/aizpruase"
+                            class="w-10 h-10 bg-slate-800 hover:bg-brand-blue rounded-full flex items-center justify-center text-white transition"
+                            aria-label="Facebook">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
+                        </a>
+                        <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@AizpruaSE"
+                            class="w-10 h-10 bg-slate-800 hover:bg-red-600 rounded-full flex items-center justify-center text-white transition"
+                            aria-label="YouTube">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                            </svg>
+                        </a>
+                        <a href="https://wa.me/50765461527" target="_blank"
+                            class="w-10 h-10 bg-slate-800 hover:bg-green-500 rounded-full flex items-center justify-center text-white transition"
+                            aria-label="WhatsApp" rel="noopener noreferrer">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Soluciones -->
+                <div>
+                    <h4 class="font-bold text-white mb-4">Soluciones</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="https://escudo.aizprua.com/" class="hover:text-white transition">Escudo Preventivo</a></li>
+                        <li><a href="/llave-en-mano" class="hover:text-white transition">Servicio Llave en Mano</a></li>
+                        <li><a href="/simulador-estado-resultados" class="hover:text-white transition">Simulador Estado de Resultados</a></li>
+                        <li><a href="/recursos" class="hover:text-white transition">Recursos y Calculadoras</a></li>
+                        <li><a href="/tienda" class="hover:text-white transition font-semibold text-brand-orange-light">Tienda Online</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Contacto -->
+                <div>
+                    <h4 class="font-bold text-white mb-4">Contacto</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="https://wa.me/50765461527" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">WhatsApp: +507 6546-1527</a></li>
+                        <li><a href="mailto:info@aizprua.com" class="hover:text-white transition">info@aizprua.com</a></li>
+                        <li>Panamá Oeste, La Chorrera</li>
+                    </ul>
+                </div>
+
+                <!-- Columna 4: Cumplimiento Legal -->
+                <div>
+                    <h4 class="font-bold text-white mb-4">Cumplimiento Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="/privacidad" class="hover:text-white transition">Política de Privacidad (Ley 81)</a></li>
+                        <li><a href="/terminos" class="hover:text-white transition">Términos y Condiciones</a></li>
+                        <li><a href="https://whatsapp.com/channel/0029Va64qHbJJhzeH6DHa61a" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-semibold transition">Comunidad Oficial WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 text-center text-xs text-slate-400">
+                &copy; 2026 Aizprua S.E. Firma Legal y Empresarial en Panamá. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            lucide.createIcons();
+
+            // Barra de progreso de lectura
+            window.addEventListener('scroll', () => {
+                const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+                const bar = document.getElementById('progress-bar');
+                if (bar) bar.style.width = scrolled + '%';
+            });
+
+            const DEFAULT_STATE = {
+                cash: 60000,
+                fixedExpenses: 12000,
+                varExpenses: 3000,
+                recurringRev: 5000,
+                projectedRev: 1500,
+                revGrowth: 8,
+                expGrowth: 2,
+                scenario: 'realista'
+            };
+
+            let state = { ...DEFAULT_STATE };
+            let chartInstance = null;
+            let isTableExpanded = false;
+            let latestSimulation = null;
+
+            const SCENARIOS = {
+                optimista: { revMult: 1.20, expMult: 0.90, label: 'Optimista (+20% Ing / -10% Gst)' },
+                realista:  { revMult: 1.00, expMult: 1.00, label: 'Realista' },
+                pesimista: { revMult: 0.80, expMult: 1.15, label: 'Pesimista (-20% Ing / +15% Gst)' }
+            };
+
+            const formatCurrency = (val) => {
+                const rounded = Math.round(val);
+                const prefix = rounded < 0 ? '-$' : '$';
+                return prefix + Math.abs(rounded).toLocaleString('en-US');
+            };
+
+            const controlBindings = [
+                { key: 'cash', inputId: 'input-cash', sliderId: 'slider-cash' },
+                { key: 'fixedExpenses', inputId: 'input-fixed-expenses', sliderId: 'slider-fixed-expenses' },
+                { key: 'varExpenses', inputId: 'input-var-expenses', sliderId: 'slider-var-expenses' },
+                { key: 'recurringRev', inputId: 'input-recurring-rev', sliderId: 'slider-recurring-rev' },
+                { key: 'projectedRev', inputId: 'input-projected-rev', sliderId: 'slider-projected-rev' },
+                { key: 'revGrowth', inputId: 'input-rev-growth', sliderId: 'slider-rev-growth' },
+                { key: 'expGrowth', inputId: 'input-exp-growth', sliderId: 'slider-exp-growth' }
+            ];
+
+            function initControls() {
+                controlBindings.forEach(({ key, inputId, sliderId }) => {
+                    const inputEl = document.getElementById(inputId);
+                    const sliderEl = document.getElementById(sliderId);
+                    if (!inputEl || !sliderEl) return;
+
+                    inputEl.addEventListener('input', (e) => {
+                        let val = parseFloat(e.target.value);
+                        if (isNaN(val)) val = 0;
+                        state[key] = val;
+                        const min = parseFloat(sliderEl.min);
+                        const max = parseFloat(sliderEl.max);
+                        sliderEl.value = Math.min(Math.max(val, min), max);
+                        updateSimulation();
+                    });
+
+                    sliderEl.addEventListener('input', (e) => {
+                        const val = parseFloat(e.target.value);
+                        state[key] = val;
+                        inputEl.value = val;
+                        updateSimulation();
+                    });
+                });
+
+                document.querySelectorAll('.scenario-btn').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const selected = btn.getAttribute('data-scenario');
+                        if (SCENARIOS[selected]) {
+                            state.scenario = selected;
+                            updateScenarioUI();
+                            updateSimulation();
+                        }
+                    });
+                });
+
+                document.getElementById('btn-reset').addEventListener('click', () => {
+                    state = { ...DEFAULT_STATE };
+                    syncAllInputsFromState();
+                    updateScenarioUI();
+                    updateSimulation();
+                    showToast('Valores restablecidos al escenario base');
+                });
+
+                document.getElementById('btn-toggle-table').addEventListener('click', () => {
+                    isTableExpanded = !isTableExpanded;
+                    const wrapper = document.getElementById('table-wrapper');
+                    const btn = document.getElementById('btn-toggle-table');
+                    if (isTableExpanded) {
+                        wrapper.classList.remove('max-h-80');
+                        wrapper.classList.add('max-h-[42rem]');
+                        btn.textContent = 'Contraer tabla';
+                    } else {
+                        wrapper.classList.add('max-h-80');
+                        wrapper.classList.remove('max-h-[42rem]');
+                        btn.textContent = 'Expandir 24 meses';
+                    }
+                });
+
+                document.getElementById('btn-copy-summary').addEventListener('click', copySummaryToClipboard);
+            }
+
+            function syncAllInputsFromState() {
+                controlBindings.forEach(({ key, inputId, sliderId }) => {
+                    const inputEl = document.getElementById(inputId);
+                    const sliderEl = document.getElementById(sliderId);
+                    if (inputEl) inputEl.value = state[key];
+                    if (sliderEl) {
+                        const min = parseFloat(sliderEl.min);
+                        const max = parseFloat(sliderEl.max);
+                        sliderEl.value = Math.min(Math.max(state[key], min), max);
+                    }
+                });
+            }
+
+            function updateScenarioUI() {
+                document.querySelectorAll('.scenario-btn').forEach((btn) => {
+                    const sc = btn.getAttribute('data-scenario');
+                    if (sc === state.scenario) {
+                        btn.className = 'scenario-btn px-4 py-3 rounded-2xl border text-left transition cursor-pointer border-brand-blue bg-blue-50/70 ring-2 ring-brand-blue/20';
+                    } else {
+                        btn.className = 'scenario-btn px-4 py-3 rounded-2xl border text-left transition cursor-pointer border-slate-200 bg-slate-50 hover:bg-slate-100/80';
+                    }
+                });
+            }
+
+            function runFinancialModel() {
+                const mult = SCENARIOS[state.scenario] || SCENARIOS.realista;
+
+                const baseRevMonth1 = (state.recurringRev + state.projectedRev) * mult.revMult;
+                const baseExpMonth1 = (state.fixedExpenses + state.varExpenses) * mult.expMult;
+
+                const revGrowthRate = state.revGrowth / 100;
+                const expGrowthRate = state.expGrowth / 100;
+
+                const monthsData = [];
+                let currentCash = state.cash;
+                let zeroCashMonthExact = null;
+                let zeroCashMonthIndex = null;
+                let breakEvenMonth = null;
+
+                for (let m = 1; m <= 24; m++) {
+                    const rev = baseRevMonth1 * Math.pow(1 + revGrowthRate, m - 1);
+                    const exp = baseExpMonth1 * Math.pow(1 + expGrowthRate, m - 1);
+                    const netBurn = exp - rev;
+
+                    if (breakEvenMonth === null && rev >= exp) {
+                        breakEvenMonth = m;
+                    }
+
+                    const prevCash = currentCash;
+                    currentCash = prevCash - netBurn;
+
+                    if (zeroCashMonthExact === null && currentCash <= 0) {
+                        zeroCashMonthIndex = m;
+                        if (prevCash <= 0) {
+                            zeroCashMonthExact = 0;
+                        } else if (netBurn > 0) {
+                            zeroCashMonthExact = (m - 1) + (prevCash / netBurn);
+                        } else {
+                            zeroCashMonthExact = m;
+                        }
+                    }
+
+                    monthsData.push({
+                        month: m,
+                        label: `Mes ${m}`,
+                        revenue: rev,
+                        expenses: exp,
+                        netBurn: netBurn,
+                        cashRemaining: Math.max(0, currentCash),
+                        rawCash: currentCash,
+                        isBreakEven: breakEvenMonth === m,
+                        isDepleted: zeroCashMonthIndex === m
+                    });
+                }
+
+                const month1NetBurn = baseExpMonth1 - baseRevMonth1;
+                let runwayMonths = null;
+                let isInfinite = false;
+
+                if (state.cash <= 0 && month1NetBurn > 0) {
+                    runwayMonths = 0;
+                } else if (zeroCashMonthExact !== null) {
+                    runwayMonths = zeroCashMonthExact;
+                } else {
+                    const lastMonth = monthsData[monthsData.length - 1];
+                    if (lastMonth.netBurn <= 0) {
+                        isInfinite = true;
+                    } else {
+                        const extraMonths = lastMonth.cashRemaining / lastMonth.netBurn;
+                        runwayMonths = 24 + extraMonths;
+                    }
+                }
+
+                return {
+                    month1GrossBurn: baseExpMonth1,
+                    month1Rev: baseRevMonth1,
+                    month1NetBurn: month1NetBurn,
+                    runwayMonths,
+                    isInfinite,
+                    breakEvenMonth,
+                    zeroCashMonthIndex,
+                    monthsData
+                };
+            }
+
+            function updateSimulation() {
+                const sim = runFinancialModel();
+                latestSimulation = sim;
+
+                document.getElementById('kpi-gross-burn').textContent = formatCurrency(sim.month1GrossBurn);
+
+                const netBurnEl = document.getElementById('kpi-net-burn');
+                const netBurnPill = document.getElementById('kpi-net-burn-pill');
+                const netBurnLabel = document.getElementById('kpi-net-burn-label');
+                const netBurnSub = document.getElementById('kpi-net-burn-sub');
+
+                if (sim.month1NetBurn > 0) {
+                    netBurnLabel.textContent = 'Burn Rate Neto (Mes 1)';
+                    netBurnEl.textContent = formatCurrency(sim.month1NetBurn);
+                    netBurnEl.className = 'text-2xl sm:text-3xl font-black text-rose-600 mt-2 tracking-tight';
+                    netBurnPill.textContent = 'Quema de caja';
+                    netBurnPill.className = 'text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 whitespace-nowrap';
+                } else if (sim.month1NetBurn < 0) {
+                    netBurnLabel.textContent = 'Superávit Neto (Mes 1)';
+                    netBurnEl.textContent = '+' + formatCurrency(Math.abs(sim.month1NetBurn));
+                    netBurnEl.className = 'text-2xl sm:text-3xl font-black text-emerald-600 mt-2 tracking-tight';
+                    netBurnPill.textContent = 'Cash-flow positivo';
+                    netBurnPill.className = 'text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 whitespace-nowrap';
+                } else {
+                    netBurnLabel.textContent = 'Burn Rate Neto (Mes 1)';
+                    netBurnEl.textContent = '$0';
+                    netBurnEl.className = 'text-2xl sm:text-3xl font-black text-slate-800 mt-2 tracking-tight';
+                    netBurnPill.textContent = 'Equilibrio exacto';
+                    netBurnPill.className = 'text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap';
+                }
+                netBurnSub.textContent = `Gastos (${formatCurrency(sim.month1GrossBurn)}) - Ingresos (${formatCurrency(sim.month1Rev)})`;
+
+                const runwayEl = document.getElementById('kpi-runway');
+                const runwaySub = document.getElementById('kpi-runway-sub');
+                let statusLevel = 'green';
+
+                if (sim.isInfinite) {
+                    runwayEl.textContent = 'Sostenible';
+                    runwayEl.className = 'text-2xl sm:text-3xl font-black text-emerald-600 mt-2 tracking-tight';
+                    runwaySub.textContent = 'La caja no se agota en el horizonte proyectado';
+                    statusLevel = 'green';
+                } else {
+                    const r = sim.runwayMonths;
+                    if (r > 24) {
+                        runwayEl.textContent = '+24 meses';
+                        runwaySub.textContent = `Estimado total: ~${r.toFixed(1)} meses`;
+                        statusLevel = 'green';
+                    } else {
+                        runwayEl.textContent = `${r.toFixed(1)} ${r === 1 ? 'mes' : 'meses'}`;
+                        runwaySub.textContent = sim.zeroCashMonthIndex
+                            ? `Caja llegaría a $0 durante el Mes ${sim.zeroCashMonthIndex}`
+                            : 'Proyección dinámica con crecimiento';
+
+                        if (r < 3) {
+                            statusLevel = 'red';
+                        } else if (r <= 6) {
+                            statusLevel = 'yellow';
+                        } else {
+                            statusLevel = 'green';
+                        }
+                    }
+                    runwayEl.className = statusLevel === 'red'
+                        ? 'text-2xl sm:text-3xl font-black text-rose-600 mt-2 tracking-tight'
+                        : statusLevel === 'yellow'
+                            ? 'text-2xl sm:text-3xl font-black text-amber-600 mt-2 tracking-tight'
+                            : 'text-2xl sm:text-3xl font-black text-emerald-600 mt-2 tracking-tight';
+                }
+
+                updateAlertBanner(statusLevel, sim);
+
+                const beEl = document.getElementById('kpi-breakeven');
+                const beSub = document.getElementById('kpi-breakeven-sub');
+
+                if (sim.breakEvenMonth === 1) {
+                    beEl.textContent = 'Alcanzado (Mes 1)';
+                    beEl.className = 'text-2xl sm:text-3xl font-black text-emerald-600 mt-2 tracking-tight';
+                    beSub.textContent = 'Tus ingresos cubren tus gastos desde hoy';
+                } else if (sim.breakEvenMonth !== null) {
+                    const survivedToBE = sim.zeroCashMonthIndex === null || sim.breakEvenMonth <= sim.zeroCashMonthIndex;
+                    beEl.textContent = `Mes ${sim.breakEvenMonth}`;
+                    beEl.className = survivedToBE
+                        ? 'text-2xl sm:text-3xl font-black text-brand-blue mt-2 tracking-tight'
+                        : 'text-2xl sm:text-3xl font-black text-amber-600 mt-2 tracking-tight';
+                    beSub.textContent = survivedToBE
+                        ? 'Llegas al equilibrio con caja disponible'
+                        : `Advertencia: te quedas sin caja antes (Mes ${sim.zeroCashMonthIndex})`;
+                } else {
+                    beEl.textContent = '> 24 meses';
+                    beEl.className = 'text-2xl sm:text-3xl font-black text-slate-500 mt-2 tracking-tight';
+                    beSub.textContent = 'No se alcanza equilibrio en los próximos 2 años';
+                }
+
+                // Actualizar enlaces WhatsApp dinámicamente
+                const runwayWaText = sim.isInfinite ? 'Sostenible' : `${sim.runwayMonths.toFixed(1)} meses`;
+                const waMsg = encodeURIComponent(`Hola Aizprua S.E., simulé mi Burn Rate y Runway: Caja ${formatCurrency(state.cash)}, Burn Neto ${formatCurrency(sim.month1NetBurn)}/mes, Runway ${runwayWaText}. Deseo asesoría para blindar y optimizar mi empresa.`);
+                const ctaWa = document.getElementById('cta-wa-btn');
+                if (ctaWa) ctaWa.href = `https://wa.me/50765461527?text=${waMsg}`;
+
+                renderChart(sim);
+                renderTable(sim);
+            }
+
+            function updateAlertBanner(level, sim) {
+                const banner = document.getElementById('alert-banner');
+                const iconContainer = document.getElementById('alert-icon-container');
+                const badge = document.getElementById('alert-badge');
+                const title = document.getElementById('alert-title');
+                const desc = document.getElementById('alert-description');
+                const dot = document.getElementById('kpi-runway-dot');
+
+                if (level === 'red') {
+                    banner.className = 'rounded-3xl border p-4 sm:p-5 transition-colors duration-300 bg-rose-50 border-rose-200 text-rose-950 print-card';
+                    iconContainer.className = 'w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-rose-100 text-rose-600';
+                    iconContainer.innerHTML = '<i data-lucide="alert-octagon" class="w-5 h-5 shrink-0"></i>';
+                    badge.className = 'text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rose-200 text-rose-900';
+                    badge.textContent = 'Alerta Crítica (< 3 meses)';
+                    title.textContent = 'Zona de peligro inmediato de liquidez';
+                    desc.textContent = `Tu caja se agotará en ${sim.runwayMonths.toFixed(1)} meses. Urge recortar gastos no esenciales, acelerar cobranzas o asegurar capital puente de inmediato.`;
+                    dot.className = 'w-3 h-3 rounded-full bg-rose-500 ring-4 ring-rose-100 shrink-0';
+                } else if (level === 'yellow') {
+                    banner.className = 'rounded-3xl border p-4 sm:p-5 transition-colors duration-300 bg-amber-50 border-amber-200 text-amber-950 print-card';
+                    iconContainer.className = 'w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-amber-100 text-amber-700';
+                    iconContainer.innerHTML = '<i data-lucide="alert-triangle" class="w-5 h-5 shrink-0"></i>';
+                    badge.className = 'text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-200/80 text-amber-900';
+                    badge.textContent = 'Precaución (3 - 6 meses)';
+                    title.textContent = 'Margen de maniobra limitado';
+                    desc.textContent = `Tienes ${sim.runwayMonths.toFixed(1)} meses de pista de despegue. Es el momento clave para ajustar estructura de costos o iniciar financiamiento (suele tomar 3-6 meses).`;
+                    dot.className = 'w-3 h-3 rounded-full bg-amber-500 ring-4 ring-amber-100 shrink-0';
+                } else {
+                    banner.className = 'rounded-3xl border p-4 sm:p-5 transition-colors duration-300 bg-emerald-50 border-emerald-200 text-emerald-950 print-card';
+                    iconContainer.className = 'w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-emerald-100 text-emerald-600';
+                    iconContainer.innerHTML = '<i data-lucide="check-circle-2" class="w-5 h-5 shrink-0"></i>';
+                    badge.className = 'text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-200/80 text-emerald-900';
+                    badge.textContent = 'Saludable (> 6 meses)';
+                    title.textContent = sim.isInfinite ? 'Operación autosostenible' : 'Colchón financiero saludable';
+                    desc.textContent = sim.isInfinite
+                        ? 'Tu flujo de caja proyectado permite operar indefinidamente y alcanzar rentabilidad sin quedarte sin liquidez.'
+                        : 'Cuentas con más de 6 meses de runway. Mantén disciplina en el crecimiento de gastos para llegar al punto de equilibrio con holgura.';
+                    dot.className = 'w-3 h-3 rounded-full bg-emerald-500 ring-4 ring-emerald-100 shrink-0';
+                }
+                if (window.lucide) lucide.createIcons();
+            }
+
+            function renderChart(sim) {
+                const ctx = document.getElementById('runwayChart').getContext('2d');
+                const labels = sim.monthsData.map((d) => `M${d.month}`);
+                const cashSeries = sim.monthsData.map((d) => Math.round(d.cashRemaining));
+                const revSeries = sim.monthsData.map((d) => Math.round(d.revenue));
+                const expSeries = sim.monthsData.map((d) => Math.round(d.expenses));
+
+                const pointRadii = sim.monthsData.map((d) => (d.isBreakEven || d.isDepleted ? 6 : 2.5));
+                const pointColors = sim.monthsData.map((d) => {
+                    if (d.isDepleted) return '#e11d48';
+                    if (d.isBreakEven) return '#FF8A1E';
+                    return '#3849C8';
+                });
+
+                if (chartInstance) {
+                    chartInstance.data.labels = labels;
+                    chartInstance.data.datasets[0].data = cashSeries;
+                    chartInstance.data.datasets[0].pointRadius = pointRadii;
+                    chartInstance.data.datasets[0].pointBackgroundColor = pointColors;
+                    chartInstance.data.datasets[1].data = revSeries;
+                    chartInstance.data.datasets[2].data = expSeries;
+                    chartInstance.update('none');
+                    return;
+                }
+
+                chartInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [
+                            {
+                                label: 'Saldo en Caja ($)',
+                                data: cashSeries,
+                                borderColor: '#3849C8',
+                                backgroundColor: 'rgba(56, 73, 200, 0.08)',
+                                borderWidth: 2.5,
+                                fill: true,
+                                tension: 0.25,
+                                pointRadius: pointRadii,
+                                pointHoverRadius: 6,
+                                pointBackgroundColor: pointColors,
+                                yAxisID: 'y'
+                            },
+                            {
+                                label: 'Ingresos Mensuales ($)',
+                                data: revSeries,
+                                borderColor: '#10b981',
+                                backgroundColor: 'transparent',
+                                borderWidth: 2,
+                                tension: 0.25,
+                                pointRadius: 2,
+                                yAxisID: 'y'
+                            },
+                            {
+                                label: 'Gastos Mensuales ($)',
+                                data: expSeries,
+                                borderColor: '#f43f5e',
+                                backgroundColor: 'transparent',
+                                borderWidth: 2,
+                                borderDash: [5, 5],
+                                tension: 0.25,
+                                pointRadius: 2,
+                                yAxisID: 'y'
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: {
+                            mode: 'index',
+                            intersect: false
+                        },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                backgroundColor: '#0F172A',
+                                titleColor: '#F8FAFC',
+                                bodyColor: '#E2E8F0',
+                                padding: 12,
+                                cornerRadius: 10,
+                                callbacks: {
+                                    title: function (items) {
+                                        const idx = items[0].dataIndex;
+                                        const item = latestSimulation.monthsData[idx];
+                                        let extra = '';
+                                        if (item.isDepleted) extra = ' · FIN DE RUNWAY';
+                                        else if (item.isBreakEven) extra = ' · PUNTO DE EQUILIBRIO';
+                                        return `Mes ${item.month}${extra}`;
+                                    },
+                                    label: function (context) {
+                                        return ` ${context.dataset.label}: ${formatCurrency(context.parsed.y)}`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: { display: false },
+                                ticks: {
+                                    color: '#64748b',
+                                    font: { size: 11, family: 'Inter' }
+                                }
+                            },
+                            y: {
+                                beginAtZero: true,
+                                grid: { color: '#f1f5f9' },
+                                ticks: {
+                                    color: '#64748b',
+                                    font: { size: 11, family: 'Inter' },
+                                    callback: function (value) {
+                                        if (Math.abs(value) >= 1000) {
+                                            return '$' + (value / 1000).toFixed(0) + 'k';
+                                        }
+                                        return '$' + value;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function renderTable(sim) {
+                const tbody = document.getElementById('projection-table-body');
+                const rowsHtml = sim.monthsData.map((row) => {
+                    const isPositiveFlow = row.netBurn <= 0;
+                    const burnDisplay = row.netBurn > 0
+                        ? `-${formatCurrency(row.netBurn)}`
+                        : `+${formatCurrency(Math.abs(row.netBurn))}`;
+
+                    let rowBg = 'hover:bg-slate-50/80';
+                    let badgeHtml = '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600">Operando</span>';
+
+                    if (row.rawCash <= 0) {
+                        rowBg = 'bg-rose-50/60 hover:bg-rose-50';
+                        badgeHtml = row.isDepleted
+                            ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">Sin caja ($0)</span>'
+                            : '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-rose-100/70 text-rose-600">Agotada</span>';
+                    } else if (row.isBreakEven) {
+                        rowBg = 'bg-blue-50/70 hover:bg-blue-50';
+                        badgeHtml = '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-brand-blue/10 text-brand-blue">Break-even</span>';
+                    } else if (isPositiveFlow) {
+                        badgeHtml = '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700">Superávit</span>';
+                    }
+
+                    return `
+                        <tr class="${rowBg} transition-colors">
+                            <td class="py-2.5 px-3 sm:px-4 font-semibold text-slate-800 whitespace-nowrap">Mes ${row.month}</td>
+                            <td class="py-2.5 px-2.5 sm:px-4 text-right text-emerald-700 font-medium whitespace-nowrap">${formatCurrency(row.revenue)}</td>
+                            <td class="py-2.5 px-2.5 sm:px-4 text-right text-slate-700 font-medium whitespace-nowrap">${formatCurrency(row.expenses)}</td>
+                            <td class="py-2.5 px-2.5 sm:px-4 text-right font-semibold whitespace-nowrap ${isPositiveFlow ? 'text-emerald-600' : 'text-rose-600'}">${burnDisplay}</td>
+                            <td class="py-2.5 px-2.5 sm:px-4 text-right font-bold whitespace-nowrap ${row.rawCash <= 0 ? 'text-rose-600' : 'text-slate-900'}">${formatCurrency(row.cashRemaining)}</td>
+                            <td class="py-2.5 px-3 sm:px-4 text-center whitespace-nowrap">${badgeHtml}</td>
+                        </tr>
+                    `;
+                }).join('');
+
+                tbody.innerHTML = rowsHtml;
+            }
+
+            function copySummaryToClipboard() {
+                if (!latestSimulation) return;
+                const sim = latestSimulation;
+                const scenarioLabel = SCENARIOS[state.scenario].label;
+                const runwayText = sim.isInfinite
+                    ? 'Sostenible (Caja positiva indefinida)'
+                    : `${sim.runwayMonths.toFixed(1)} meses`;
+                const beText = sim.breakEvenMonth ? `Mes ${sim.breakEvenMonth}` : 'Mayor a 24 meses';
+
+                const summaryText = [
+                    `*Diagnóstico de Burn Rate y Runway - Panamá (Aizprua S.E.)*`,
+                    `Escenario: ${scenarioLabel}`,
+                    `• Efectivo inicial en caja: ${formatCurrency(state.cash)} USD`,
+                    `• Burn Rate Bruto (Mes 1): ${formatCurrency(sim.month1GrossBurn)}/mes`,
+                    `• Ingresos Totales (Mes 1): ${formatCurrency(sim.month1Rev)}/mes`,
+                    `• Burn Rate Neto (Mes 1): ${sim.month1NetBurn > 0 ? formatCurrency(sim.month1NetBurn) + '/mes (déficit)' : '+' + formatCurrency(Math.abs(sim.month1NetBurn)) + '/mes (superávit)'}`,
+                    `• Runway Estimado: ${runwayText}`,
+                    `• Punto de Equilibrio (Break-even): ${beText}`,
+                    `Calculado en https://aizprua.com/simulador-runway`
+                ].join('\n');
+
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(summaryText).then(() => {
+                        showToast('Resumen ejecutivo copiado al portapapeles');
+                    }).catch(() => fallbackCopy(summaryText));
+                } else {
+                    fallbackCopy(summaryText);
+                }
+            }
+
+            function fallbackCopy(text) {
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-9999px';
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Resumen ejecutivo copiado al portapapeles');
+                } catch (err) {
+                    showToast('No se pudo copiar el resumen');
+                } finally {
+                    document.body.removeChild(textArea);
+                }
+            }
+
+            function showToast(message) {
+                const toast = document.getElementById('toast-notification');
+                const msgEl = document.getElementById('toast-message');
+                msgEl.textContent = message;
+                toast.classList.remove('translate-y-20', 'opacity-0');
+                setTimeout(() => {
+                    toast.classList.add('translate-y-20', 'opacity-0');
+                }, 2600);
+            }
+
+            window.addEventListener('DOMContentLoaded', () => {
+                initControls();
+                updateScenarioUI();
+                updateSimulation();
+            });
+        })();
+    </script>
+</body>
+</html>
