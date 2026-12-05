@@ -19,6 +19,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { cybersourceRequest } = require('./lib/cybersource-auth');
 const { runAudit } = require('./lib/scanner-engine');
+const { runSeoAudit } = require('./lib/seo-scanner');
 const { consultarHkaDgiInteligente, validarPazYSalvo } = require('./lib/ruc-service');
 
 // Secret para firmar tokens de sesión de pago (1 hora)
@@ -357,6 +358,26 @@ app.post(['/api/scan', '/verificador/api/scan'], async (req, res) => {
     console.error('[Verificador] Error en auditoría:', scanErr);
     return res.status(500).json({
       error: `Error al analizar el sitio: ${scanErr.message || 'Fallo inesperado'}`
+    });
+  }
+});
+
+// ============================================================
+// API: Auditor SEO 2026 (65 Factores On-Page, SERP & E-E-A-T)
+// ============================================================
+app.post(['/api/scan-seo', '/auditor-seo/api/scan'], async (req, res) => {
+  try {
+    const { url, keyword } = req.body || {};
+    if (!url || typeof url !== 'string') {
+      return res.status(400).json({ error: 'Debes proporcionar una URL válida para auditar.' });
+    }
+    console.log(`[Auditor SEO] Iniciando escaneo SEO para: ${url}${keyword ? ` (Keyword: ${keyword})` : ''}`);
+    const seoReport = await runSeoAudit(url, typeof keyword === 'string' ? keyword : '');
+    return res.json(seoReport);
+  } catch (seoErr) {
+    console.error('[Auditor SEO] Error en auditoría:', seoErr);
+    return res.status(500).json({
+      error: `Error al analizar SEO del sitio: ${seoErr.message || 'Fallo inesperado'}`
     });
   }
 });
@@ -878,6 +899,16 @@ app.get('/verificador', (req, res) => {
 app.get('/verificador.html', (req, res) => {
   const query = req.url.includes('?') ? req.url.substring(req.url.indexOf('?')) : '';
   res.redirect(301, '/verificador' + query);
+});
+
+// 10.1. Auditor SEO 2026 - 65 Factores (Canónica: /auditor-seo)
+app.get('/auditor-seo', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'auditor-seo.html'));
+});
+
+app.get(['/auditor-seo.html', '/auditoria-seo', '/auditoria-seo.html', '/analizador-seo', '/analizador-seo.html', '/seo-audit'], (req, res) => {
+  const query = req.url.includes('?') ? req.url.substring(req.url.indexOf('?')) : '';
+  res.redirect(301, '/auditor-seo' + query);
 });
 
 app.get(['/demo-100', '/verificador/demo-100', '/plantilla-100', '/plantilla-100.html'], (req, res) => {
