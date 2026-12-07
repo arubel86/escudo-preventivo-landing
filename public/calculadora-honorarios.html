@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth overflow-x-hidden">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <title>¿Cuánto Deberías Ganar por tus Servicios? | Aizprua S.E.</title>
+    <meta name="description"
+        content="Calcula cuánto deberías cobrar y ganar como consultor, freelancer o profesional independiente en Panamá según tu disponibilidad semanal y modelo de oferta.">
+
+    <!-- URL Canónica -->
+    <link rel="canonical" href="https://aizprua.com/calculadora-honorarios">
+
+    <!-- Favicon & Iconos Oficiales -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#3849C8">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://aizprua.com/calculadora-honorarios">
+    <meta property="og:title" content="¿Cuánto Deberías Ganar por tus Servicios? | Aizprua S.E.">
+    <meta property="og:description"
+        content="Calculadora interactiva para consultores, abogados, contadores, agencias y freelancers: compara sesiones sueltas vs. media jornada vs. día completo o iguala mensual.">
+    <meta property="og:image" content="https://aizprua.com/assets/aizprua-shield-og.jpg">
+    <meta property="og:image:secure_url" content="https://aizprua.com/assets/aizprua-shield-og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1080">
+    <meta property="og:image:height" content="1080">
+    <meta property="og:locale" content="es_PA">
+    <meta property="og:site_name" content="Aizprua S.E.">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Calculadora de Honorarios y Salario por Servicios | Aizprua S.E.">
+    <meta name="twitter:description" content="Descubre cuánto puedes facturar al mes según tus días libres y cómo empaquetar tus servicios sin quemarte por horas.">
+    <meta name="twitter:image" content="https://aizprua.com/assets/aizprua-shield-og.jpg">
+
+    <!-- Schema.org WebApplication & FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Calculadora de Honorarios e Ingresos por Servicios",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "All",
+          "url": "https://aizprua.com/calculadora-honorarios",
+          "description": "Calculadora interactiva en USD para consultores, freelancers y profesionales independientes que compara la capacidad mensual e ingresos potenciales entre sesiones sueltas, media jornada y día completo o iguala.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "provider": {
+            "@type": "LegalService",
+            "name": "Aizprua S.E.",
+            "url": "https://aizprua.com",
+            "telephone": "+50765461527"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Por qué vender sesiones sueltas limita mis ingresos como consultor o freelancer?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Porque aunque tengas varios clientes, tus horas semanales disponibles tienen un techo físico. Al empaquetar tu conocimiento en media jornada, día completo o igualas corporativas elevas el ticket promedio y alcanzas tu meta mensual usando menos porcentaje de tu capacidad."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo puedo cobrar honorarios altos a empresas en Panamá?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Además de estructurar una oferta de valor en paquetes o retainers, las empresas formales exigen RUC registrado ante la DGI, facturación electrónica válida y contratos de servicios profesionales claros."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-blue': '#3849C8',
+                        'brand-blue-dark': '#2D3A9F',
+                        'brand-blue-light': '#4F5ED4',
+                        'brand-orange': '#FF8A1E',
+                        'brand-orange-dark': '#E67A15',
+                        'brand-orange-light': '#FFA04A',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Tipografía Inter & Lucide Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        @media print {
+            header, #announcement-bar, #progress-bar, footer, #next-step-section, .no-print {
+                display: none !important;
+            }
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            main {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .print-card {
+                box-shadow: none !important;
+                border: 1px solid #E2E8F0 !important;
+                break-inside: avoid;
+            }
+        }
+    </style>
+
+    <!-- Google Analytics 4 -->
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CXEYK5X3WB"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-CXEYK5X3WB');
+    </script>
+</head>
+
+<body class="min-h-screen flex flex-col antialiased overflow-x-hidden selection:bg-brand-blue selection:text-white">
+
+    <!-- Barra de Progreso Canónica -->
+    <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-brand-orange z-[60] transition-all duration-75" style="width:0%"></div>
+
+    <!-- Barra Superior de Anuncios Canónica (relative) -->
+    <div id="announcement-bar" class="relative bg-slate-900 text-white text-xs py-2 px-4 z-50 border-b border-slate-800 text-center font-medium">
+        <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 flex-wrap">
+            <span class="inline-flex items-center gap-1.5 bg-brand-orange/20 text-brand-orange-light px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider">
+                <i data-lucide="briefcase" class="w-3.5 h-3.5 shrink-0"></i>
+                Servicios Profesionales Panamá 2026
+            </span>
+            <span>¿Ya vendes tus servicios pero las empresas te exigen RUC y factura fiscal DGI?</span>
+            <a href="/llave-en-mano"
+                class="inline-flex items-center gap-1 text-brand-orange hover:text-brand-orange-light font-bold underline ml-1 transition">
+                <span>Formalizar Plan Profesional o S.E.</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 shrink-0"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Navbar Canónico Oficial -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="/" class="flex items-center -my-4 group shrink-0" aria-label="Aizprua S.E. Inicio">
+                <img src="/assets/LOGOS PARA DIGITAL INDIVIDUALES-07.svg"
+                    onerror="this.onerror=null; this.src='assets/LOGOS PARA DIGITAL INDIVIDUALES-07.svg';"
+                    alt="Logo Aizprua S.E. - Firma Legal y Empresarial en Panamá"
+                    class="h-28 w-auto object-contain transition duration-200 sm:group-hover:scale-105"
+                    width="112" height="112">
+            </a>
+
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <a href="/recursos"
+                    class="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-bold text-slate-700 hover:text-brand-blue bg-slate-100 hover:bg-slate-200/80 px-3 sm:px-3.5 py-2 rounded-xl transition whitespace-nowrap">
+                    <i data-lucide="arrow-left" class="w-4 h-4 shrink-0"></i>
+                    <span class="hidden sm:inline">Volver a</span> Recursos
+                </a>
+
+                <a href="https://wa.me/50765461527?text=Hola%20Aizprua%20S.E.%2C%20acabo%20de%20calcular%20mis%20honorarios%20y%20quiero%20estructurar%20mi%20servicio%20y%20formalizaci%C3%B3n%20en%20Panam%C3%A1."
+                    target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold p-2 sm:py-2.5 sm:px-4 rounded-xl shadow-sm hover:shadow transition whitespace-nowrap"
+                    aria-label="Escribir a un Consultor por WhatsApp">
+                    <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+                    <span class="hidden sm:inline text-xs sm:text-sm">Escribir a un Consultor</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast -->
+    <div id="toast-notification" class="fixed bottom-5 left-4 right-4 sm:left-auto sm:right-5 z-50 flex justify-center sm:justify-end transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 border border-slate-700">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+            <span id="toast-message">Resumen copiado al portapapeles</span>
+        </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <main class="flex-grow max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <!-- Hero Personalizable -->
+        <section class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+            <div class="inline-flex items-center gap-2 bg-brand-blue/10 text-brand-blue border border-brand-blue/20 px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold uppercase tracking-wider mb-3">
+                <i data-lucide="calculator" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>Aizprua S.E. · Calculadora de Honorarios</span>
+            </div>
+
+            <h1 id="hero-dynamic-title" class="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight mb-3">
+                Calcula tu <span class="text-brand-blue">ingreso real</span> vendiendo servicios
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Descubre cuánto deberías ganar según tu disponibilidad real semanal y compara tres formas de empaquetar tu conocimiento en dólares (USD).
+            </p>
+        </section>
+
+        <!-- Selector Multi-Servicio / Rubro + Personalización de Nombre -->
+        <section class="no-print bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-sm mb-6">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                <div class="md:col-span-4">
+                    <label for="input-user-name" class="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-1.5">Tu nombre (opcional)</label>
+                    <div class="relative">
+                        <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input type="text" id="input-user-name" placeholder="Ej: Arubel" oninput="updateDynamicTitle()"
+                            class="w-full pl-9 pr-3 py-2.5 text-sm font-semibold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue focus:bg-white transition">
+                    </div>
+                </div>
+
+                <div class="md:col-span-8">
+                    <span class="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-1.5">Tipo de servicio que ofreces (cambia ejemplos y tarifas base)</span>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="rubro-selector">
+                        <button type="button" onclick="selectRubro('consultoria')" data-rubro="consultoria"
+                            class="rubro-btn px-3 py-2 rounded-xl border text-xs font-bold text-center transition cursor-pointer border-brand-blue bg-brand-blue/10 text-brand-blue">
+                            Consultoría
+                        </button>
+                        <button type="button" onclick="selectRubro('legal')" data-rubro="legal"
+                            class="rubro-btn px-3 py-2 rounded-xl border text-xs font-bold text-center transition cursor-pointer border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100">
+                            Legal / Contable
+                        </button>
+                        <button type="button" onclick="selectRubro('agencia')" data-rubro="agencia"
+                            class="rubro-btn px-3 py-2 rounded-xl border text-xs font-bold text-center transition cursor-pointer border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100">
+                            Marketing / Diseño
+                        </button>
+                        <button type="button" onclick="selectRubro('salud')" data-rubro="salud"
+                            class="rubro-btn px-3 py-2 rounded-xl border text-xs font-bold text-center transition cursor-pointer border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100">
+                            Salud / Coaching
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOQUE CONFIGURACIÓN: META MENSUAL + SEMANA TÍPICA -->
+        <section class="bg-slate-900 text-white rounded-3xl p-5 sm:p-8 shadow-xl mb-8 print-card">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+
+                <!-- Meta Mensual -->
+                <div class="lg:col-span-5 space-y-3">
+                    <label for="input-goal" class="text-xs font-black uppercase tracking-wider text-brand-orange-light block">
+                        ¿Cuál es tu meta mensual de ingresos? ($ USD)
+                    </label>
+                    <div class="relative">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-xl font-black text-brand-orange">$</span>
+                        <input type="number" id="input-goal" min="100" step="100" value="5000" oninput="recalculateAll()"
+                            class="w-full pl-10 pr-16 py-3.5 text-2xl sm:text-3xl font-black text-white bg-white/10 border-2 border-white/20 rounded-2xl focus:outline-none focus:border-brand-orange focus:bg-white/15 transition">
+                        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">USD / mes</span>
+                    </div>
+                    <div class="flex items-start gap-2 text-xs text-slate-300 leading-relaxed pt-1">
+                        <i data-lucide="lightbulb" class="w-4 h-4 text-brand-orange shrink-0 mt-0.5"></i>
+                        <span>Si tus servicios son un ingreso extra (además de tu trabajo principal), probablemente dediques 1 o 2 días por semana.</span>
+                    </div>
+                </div>
+
+                <!-- Tu Semana Típica (Lun-Vie interactivo) -->
+                <div class="lg:col-span-7 bg-white/5 border border-white/10 rounded-2xl p-4 sm:p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="calendar-days" class="w-4 h-4 text-brand-orange shrink-0"></i>
+                            <h2 class="text-xs sm:text-sm font-black uppercase tracking-wider text-white">Tu semana típica (haz clic para activar días)</h2>
+                        </div>
+                        <span id="week-summary-pill" class="text-xs font-bold px-2.5 py-1 rounded-full bg-brand-orange/20 text-brand-orange-light">
+                            1 día(s) activo · 4 libres
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-5 gap-2" id="week-days-grid">
+                        <!-- Generado/controlado por JS -->
+                    </div>
+
+                    <p id="week-capacity-summary" class="text-[11px] text-slate-300 mt-3 text-center sm:text-left">
+                        Capacidad mensual estimada (4 semanas): <strong class="text-white">4 días completos</strong> · <strong class="text-white">8 medias jornadas</strong> · <strong class="text-white">16 sesiones sueltas</strong>.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- COMPARATIVA EN 3 TARJETAS: LOS 3 MODELOS DE OFERTA -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch mb-8">
+
+            <!-- MODELO 1: SESIONES SUELTAS (1-2h) -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between print-card">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <div class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                            <i data-lucide="clock" class="w-5 h-5 shrink-0"></i>
+                        </div>
+                        <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+                            1–2 h cada una
+                        </span>
+                    </div>
+
+                    <h3 id="title-tier-1" class="text-lg font-black text-slate-900 mb-1">Sesiones sueltas</h3>
+                    <p id="desc-tier-1" class="text-xs text-slate-500 mb-4">Cobro por hora o asesoría individual.</p>
+
+                    <!-- Precio Editable -->
+                    <div class="mb-5">
+                        <label for="price-tier-1" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">Precio por sesión ($)</label>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-500">$</span>
+                            <input type="number" id="price-tier-1" min="1" step="10" value="200" oninput="recalculateAll()"
+                                class="w-full pl-8 pr-3 py-2.5 text-lg font-black text-slate-900 bg-amber-50/80 border-2 border-amber-300/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange focus:bg-white transition">
+                        </div>
+                    </div>
+
+                    <!-- Resultado Capacidad -->
+                    <div id="box-tier-1" class="rounded-2xl p-4 bg-rose-50 border border-rose-200 mb-4">
+                        <span id="sub-tier-1" class="text-[11px] font-bold uppercase tracking-wider text-rose-700 block">Máximo posible</span>
+                        <div id="main-tier-1" class="text-2xl sm:text-3xl font-black text-rose-700 mt-0.5">$3,200</div>
+                        <p id="detail-tier-1" class="text-xs font-bold text-rose-600 mt-1">Faltan $1,800 para tu meta</p>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <span class="text-slate-500 font-medium">Ingreso máximo:</span>
+                    <span id="max-tier-1" class="font-black text-slate-900">$3,200/mes</span>
+                </div>
+            </div>
+
+            <!-- MODELO 2: MEDIA JORNADA / PAQUETE (~4h) -->
+            <div class="bg-white rounded-3xl border-2 border-brand-blue p-6 shadow-xl flex flex-col justify-between relative print-card">
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand-blue text-white text-[10px] font-black uppercase px-3 py-1 rounded-full tracking-wider whitespace-nowrap shadow-sm">
+                    Equilibrio Recomendado
+                </div>
+
+                <div class="pt-1">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <div class="w-11 h-11 rounded-2xl bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0">
+                            <i data-lucide="sunrise" class="w-5 h-5 shrink-0"></i>
+                        </div>
+                        <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-blue/10 text-brand-blue">
+                            ~4 horas
+                        </span>
+                    </div>
+
+                    <h3 id="title-tier-2" class="text-lg font-black text-slate-900 mb-1">½ día de servicio</h3>
+                    <p id="desc-tier-2" class="text-xs text-slate-500 mb-4">Sprint intensivo o paquete entregable.</p>
+
+                    <!-- Precio Editable -->
+                    <div class="mb-5">
+                        <label for="price-tier-2" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">Precio por ½ día ($)</label>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-500">$</span>
+                            <input type="number" id="price-tier-2" min="1" step="25" value="800" oninput="recalculateAll()"
+                                class="w-full pl-8 pr-3 py-2.5 text-lg font-black text-slate-900 bg-amber-50/80 border-2 border-amber-300/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange focus:bg-white transition">
+                        </div>
+                    </div>
+
+                    <!-- Resultado Capacidad -->
+                    <div id="box-tier-2" class="rounded-2xl p-4 bg-blue-50/80 border border-brand-blue/20 mb-4">
+                        <span id="sub-tier-2" class="text-[11px] font-bold uppercase tracking-wider text-brand-blue block">Para $5,000/mes necesitas</span>
+                        <div class="flex items-baseline gap-1.5 mt-0.5">
+                            <span id="main-tier-2" class="text-2xl sm:text-3xl font-black text-slate-900">6.3</span>
+                            <span id="unit-tier-2" class="text-xs font-bold text-slate-600">medios días/mes</span>
+                        </div>
+                        <p id="weekly-tier-2" class="text-xs font-semibold text-brand-blue mt-1">(~1.6/semana)</p>
+                        <p id="detail-tier-2" class="text-[11px] font-bold text-slate-600 mt-1">78% de tu capacidad (8 medios días)</p>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <span class="text-slate-500 font-medium">Ingreso máximo:</span>
+                    <span id="max-tier-2" class="font-black text-brand-blue">$6,400/mes</span>
+                </div>
+            </div>
+
+            <!-- MODELO 3: 1 DÍA / IGUALA MENSUAL (~8h) -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between print-card">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <div class="w-11 h-11 rounded-2xl bg-brand-orange/10 text-brand-orange flex items-center justify-center shrink-0">
+                            <i data-lucide="sun" class="w-5 h-5 shrink-0"></i>
+                        </div>
+                        <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-orange/10 text-brand-orange-dark">
+                            ~8 horas / Iguala
+                        </span>
+                    </div>
+
+                    <h3 id="title-tier-3" class="text-lg font-black text-slate-900 mb-1">1 día de servicio</h3>
+                    <p id="desc-tier-3" class="text-xs text-slate-500 mb-4">Jornada completa o iguala corporativa.</p>
+
+                    <!-- Precio Editable -->
+                    <div class="mb-5">
+                        <label for="price-tier-3" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">Precio por día / iguala ($)</label>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-500">$</span>
+                            <input type="number" id="price-tier-3" min="1" step="50" value="2000" oninput="recalculateAll()"
+                                class="w-full pl-8 pr-3 py-2.5 text-lg font-black text-slate-900 bg-amber-50/80 border-2 border-amber-300/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange focus:bg-white transition">
+                        </div>
+                    </div>
+
+                    <!-- Resultado Capacidad -->
+                    <div id="box-tier-3" class="rounded-2xl p-4 bg-emerald-50/70 border border-emerald-200 mb-4">
+                        <span id="sub-tier-3" class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 block">Para $5,000/mes necesitas</span>
+                        <div class="flex items-baseline gap-1.5 mt-0.5">
+                            <span id="main-tier-3" class="text-2xl sm:text-3xl font-black text-slate-900">2.5</span>
+                            <span id="unit-tier-3" class="text-xs font-bold text-slate-600">días/mes</span>
+                        </div>
+                        <p id="weekly-tier-3" class="text-xs font-semibold text-emerald-700 mt-1">(~0.6/semana)</p>
+                        <p id="detail-tier-3" class="text-[11px] font-bold text-slate-600 mt-1">63% de tu capacidad (4 días)</p>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <span class="text-slate-500 font-medium">Ingreso máximo:</span>
+                    <span id="max-tier-3" class="font-black text-emerald-700">$8,000/mes</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Barra de Acciones: Copiar / Imprimir -->
+        <div class="no-print flex flex-wrap items-center justify-center gap-3 mb-12">
+            <button type="button" onclick="copySummary()"
+                class="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xs transition cursor-pointer">
+                <i data-lucide="copy" class="w-4 h-4 shrink-0"></i>
+                <span id="copy-label">Copiar mi proyección</span>
+            </button>
+            <button type="button" onclick="window.print()"
+                class="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xs transition cursor-pointer">
+                <i data-lucide="printer" class="w-4 h-4 shrink-0"></i>
+                <span>Imprimir / Guardar PDF</span>
+            </button>
+            <a href="/simulador-estado-resultados"
+                class="inline-flex items-center gap-2 bg-brand-blue/10 hover:bg-brand-blue/20 text-brand-blue font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
+                <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
+                <span>Calcular margen real e ISR</span>
+            </a>
+        </div>
+
+        <!-- 4. EL SIGUIENTE PASO (Adaptado a Aizprua S.E.) -->
+        <section id="next-step-section" class="no-print bg-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <span class="inline-flex items-center gap-1.5 bg-brand-orange/20 text-brand-orange-light px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider">
+                        <i data-lucide="award" class="w-3.5 h-3.5 shrink-0"></i>
+                        El siguiente paso
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight">
+                        Ya viste cuánto puedes ganar. Ahora estructura y formaliza tu oferta para cobrarlo.
+                    </h2>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Saber cuánto puedes facturar no basta si vendes horas sueltas o si las empresas grandes te descartan por no tener RUC, factura electrónica ni contrato blindado. En <strong class="text-white">Aizprua S.E.</strong> combinamos método de negocio y respaldo legal en Panamá.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
+                            <i data-lucide="layers" class="w-4 h-4 text-brand-orange mb-1.5 shrink-0"></i>
+                            <div class="text-xs font-bold text-white">Oferta High-Ticket</div>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Pasa de horas sueltas a paquetes cerrados o igualas.</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
+                            <i data-lucide="file-check-2" class="w-4 h-4 text-brand-orange mb-1.5 shrink-0"></i>
+                            <div class="text-xs font-bold text-white">RUC y Facturación DGI</div>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Plan Profesional o S.E. para facturar a corporativos.</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-brand-orange mb-1.5 shrink-0"></i>
+                            <div class="text-xs font-bold text-white">Contratos que Cobran</div>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Protege alcances, anticipos y propiedad intelectual.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-white/5 border border-white/15 rounded-3xl p-6 space-y-3">
+                    <h3 class="text-base font-black text-white">Elige cómo avanzar hoy:</h3>
+                    <a href="/escuela"
+                        class="w-full inline-flex items-center justify-center gap-2 bg-brand-orange hover:bg-brand-orange-dark text-white font-bold text-sm px-5 py-3.5 rounded-xl shadow-lg transition whitespace-nowrap">
+                        <span>Explorar Escuela de Negocios</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
+                    </a>
+                    <a href="/llave-en-mano"
+                        class="w-full inline-flex items-center justify-center gap-2 bg-brand-blue hover:bg-brand-blue-dark text-white font-bold text-sm px-5 py-3.5 rounded-xl shadow-lg transition whitespace-nowrap">
+                        <span>Formalizar Plan Profesional / S.E.</span>
+                        <i data-lucide="briefcase" class="w-4 h-4 shrink-0"></i>
+                    </a>
+                    <a id="cta-wa-honorarios" href="https://wa.me/50765461527" target="_blank" rel="noopener noreferrer"
+                        class="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm px-5 py-3 rounded-xl transition whitespace-nowrap">
+                        <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+                        <span>Hablar con Arubel por WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Canónico Oficial -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- Columna 1: Marca y Redes -->
+                <div class="flex flex-col items-start">
+                    <a href="/" class="text-xl font-bold text-white tracking-tight mb-3 hover:text-brand-orange transition inline-block">Aizprua S.E.</a>
+                    <p class="text-sm text-slate-400 mb-3 leading-relaxed">Tu aliado legal y empresarial en Panamá.</p>
+                    <div class="flex gap-3">
+                        <a target="_blank" rel="noopener noreferrer" href="https://instagram.com/aizpruase"
+                            class="w-10 h-10 bg-slate-800 hover:bg-pink-600 rounded-full flex items-center justify-center text-white transition"
+                            aria-label="Instagram">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                            </svg>
+                        </a>
+                        <a target="_blank" rel="noopener noreferrer" href="https://facebook.com/aizpruase"
+                            class="w-10 h-10 bg-slate-800 hover:bg-brand-blue rounded-full flex items-center justify-center text-white transition"
+                            aria-label="Facebook">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
+                        </a>
+                        <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@AizpruaSE"
+                            class="w-10 h-10 bg-slate-800 hover:bg-red-600 rounded-full flex items-center justify-center text-white transition"
+                            aria-label="YouTube">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                            </svg>
+                        </a>
+                        <a href="https://wa.me/50765461527" target="_blank"
+                            class="w-10 h-10 bg-slate-800 hover:bg-green-500 rounded-full flex items-center justify-center text-white transition"
+                            aria-label="WhatsApp" rel="noopener noreferrer">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Soluciones -->
+                <div>
+                    <h4 class="font-bold text-white mb-4">Soluciones</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="https://escudo.aizprua.com/" class="hover:text-white transition">Escudo Preventivo</a></li>
+                        <li><a href="/llave-en-mano" class="hover:text-white transition">Servicio Llave en Mano</a></li>
+                        <li><a href="/escuela" class="hover:text-white transition">Escuela de Negocios</a></li>
+                        <li><a href="/recursos" class="hover:text-white transition">Recursos y Calculadoras</a></li>
+                        <li><a href="/tienda" class="hover:text-white transition font-semibold text-brand-orange-light">Tienda Online</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Contacto -->
+                <div>
+                    <h4 class="font-bold text-white mb-4">Contacto</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="https://wa.me/50765461527" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">WhatsApp: +507 6546-1527</a></li>
+                        <li><a href="mailto:info@aizprua.com" class="hover:text-white transition">info@aizprua.com</a></li>
+                        <li>Panamá Oeste, La Chorrera</li>
+                    </ul>
+                </div>
+
+                <!-- Columna 4: Cumplimiento Legal -->
+                <div>
+                    <h4 class="font-bold text-white mb-4">Cumplimiento Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="/privacidad" class="hover:text-white transition">Política de Privacidad (Ley 81)</a></li>
+                        <li><a href="/terminos" class="hover:text-white transition">Términos y Condiciones</a></li>
+                        <li><a href="https://whatsapp.com/channel/0029Va64qHbJJhzeH6DHa61a" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-semibold transition">Comunidad Oficial WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 text-center text-xs text-slate-400">
+                &copy; 2026 Aizprua S.E. Firma Legal y Empresarial en Panamá. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Barra de progreso
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+            const bar = document.getElementById('progress-bar');
+            if (bar) bar.style.width = scrolled + '%';
+        });
+
+        const DAYS = [
+            { id: 'lun', label: 'Lun', active: true },
+            { id: 'mar', label: 'Mar', active: false },
+            { id: 'mie', label: 'Mié', active: false },
+            { id: 'jue', label: 'Jue', active: false },
+            { id: 'vie', label: 'Vie', active: false }
+        ];
+
+        const RUBROS = {
+            consultoria: {
+                badge: 'Consultoría',
+                t1: 'Sesiones sueltas', d1: 'Cobro por hora o asesoría individual.', u1: 'sesiones/mes', p1: 200,
+                t2: '½ día consultoría', d2: 'Sprint estratégico o diagnóstico intensivo.', u2: 'medios días/mes', p2: 800,
+                t3: '1 día consultoría', d3: 'Jornada completa o iguala corporativa.', u3: 'días/mes', p3: 2000
+            },
+            legal: {
+                badge: 'Legal / Contable',
+                t1: 'Consultas sueltas', d1: 'Orientación legal, fiscal o contable.', u1: 'consultas/mes', p1: 150,
+                t2: 'Gestión / Trámite', d2: 'Revisión de contratos o trámites cerrados.', u2: 'gestiones/mes', p2: 650,
+                t3: 'Iguala Corporativa', d3: 'Retainer mensual de asesoría continua.', u3: 'igualas/mes', p3: 1500
+            },
+            agencia: {
+                badge: 'Marketing / Diseño',
+                t1: 'Horas o piezas sueltas', d1: 'Ajustes puntuales o entregables aislados.', u1: 'horas/mes', p1: 120,
+                t2: 'Sprint / Paquete', d2: 'Landing page, campaña o identidad.', u2: 'sprints/mes', p2: 750,
+                t3: 'Retainer Mensual', d3: 'Gestión integral mensual para clientes.', u3: 'retainers/mes', p3: 1800
+            },
+            salud: {
+                badge: 'Salud / Coaching',
+                t1: 'Sesiones 1 a 1', d1: 'Cita individual o mentoría por sesión.', u1: 'sesiones/mes', p1: 100,
+                t2: 'Programa / Taller', d2: 'Bloque de 4 semanas o taller grupal.', u2: 'programas/mes', p2: 550,
+                t3: 'Acompañamiento VIP', d3: 'Plan trimestral o corporativo cerrado.', u3: 'planes/mes', p3: 1600
+            }
+        };
+
+        let currentRubro = 'consultoria';
+
+        function formatUSD(amount) {
+            return '$' + Math.round(amount).toLocaleString('en-US');
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function updateDynamicTitle() {
+            const name = document.getElementById('input-user-name').value.trim();
+            const h1 = document.getElementById('hero-dynamic-title');
+            if (name) {
+                h1.innerHTML = `${escapeHtml(name)}, calcula tu <span class="text-brand-blue">ingreso real</span> vendiendo servicios`;
+            } else {
+                h1.innerHTML = `Calcula tu <span class="text-brand-blue">ingreso real</span> vendiendo servicios`;
+            }
+        }
+
+        function selectRubro(key) {
+            const r = RUBROS[key];
+            if (!r) return;
+            currentRubro = key;
+
+            document.querySelectorAll('.rubro-btn').forEach((btn) => {
+                if (btn.getAttribute('data-rubro') === key) {
+                    btn.className = 'rubro-btn px-3 py-2 rounded-xl border text-xs font-bold text-center transition cursor-pointer border-brand-blue bg-brand-blue/10 text-brand-blue';
+                } else {
+                    btn.className = 'rubro-btn px-3 py-2 rounded-xl border text-xs font-bold text-center transition cursor-pointer border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100';
+                }
+            });
+
+            document.getElementById('title-tier-1').textContent = r.t1;
+            document.getElementById('desc-tier-1').textContent = r.d1;
+            document.getElementById('price-tier-1').value = r.p1;
+
+            document.getElementById('title-tier-2').textContent = r.t2;
+            document.getElementById('desc-tier-2').textContent = r.d2;
+            document.getElementById('price-tier-2').value = r.p2;
+
+            document.getElementById('title-tier-3').textContent = r.t3;
+            document.getElementById('desc-tier-3').textContent = r.d3;
+            document.getElementById('price-tier-3').value = r.p3;
+
+            recalculateAll();
+        }
+
+        function toggleDay(dayId) {
+            const target = DAYS.find((d) => d.id === dayId);
+            if (target) target.active = !target.active;
+            renderWeekDays();
+            recalculateAll();
+        }
+
+        function renderWeekDays() {
+            const grid = document.getElementById('week-days-grid');
+            const activeCount = DAYS.filter((d) => d.active).length;
+            const freeCount = 5 - activeCount;
+
+            document.getElementById('week-summary-pill').textContent = `${activeCount} día(s) · ${freeCount} libres`;
+            document.getElementById('week-capacity-summary').innerHTML =
+                `Capacidad mensual estimada (4 semanas): <strong class="text-white">${activeCount * 4} días completos</strong> · <strong class="text-white">${activeCount * 8} medios días</strong> · <strong class="text-white">${activeCount * 16} sesiones</strong>.`;
+
+            grid.innerHTML = DAYS.map((d) => {
+                if (d.active) {
+                    return `
+                        <button type="button" onclick="toggleDay('${d.id}')"
+                            class="rounded-2xl p-2.5 sm:p-3 text-center bg-brand-orange text-white shadow-lg border-2 border-brand-orange-light transition cursor-pointer">
+                            <div class="text-xs sm:text-sm font-black">${d.label}</div>
+                            <div class="text-[9px] sm:text-[10px] font-black uppercase tracking-wider mt-1 opacity-95">Activo</div>
+                        </button>
+                    `;
+                }
+                return `
+                    <button type="button" onclick="toggleDay('${d.id}')"
+                        class="rounded-2xl p-2.5 sm:p-3 text-center bg-white/5 hover:bg-white/10 text-slate-300 border border-white/15 transition cursor-pointer">
+                        <div class="text-xs sm:text-sm font-bold">${d.label}</div>
+                        <div class="text-[9px] sm:text-[10px] font-medium text-slate-400 mt-1">Libre</div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function recalculateAll() {
+            const goal = Math.max(0, parseFloat(document.getElementById('input-goal').value) || 0);
+            const activeDays = DAYS.filter((d) => d.active).length;
+            const r = RUBROS[currentRubro];
+
+            const capSessions = activeDays * 16;
+            const capHalfDays = activeDays * 8;
+            const capFullDays = activeDays * 4;
+
+            const p1 = Math.max(1, parseFloat(document.getElementById('price-tier-1').value) || 0);
+            const p2 = Math.max(1, parseFloat(document.getElementById('price-tier-2').value) || 0);
+            const p3 = Math.max(1, parseFloat(document.getElementById('price-tier-3').value) || 0);
+
+            // Tier 1: Sesiones sueltas
+            const max1 = capSessions * p1;
+            const needed1 = p1 > 0 ? goal / p1 : 0;
+            document.getElementById('max-tier-1').textContent = `${formatUSD(max1)}/mes`;
+
+            const box1 = document.getElementById('box-tier-1');
+            const sub1 = document.getElementById('sub-tier-1');
+            const main1 = document.getElementById('main-tier-1');
+            const det1 = document.getElementById('detail-tier-1');
+
+            if (activeDays === 0) {
+                box1.className = 'rounded-2xl p-4 bg-slate-100 border border-slate-200 mb-4';
+                sub1.className = 'text-[11px] font-bold uppercase tracking-wider text-slate-500 block';
+                sub1.textContent = 'Sin días activos';
+                main1.className = 'text-2xl sm:text-3xl font-black text-slate-700 mt-0.5';
+                main1.textContent = '$0';
+                det1.className = 'text-xs font-bold text-slate-500 mt-1';
+                det1.textContent = 'Marca al menos 1 día arriba';
+            } else if (max1 < goal) {
+                const missing = goal - max1;
+                box1.className = 'rounded-2xl p-4 bg-rose-50 border border-rose-200 mb-4';
+                sub1.className = 'text-[11px] font-bold uppercase tracking-wider text-rose-700 block';
+                sub1.textContent = 'Máximo posible';
+                main1.className = 'text-2xl sm:text-3xl font-black text-rose-700 mt-0.5';
+                main1.textContent = formatUSD(max1);
+                det1.className = 'text-xs font-bold text-rose-600 mt-1';
+                det1.textContent = `Faltan ${formatUSD(missing)} para llegar a ${formatUSD(goal)}`;
+            } else {
+                const pctCap1 = Math.round((needed1 / capSessions) * 100);
+                box1.className = 'rounded-2xl p-4 bg-emerald-50/80 border border-emerald-200 mb-4';
+                sub1.className = 'text-[11px] font-bold uppercase tracking-wider text-emerald-700 block';
+                sub1.textContent = `Para ${formatUSD(goal)}/mes necesitas`;
+                main1.className = 'text-2xl sm:text-3xl font-black text-slate-900 mt-0.5';
+                main1.textContent = `${needed1.toFixed(1)} ${r.u1}`;
+                det1.className = 'text-xs font-bold text-emerald-700 mt-1';
+                det1.textContent = `(~${(needed1 / 4).toFixed(1)}/semana · ${pctCap1}% de ${capSessions})`;
+            }
+
+            // Tier 2: ½ día / Paquete
+            updateHigherTier({
+                tierNum: 2,
+                goal,
+                price: p2,
+                cap: capHalfDays,
+                unitLabel: r.u2,
+                capUnitName: 'medios días',
+                defaultTheme: {
+                    box: 'rounded-2xl p-4 bg-blue-50/80 border border-brand-blue/20 mb-4',
+                    sub: 'text-[11px] font-bold uppercase tracking-wider text-brand-blue block',
+                    weekly: 'text-xs font-semibold text-brand-blue mt-1'
+                }
+            });
+
+            // Tier 3: 1 día / Iguala
+            updateHigherTier({
+                tierNum: 3,
+                goal,
+                price: p3,
+                cap: capFullDays,
+                unitLabel: r.u3,
+                capUnitName: 'días',
+                defaultTheme: {
+                    box: 'rounded-2xl p-4 bg-emerald-50/70 border border-emerald-200 mb-4',
+                    sub: 'text-[11px] font-bold uppercase tracking-wider text-emerald-700 block',
+                    weekly: 'text-xs font-semibold text-emerald-700 mt-1'
+                }
+            });
+
+            // Actualizar WhatsApp CTA
+            const waMsg = encodeURIComponent(`Hola Arubel, usé la Calculadora de Honorarios en aizprua.com: mi meta es ${formatUSD(goal)}/mes dedicando ${activeDays} día(s) a la semana (${r.badge}). Quiero asesoría para estructurar mi oferta y formalizarme.`);
+            document.getElementById('cta-wa-honorarios').href = `https://wa.me/50765461527?text=${waMsg}`;
+        }
+
+        function updateHigherTier({ tierNum, goal, price, cap, unitLabel, capUnitName, defaultTheme }) {
+            const maxRev = cap * price;
+            const needed = price > 0 ? goal / price : 0;
+            const box = document.getElementById(`box-tier-${tierNum}`);
+            const sub = document.getElementById(`sub-tier-${tierNum}`);
+            const main = document.getElementById(`main-tier-${tierNum}`);
+            const unit = document.getElementById(`unit-tier-${tierNum}`);
+            const weekly = document.getElementById(`weekly-tier-${tierNum}`);
+            const detail = document.getElementById(`detail-tier-${tierNum}`);
+            document.getElementById(`max-tier-${tierNum}`).textContent = `${formatUSD(maxRev)}/mes`;
+
+            if (cap === 0) {
+                box.className = 'rounded-2xl p-4 bg-slate-100 border border-slate-200 mb-4';
+                sub.className = 'text-[11px] font-bold uppercase tracking-wider text-slate-500 block';
+                sub.textContent = 'Sin días activos';
+                main.textContent = '0';
+                unit.textContent = unitLabel;
+                weekly.textContent = '(0/semana)';
+                detail.textContent = 'Activa al menos 1 día arriba';
+                return;
+            }
+
+            if (maxRev < goal) {
+                box.className = 'rounded-2xl p-4 bg-rose-50 border border-rose-200 mb-4';
+                sub.className = 'text-[11px] font-bold uppercase tracking-wider text-rose-700 block';
+                sub.textContent = 'Máximo posible';
+                main.textContent = formatUSD(maxRev);
+                unit.textContent = '';
+                weekly.className = 'text-xs font-bold text-rose-600 mt-1';
+                weekly.textContent = `Faltan ${formatUSD(goal - maxRev)} para tu meta`;
+                detail.textContent = `Necesitarías ${needed.toFixed(1)} ${unitLabel} (supera ${cap})`;
+            } else {
+                const pct = Math.round((needed / cap) * 100);
+                box.className = defaultTheme.box;
+                sub.className = defaultTheme.sub;
+                sub.textContent = `Para ${formatUSD(goal)}/mes necesitas`;
+                main.textContent = needed.toFixed(1);
+                unit.textContent = unitLabel;
+                weekly.className = defaultTheme.weekly;
+                weekly.textContent = `(~${(needed / 4).toFixed(1)}/semana)`;
+                detail.textContent = `${pct}% de tu capacidad (${cap} ${capUnitName})`;
+            }
+        }
+
+        function copySummary() {
+            const goal = document.getElementById('input-goal').value || 0;
+            const activeDays = DAYS.filter((d) => d.active).length;
+            const max1 = document.getElementById('max-tier-1').textContent;
+            const max2 = document.getElementById('max-tier-2').textContent;
+            const max3 = document.getElementById('max-tier-3').textContent;
+
+            const text = [
+                `*Proyección de Honorarios por Servicios - Aizprua S.E.*`,
+                `• Rubro: ${RUBROS[currentRubro].badge}`,
+                `• Meta mensual: ${formatUSD(goal)} USD`,
+                `• Disponibilidad semanal: ${activeDays} día(s) activo(s)`,
+                `• Modelo 1 (${RUBROS[currentRubro].t1}): Tope ${max1}`,
+                `• Modelo 2 (${RUBROS[currentRubro].t2}): Tope ${max2}`,
+                `• Modelo 3 (${RUBROS[currentRubro].t3}): Tope ${max3}`,
+                `Calculado en https://aizprua.com/calculadora-honorarios`
+            ].join('\n');
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    const toast = document.getElementById('toast-notification');
+                    toast.classList.remove('translate-y-20', 'opacity-0');
+                    setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2500);
+                });
+            }
+        }
+
+        renderWeekDays();
+        recalculateAll();
+    </script>
+</body>
+</html>

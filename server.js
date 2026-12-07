@@ -1029,6 +1029,16 @@ app.get(['/simulador-runway.html', '/simulador-burn-rate', '/simulador-burn-rate
   res.redirect(301, '/simulador-runway' + query);
 });
 
+// 10.8.4. Calculadora de Honorarios y Servicios (Canónica: /calculadora-honorarios)
+app.get('/calculadora-honorarios', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'calculadora-honorarios.html'));
+});
+
+app.get(['/calculadora-honorarios.html', '/calculadora-consultor', '/calculadora-consultor.html', '/calculadora-servicios', '/calculadora-servicios.html', '/calculadora-tarifas', '/calculadora-tarifas.html'], (req, res) => {
+  const query = req.url.includes('?') ? req.url.substring(req.url.indexOf('?')) : '';
+  res.redirect(301, '/calculadora-honorarios' + query);
+});
+
 // 10.9. Cotización Comercial Ejecutiva (Canónica: /cotizacion)
 app.get('/cotizacion', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'cotizacion.html'));
