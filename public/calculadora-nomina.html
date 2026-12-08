@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth overflow-x-hidden">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <title>Calculadora de Nómina, CSS y Salario Neto en Panamá | Aizprua S.E.</title>
+    <meta name="description"
+        content="Calcula gratis tu salario neto en Panamá (CSS 9.75%, Seguro Educativo 1.25%, ISR DGI), el costo real de un empleado con factura SIPE y genera comprobantes de pago PDF.">
+
+    <!-- URL Canónica -->
+    <link rel="canonical" href="https://aizprua.com/calculadora-nomina">
+
+    <!-- Favicon & Iconos Oficiales -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#3849C8">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://aizprua.com/calculadora-nomina">
+    <meta property="og:title" content="Calculadora de Nómina, CSS (SIPE) y Salario Neto en Panamá | Aizprua S.E.">
+    <meta property="og:description"
+        content="Simulador laboral y tributario de Panamá: salario neto del colaborador, deducciones CSS/ISR, costo patronal real, mini planilla y comprobante imprimible en PDF.">
+    <meta property="og:image" content="https://aizprua.com/assets/aizprua-shield-og.jpg">
+    <meta property="og:image:secure_url" content="https://aizprua.com/assets/aizprua-shield-og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1080">
+    <meta property="og:image:height" content="1080">
+    <meta property="og:locale" content="es_PA">
+    <meta property="og:site_name" content="Aizprua S.E.">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Calculadora de Nómina y Costo de Empleado en Panamá | Aizprua S.E.">
+    <meta name="twitter:description" content="Calcula deducciones CSS, Seguro Educativo, ISR DGI, factura SIPE y provisiones laborales MITRADEL al instante.">
+    <meta name="twitter:image" content="https://aizprua.com/assets/aizprua-shield-og.jpg">
+
+    <!-- Schema.org WebApplication & FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Calculadora de Nómina, SIPE (CSS) y Costo Real de Empleado en Panamá",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "All",
+          "url": "https://aizprua.com/calculadora-nomina",
+          "description": "Calculadora laboral y de planilla en USD para Panamá: deducciones legales del trabajador (CSS 9.75%, SE 1.25%, ISR), obligación patronal SIPE, provisiones MITRADEL y comprobante de pago imprimible.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "provider": {
+            "@type": "LegalService",
+            "name": "Aizprua S.E.",
+            "url": "https://aizprua.com",
+            "telephone": "+50765461527"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Qué porcentaje se descuenta de Seguro Social y Seguro Educativo en Panamá?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Al colaborador se le retiene 9.75% de Seguro Social (CSS) sobre su salario ordinario y 1.25% de Seguro Educativo. El patrono aporta la cuota patronal CSS correspondiente (12.25% base / escalonamiento Ley 462), 1.50% de Seguro Educativo Patronal y el porcentaje de Riesgos Profesionales según la actividad de la empresa."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿A partir de qué salario se paga Impuesto Sobre la Renta (ISR) en Panamá?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Están exentos (0%) los ingresos anuales hasta $11,000 USD (aproximadamente $846.15 mensuales contando 13 meses con Décimo Tercer Mes). De $11,000.01 a $50,000 aplica 15% sobre el excedente, y 25% sobre el excedente de $50,000 anuales."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cuánto cuesta realmente un empleado además del salario bruto?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sumando aportes patronales al SIPE (CSS, Seguro Educativo y Riesgos Profesionales) más provisiones legales (Décimo Tercer Mes 8.33%, Vacaciones 9.09% y Prima de Antigüedad 1.92%), un colaborador cuesta aproximadamente entre un 33% y un 38% adicional sobre su salario bruto."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-blue': '#3849C8',
+                        'brand-blue-dark': '#2D3A9F',
+                        'brand-blue-light': '#4F5ED4',
+                        'brand-orange': '#FF8A1E',
+                        'brand-orange-dark': '#E67A15',
+                        'brand-orange-light': '#FFA04A',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Tipografía Inter & Lucide Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        @media print {
+            header, #announcement-bar, #progress-bar, footer, #cta-banner, .no-print {
+                display: none !important;
+            }
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            main {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .print-card {
+                box-shadow: none !important;
+                border: 1px solid #CBD5E1 !important;
+                break-inside: avoid;
+            }
+        }
+    </style>
+
+    <!-- Google Analytics 4 -->
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CXEYK5X3WB"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-CXEYK5X3WB');
+    </script>
+</head>
+
+<body class="min-h-screen flex flex-col antialiased overflow-x-hidden selection:bg-brand-blue selection:text-white">
+
+    <!-- Barra de Progreso Canónica -->
+    <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-brand-orange z-[60] transition-all duration-75" style="width:0%"></div>
+
+    <!-- Barra Superior de Anuncios Canónica (relative) -->
+    <div id="announcement-bar" class="relative bg-slate-900 text-white text-xs py-2 px-4 z-50 border-b border-slate-800 text-center font-medium">
+        <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 flex-wrap">
+            <span class="inline-flex items-center gap-1.5 bg-brand-orange/20 text-brand-orange-light px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 shrink-0"></i>
+                Planilla &amp; Cumplimiento CSS / MITRADEL 2026
+            </span>
+            <span>Evita multas por contratos sin registro en MITRADEL o errores en tu planilla SIPE.</span>
+            <a href="/test-interactivo"
+                class="inline-flex items-center gap-1 text-brand-orange hover:text-brand-orange-light font-bold underline ml-1 transition">
+                <span>Hacer Test Anti-Multas Gratis</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 shrink-0"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Navbar Canónico Oficial -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="/" class="flex items-center -my-4 group shrink-0" aria-label="Aizprua S.E. Inicio">
+                <img src="/assets/LOGOS PARA DIGITAL INDIVIDUALES-07.svg"
+                    onerror="this.onerror=null; this.src='assets/LOGOS PARA DIGITAL INDIVIDUALES-07.svg';"
+                    alt="Logo Aizprua S.E. - Firma Legal y Empresarial en Panamá"
+                    class="h-28 w-auto object-contain transition duration-200 sm:group-hover:scale-105"
+                    width="112" height="112">
+            </a>
+
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <a href="/recursos"
+                    class="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-bold text-slate-700 hover:text-brand-blue bg-slate-100 hover:bg-slate-200/80 px-3 sm:px-3.5 py-2 rounded-xl transition whitespace-nowrap">
+                    <i data-lucide="arrow-left" class="w-4 h-4 shrink-0"></i>
+                    <span class="hidden sm:inline">Volver a</span> Recursos
+                </a>
+
+                <a href="https://wa.me/50765461527?text=Hola%20Aizprua%20S.E.%2C%20tengo%20consultas%20sobre%20planilla%2C%20inscripci%C3%B3n%20patronal%20CSS%20y%20contratos%20laborales%20en%20Panam%C3%A1."
+                    target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold p-2 sm:py-2.5 sm:px-4 rounded-xl shadow-sm hover:shadow transition whitespace-nowrap"
+                    aria-label="Escribir a un Consultor por WhatsApp">
+                    <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+                    <span class="hidden sm:inline text-xs sm:text-sm">Escribir a un Consultor</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast -->
+    <div id="toast-notification" class="fixed bottom-5 left-4 right-4 sm:left-auto sm:right-5 z-50 flex justify-center sm:justify-end transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 border border-slate-700">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+            <span id="toast-message">Resumen copiado al portapapeles</span>
+        </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <!-- Hero & Selector de Modo -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 no-print">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 bg-brand-blue/10 text-brand-blue border border-brand-blue/20 px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold uppercase tracking-wider mb-3">
+                    <i data-lucide="users" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span>Nómina Panamá · CSS (SIPE), DGI &amp; MITRADEL</span>
+                </div>
+                <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-black text-slate-900 tracking-tight leading-tight mb-3">
+                    Calculadora de <span class="text-brand-blue">Nómina</span> y Costo de Empleado
+                </h1>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    Calcula en segundos cuánto cobra neto el colaborador, cuánto pagas en la factura del <strong>SIPE (CSS)</strong>, cuál es el costo real con provisiones y genera el comprobante de pago en PDF.
+                </p>
+            </div>
+
+            <!-- Pestañas de Modo -->
+            <div class="inline-flex p-1.5 bg-slate-200/80 rounded-2xl border border-slate-300/60 shrink-0 self-start lg:self-auto">
+                <button type="button" id="tab-individual" onclick="switchMode('individual')"
+                    class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-brand-blue shadow-sm transition cursor-pointer whitespace-nowrap">
+                    <i data-lucide="user-check" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span>Cálculo + Comprobante</span>
+                </button>
+                <button type="button" id="tab-planilla" onclick="switchMode('planilla')"
+                    class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer whitespace-nowrap">
+                    <i data-lucide="table" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span>Planilla Multi-Colaborador</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- MODO 1: CÁLCULO INDIVIDUAL + COMPROBANTE DE PAGO PDF       -->
+        <!-- ========================================================== -->
+        <section id="view-individual" class="space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- COLUMNA IZQUIERDA: ENTRADAS (5 cols) -->
+                <div class="no-print lg:col-span-5 space-y-5">
+                    <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+                        <div class="border-b border-slate-100 pb-3 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-brand-blue shrink-0"></span>
+                                <h2 class="text-xs font-black uppercase tracking-wider text-slate-900">01 · Datos del Colaborador</h2>
+                            </div>
+                            <span class="text-[11px] font-bold text-slate-400">USD / Panamá</span>
+                        </div>
+
+                        <!-- Nombre y Cargo (para el Comprobante) -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="emp-name" class="text-xs font-semibold text-slate-700 block mb-1">Nombre completo</label>
+                                <input type="text" id="emp-name" value="Juan Pérez" oninput="calcIndividual()"
+                                    class="w-full px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue focus:bg-white transition">
+                            </div>
+                            <div>
+                                <label for="emp-role" class="text-xs font-semibold text-slate-700 block mb-1">Cargo</label>
+                                <input type="text" id="emp-role" value="Asistente Administrativo" oninput="calcIndividual()"
+                                    class="w-full px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue focus:bg-white transition">
+                            </div>
+                        </div>
+
+                        <!-- Salario Mensual Bruto -->
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <label for="emp-salary" class="text-xs sm:text-sm font-bold text-slate-800">Salario base mensual ($)</label>
+                                <span class="text-[11px] text-slate-400 font-medium">Base 30 días</span>
+                            </div>
+                            <div class="relative">
+                                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-amber-900">$</span>
+                                <input type="number" id="emp-salary" min="0" step="25" value="850" oninput="calcIndividual()"
+                                    class="w-full pl-8 pr-4 py-2.5 text-lg font-black text-slate-900 bg-amber-100/80 border-2 border-amber-400/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange transition">
+                            </div>
+                        </div>
+
+                        <!-- Frecuencia de Pago y Días Trabajados -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-xs font-semibold text-slate-700 block mb-1">Período de cálculo</label>
+                                <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
+                                    <button type="button" id="freq-quincena" onclick="setFrequency('quincena')"
+                                        class="py-1.5 rounded-lg text-xs font-bold bg-white text-brand-blue shadow-xs transition cursor-pointer">Quincenal</button>
+                                    <button type="button" id="freq-mes" onclick="setFrequency('mes')"
+                                        class="py-1.5 rounded-lg text-xs font-bold text-slate-600 transition cursor-pointer">Mensual</button>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="emp-days" class="text-xs font-semibold text-slate-700 block mb-1">Días trabajados</label>
+                                <input type="number" id="emp-days" min="1" max="31" value="15" oninput="calcIndividual()"
+                                    class="w-full px-3 py-2 text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue transition">
+                            </div>
+                        </div>
+
+                        <!-- Otros Pagos y Otras Deducciones -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="emp-extras" class="text-xs font-semibold text-slate-700 block mb-1">Horas extra / bonos ($)</label>
+                                <input type="number" id="emp-extras" min="0" step="10" value="0" oninput="calcIndividual()"
+                                    class="w-full px-3 py-2 text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue transition">
+                            </div>
+                            <div>
+                                <label for="emp-other-ded" class="text-xs font-semibold text-slate-700 block mb-1">Préstamos / otros desc. ($)</label>
+                                <input type="number" id="emp-other-ded" min="0" step="10" value="0" oninput="calcIndividual()"
+                                    class="w-full px-3 py-2 text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue transition">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Parámetros Patronales CSS / MITRADEL -->
+                    <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+                        <div class="border-b border-slate-100 pb-3 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-brand-orange shrink-0"></span>
+                            <h2 class="text-xs font-black uppercase tracking-wider text-slate-900">02 · Tasas Patronales (SIPE &amp; Ley)</h2>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="rate-css-pat" class="text-xs font-semibold text-slate-700 block mb-1">CSS Patronal (%)</label>
+                                <input type="number" id="rate-css-pat" min="0" max="30" step="0.25" value="12.25" oninput="calcIndividual()"
+                                    class="w-full px-3 py-2 text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue transition">
+                                <div class="flex gap-1 mt-1.5">
+                                    <button type="button" onclick="setCssPatRate(12.25)" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 hover:bg-brand-blue hover:text-white text-slate-700 transition cursor-pointer">12.25% Base</button>
+                                    <button type="button" onclick="setCssPatRate(13.25)" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 hover:bg-brand-blue hover:text-white text-slate-700 transition cursor-pointer">13.25%+</button>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="rate-rp" class="text-xs font-semibold text-slate-700 block mb-1">Riesgo Profesional (%)</label>
+                                <input type="number" id="rate-rp" min="0" max="15" step="0.01" value="2.10" oninput="calcIndividual()"
+                                    class="w-full px-3 py-2 text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue transition">
+                                <div class="flex gap-1 mt-1.5">
+                                    <button type="button" onclick="setRpRate(0.98)" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 hover:bg-brand-blue hover:text-white text-slate-700 transition cursor-pointer">0.98%</button>
+                                    <button type="button" onclick="setRpRate(2.10)" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 hover:bg-brand-blue hover:text-white text-slate-700 transition cursor-pointer">2.10%</button>
+                                    <button type="button" onclick="setRpRate(5.67)" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 hover:bg-brand-blue hover:text-white text-slate-700 transition cursor-pointer">5.67%</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Toggles Provisiones -->
+                        <label class="flex items-start gap-2.5 p-3 rounded-2xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+                            <input type="checkbox" id="chk-provisiones" checked onchange="calcIndividual()" class="mt-0.5 w-4 h-4 accent-brand-blue rounded shrink-0 cursor-pointer">
+                            <div>
+                                <span class="text-xs font-bold text-slate-800 block">Incluir provisiones laborales MITRADEL</span>
+                                <span class="text-[11px] text-slate-500">Décimo Tercer Mes (8.33%), Vacaciones (9.09%) y Prima de Antigüedad (1.92%).</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- COLUMNA DERECHA: RESUMEN TRABAJADOR VS PATRONO + COMPROBANTE (7 cols) -->
+                <div class="lg:col-span-7 space-y-6">
+
+                    <!-- Tarjetas Duales: Lo que cobra vs Lo que cuesta -->
+                    <div class="no-print grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Trabajador -->
+                        <div class="bg-gradient-to-br from-brand-blue via-brand-blue-dark to-slate-900 text-white rounded-3xl p-5 shadow-xl">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span id="lbl-neto-periodo" class="text-[11px] font-black uppercase tracking-wider text-blue-100">Neto a recibir (Quincena)</span>
+                                <i data-lucide="wallet" class="w-4 h-4 text-brand-orange-light shrink-0"></i>
+                            </div>
+                            <div id="kpi-neto" class="text-3xl font-black tracking-tight">$378.25</div>
+                            <div id="kpi-neto-mensual" class="text-xs text-blue-200 mt-1">Equivalente mensual neto: $756.50</div>
+
+                            <div class="mt-4 pt-3 border-t border-white/15 space-y-1 text-xs">
+                                <div class="flex justify-between">
+                                    <span class="text-blue-200">Devengado bruto:</span>
+                                    <span id="det-bruto" class="font-bold">$425.00</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-blue-200">CSS Empleado (9.75%):</span>
+                                    <span id="det-css-emp" class="font-semibold text-rose-300">-$41.44</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-blue-200">Seguro Educativo (1.25%):</span>
+                                    <span id="det-se-emp" class="font-semibold text-rose-300">-$5.31</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-blue-200">ISR DGI estimado:</span>
+                                    <span id="det-isr-emp" class="font-semibold text-rose-300">$0.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Patrono / Empresa -->
+                        <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span id="lbl-costo-periodo" class="text-[11px] font-black uppercase tracking-wider text-brand-orange-dark">Costo Real Empresa (Quincena)</span>
+                                <i data-lucide="building-2" class="w-4 h-4 text-brand-blue shrink-0"></i>
+                            </div>
+                            <div id="kpi-costo-real" class="text-3xl font-black text-slate-900 tracking-tight">$574.56</div>
+                            <div id="kpi-sobrecosto" class="text-xs font-bold text-brand-orange-dark mt-1">+35.2% adicional sobre salario bruto</div>
+
+                            <div class="mt-4 pt-3 border-t border-slate-100 space-y-1 text-xs">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-600">CSS Patronal (<span id="lbl-rate-pat">12.25%</span>):</span>
+                                    <span id="det-css-pat" class="font-bold text-slate-800">$52.06</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-600">SE Patronal (1.50%) + RP (<span id="lbl-rate-rp">2.10%</span>):</span>
+                                    <span id="det-serp-pat" class="font-bold text-slate-800">$15.30</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-600">Provisiones (Décimo, Vac., Prima):</span>
+                                    <span id="det-prov" class="font-bold text-slate-800">$82.20</span>
+                                </div>
+                                <div class="flex justify-between pt-1.5 border-t border-slate-100">
+                                    <span class="font-black text-brand-blue">Total Planilla SIPE CSS:</span>
+                                    <span id="det-total-sipe" class="font-black text-brand-blue">$114.11</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TALONARIO / COMPROBANTE DE PAGO OFICIAL IMPRIMIBLE -->
+                    <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-sm print-card">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 mb-4">
+                            <div>
+                                <span class="text-[10px] font-black uppercase tracking-wider text-brand-orange block">Vista Previa Imprimible</span>
+                                <h3 class="text-base font-black text-slate-900">Comprobante Oficial de Pago de Planilla</h3>
+                            </div>
+                            <div class="no-print flex gap-2">
+                                <button type="button" onclick="copiarResumen()"
+                                    class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs px-3 py-2 rounded-xl transition cursor-pointer">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5 shrink-0"></i>
+                                    <span>Copiar</span>
+                                </button>
+                                <button type="button" onclick="window.print()"
+                                    class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition cursor-pointer">
+                                    <i data-lucide="printer" class="w-3.5 h-3.5 shrink-0"></i>
+                                    <span>Imprimir / PDF</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Cuerpo del Talonario -->
+                        <div class="border border-slate-300 rounded-2xl p-4 sm:p-5 bg-slate-50/40 text-xs space-y-4">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                                <div>
+                                    <span class="text-[10px] font-bold uppercase text-slate-400 block">Páguese a la orden de:</span>
+                                    <strong id="slip-name" class="text-sm sm:text-base font-black text-slate-900">Juan Pérez</strong>
+                                    <span id="slip-role" class="text-slate-500 block">Cargo: Asistente Administrativo</span>
+                                </div>
+                                <div class="sm:text-right">
+                                    <span id="slip-period" class="inline-block bg-slate-900 text-white text-[10px] font-black uppercase px-2.5 py-1 rounded-md">Quincena · 15 días</span>
+                                    <div id="slip-net-top" class="text-lg font-black text-brand-blue mt-1">$378.25</div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white border border-slate-200 rounded-xl px-3 py-2 font-bold text-slate-700 text-[11px] uppercase">
+                                SON: <span id="slip-words" class="text-slate-900">TRESCIENTOS SETENTA Y OCHO BALBOAS CON 25/100</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <h4 class="font-black uppercase text-[10px] tracking-wider text-slate-500 mb-2">Ingresos del período</h4>
+                                    <div class="space-y-1.5">
+                                        <div class="flex justify-between">
+                                            <span>Salario proporcional (<span id="slip-days">15</span> días)</span>
+                                            <span id="slip-base" class="font-bold">$425.00</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span>Horas extra / bonos</span>
+                                            <span id="slip-extras" class="font-bold">$0.00</span>
+                                        </div>
+                                        <div class="flex justify-between border-t border-slate-200 pt-1 font-black">
+                                            <span>Total Devengado</span>
+                                            <span id="slip-total-dev">$425.00</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h4 class="font-black uppercase text-[10px] tracking-wider text-slate-500 mb-2">Deducciones</h4>
+                                    <div class="space-y-1.5">
+                                        <div class="flex justify-between">
+                                            <span>Seguro Social (9.75%)</span>
+                                            <span id="slip-css" class="font-bold text-rose-600">$41.44</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span>Seguro Educativo (1.25%)</span>
+                                            <span id="slip-se" class="font-bold text-rose-600">$5.31</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span>ISR / Otras deducciones</span>
+                                            <span id="slip-isr-other" class="font-bold text-rose-600">$0.00</span>
+                                        </div>
+                                        <div class="flex justify-between border-t border-slate-200 pt-1 font-black">
+                                            <span>Total Deducciones</span>
+                                            <span id="slip-total-ded" class="font-black text-rose-700">$46.75</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between bg-slate-900 text-white rounded-xl px-4 py-3 font-black">
+                                <span class="uppercase tracking-wider text-xs">Total Neto a Pagar</span>
+                                <span id="slip-net-bottom" class="text-base sm:text-lg text-brand-orange-light">$378.25</span>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-6 pt-6 text-center text-[11px] text-slate-500">
+                                <div class="border-t border-slate-400 pt-1">Firma del Colaborador / Cédula</div>
+                                <div class="border-t border-slate-400 pt-1">Autorizado por Empresa</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- MODO 2: PLANILLA MULTI-COLABORADOR                         -->
+        <!-- ========================================================== -->
+        <section id="view-planilla" class="hidden space-y-6">
+            <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <h2 class="text-lg font-black text-slate-900">Planilla Quincenal Multi-Colaborador</h2>
+                        <p class="text-xs text-slate-500">Agrega colaboradores para calcular la nómina total a pagar y la factura consolidada del SIPE (CSS).</p>
+                    </div>
+                    <button type="button" onclick="addPayrollRow()"
+                        class="no-print inline-flex items-center gap-1.5 bg-brand-blue hover:bg-brand-blue-dark text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer self-start sm:self-auto">
+                        <i data-lucide="user-plus" class="w-4 h-4 shrink-0"></i>
+                        <span>Agregar Colaborador</span>
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-slate-900 text-white text-[10px] sm:text-[11px] font-black uppercase tracking-wider">
+                            <tr>
+                                <th class="py-3 px-3 rounded-tl-xl">Colaborador</th>
+                                <th class="py-3 px-3 text-right">Salario Mensual ($)</th>
+                                <th class="py-3 px-3 text-right">Devengo Quinc.</th>
+                                <th class="py-3 px-3 text-right">CSS + SE Emp.</th>
+                                <th class="py-3 px-3 text-right">ISR Quinc.</th>
+                                <th class="py-3 px-3 text-right">Neto a Pagar</th>
+                                <th class="py-3 px-3 text-right">SIPE Total</th>
+                                <th class="py-3 px-2 text-center rounded-tr-xl no-print">Quitar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="multi-payroll-body" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                    </table>
+                </div>
+
+                <!-- Totales Consolidados -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6 pt-5 border-t border-slate-100">
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+                        <span class="text-[11px] font-bold uppercase text-slate-500 block">Total Devengado (Quincena)</span>
+                        <span id="multi-total-dev" class="text-xl font-black text-slate-900">$0.00</span>
+                    </div>
+                    <div class="bg-brand-blue/5 rounded-2xl p-4 border border-brand-blue/20">
+                        <span class="text-[11px] font-bold uppercase text-brand-blue block">Total Neto a Pagar en Banco</span>
+                        <span id="multi-total-neto" class="text-xl font-black text-brand-blue">$0.00</span>
+                    </div>
+                    <div class="bg-amber-50 rounded-2xl p-4 border border-amber-200">
+                        <span class="text-[11px] font-bold uppercase text-brand-orange-dark block">Total Estimado SIPE CSS (Quincena)</span>
+                        <span id="multi-total-sipe" class="text-xl font-black text-slate-900">$0.00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BANNER CTA ESCUDO PREVENTIVO / MITRADEL -->
+        <section id="cta-banner" class="no-print mt-12 bg-slate-900 text-white rounded-3xl p-6 sm:p-10 relative overflow-hidden shadow-2xl">
+            <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                <div class="max-w-2xl">
+                    <span class="inline-flex items-center gap-1.5 bg-brand-orange/20 text-brand-orange-light px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider mb-3">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5 shrink-0"></i>
+                        Blindaje Laboral &amp; CSS Panamá
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black tracking-tight mb-2">
+                        ¿Tu empresa ya tiene inscripción patronal en la CSS y contratos sellados en MITRADEL?
+                    </h2>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Contratar sin contrato registrado, sin reglamento interno (desde 10+ colaboradores) o con errores en planilla SIPE expone a tu empresa a multas severas. Audita tu riesgo gratis o déjanos formalizar tu nómina.
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
+                    <a href="/test-interactivo"
+                        class="w-full sm:w-auto whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-2 bg-brand-orange hover:bg-brand-orange-dark text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-lg transition">
+                        <span>Test Anti-Multas Gratis</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
+                    </a>
+                    <a id="cta-wa-nomina" href="https://wa.me/50765461527" target="_blank" rel="noopener noreferrer"
+                        class="w-full sm:w-auto whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold text-sm px-6 py-3.5 rounded-xl border border-white/20 transition">
+                        <span>Asesoría Laboral CSS</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Canónico Oficial -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- Columna 1: Marca y Redes -->
+                <div class="flex flex-col items-start">
+                    <a href="/" class="text-xl font-bold text-white tracking-tight mb-3 hover:text-brand-orange transition inline-block">Aizprua S.E.</a>
+                    <p class="text-sm text-slate-400 mb-3 leading-relaxed">Tu aliado legal y empresarial en Panamá.</p>
+                    <div class="flex gap-3">
+                        <a target="_blank" rel="noopener noreferrer" href="https://instagram.com/aizpruase"
+                            class="w-10 h-10 bg-slate-800 hover:bg-pink-600 rounded-full flex items-center justify-center text-white transition"
+                            aria-label="Instagram">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                            </svg>
+                        </a>
+                        <a target="_blank" rel="noopener noreferrer" href="https://facebook.com/aizpruase"
+                            class="w-10 h-10 bg-slate-800 hover:bg-brand-blue rounded-full flex items-center justify-center text-white transition"
+                            aria-label="Facebook">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
+                        </a>
+                        <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@AizpruaSE"
+                            class="w-10 h-10 bg-slate-800 hover:bg-red-600 rounded-full flex items-center justify-center text-white transition"
+                            aria-label="YouTube">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                            </svg>
+                        </a>
+                        <a href="https://wa.me/50765461527" target="_blank"
+                            class="w-10 h-10 bg-slate-800 hover:bg-green-500 rounded-full flex items-center justify-center text-white transition"
+                            aria-label="WhatsApp" rel="noopener noreferrer">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Soluciones -->
+                <div>
+                    <h4 class="font-bold text-white mb-4">Soluciones</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="https://escudo.aizprua.com/" class="hover:text-white transition">Escudo Preventivo</a></li>
+                        <li><a href="/llave-en-mano" class="hover:text-white transition">Servicio Llave en Mano</a></li>
+                        <li><a href="/simulador-estado-resultados" class="hover:text-white transition">Simulador Estado de Resultados</a></li>
+                        <li><a href="/recursos" class="hover:text-white transition">Recursos y Calculadoras</a></li>
+                        <li><a href="/tienda" class="hover:text-white transition font-semibold text-brand-orange-light">Tienda Online</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Contacto -->
+                <div>
+                    <h4 class="font-bold text-white mb-4">Contacto</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="https://wa.me/50765461527" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">WhatsApp: +507 6546-1527</a></li>
+                        <li><a href="mailto:info@aizprua.com" class="hover:text-white transition">info@aizprua.com</a></li>
+                        <li>Panamá Oeste, La Chorrera</li>
+                    </ul>
+                </div>
+
+                <!-- Columna 4: Cumplimiento Legal -->
+                <div>
+                    <h4 class="font-bold text-white mb-4">Cumplimiento Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="/privacidad" class="hover:text-white transition">Política de Privacidad (Ley 81)</a></li>
+                        <li><a href="/terminos" class="hover:text-white transition">Términos y Condiciones</a></li>
+                        <li><a href="https://whatsapp.com/channel/0029Va64qHbJJhzeH6DHa61a" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-semibold transition">Comunidad Oficial WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 text-center text-xs text-slate-400">
+                &copy; 2026 Aizprua S.E. Firma Legal y Empresarial en Panamá. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+            const bar = document.getElementById('progress-bar');
+            if (bar) bar.style.width = scrolled + '%';
+        });
+
+        let frequency = 'quincena';
+
+        function fmt(n) {
+            return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function escapeHtml(s) {
+            return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        // Conversor exacto de montos USD a Balboas en letras (Panamá)
+        function montoEnLetras(num) {
+            const entero = Math.floor(Math.max(0, num));
+            const centavos = Math.round((Math.max(0, num) - entero) * 100);
+            const cc = String(centavos).padStart(2, '0');
+
+            function convertirGrupo(n) {
+                const unidades = ['', 'UN', 'DOS', 'TRES', 'CUATRO', 'CINCO', 'SEIS', 'SIETE', 'OCHO', 'NUEVE',
+                    'DIEZ', 'ONCE', 'DOCE', 'TRECE', 'CATORCE', 'QUINCE', 'DIECISEIS', 'DIECISIETE', 'DIECIOCHO', 'DIECINUEVE'];
+                const decenas = ['', '', 'VEINTE', 'TREINTA', 'CUARENTA', 'CINCUENTA', 'SESENTA', 'SETENTA', 'OCHENTA', 'NOVENTA'];
+                const centenas = ['', 'CIENTO', 'DOSCIENTOS', 'TRESCIENTOS', 'CUATROCIENTOS', 'QUINIENTOS', 'SEISCIENTOS', 'SETECIENTOS', 'OCHOCIENTOS', 'NOVECIENTOS'];
+
+                if (n === 0) return '';
+                if (n === 100) return 'CIEN';
+                let out = '';
+                const c = Math.floor(n / 100);
+                const r = n % 100;
+                if (c > 0) out += centenas[c] + (r > 0 ? ' ' : '');
+                if (r < 20) {
+                    out += unidades[r];
+                } else {
+                    const d = Math.floor(r / 10);
+                    const u = r % 10;
+                    if (d === 2 && u > 0) {
+                        out += 'VEINTI' + unidades[u];
+                    } else {
+                        out += decenas[d] + (u > 0 ? ' Y ' + unidades[u] : '');
+                    }
+                }
+                return out.trim();
+            }
+
+            if (entero === 0) return `CERO BALBOAS CON ${cc}/100`;
+            const miles = Math.floor(entero / 1000);
+            const resto = entero % 1000;
+            let texto = '';
+            if (miles === 1) texto += 'MIL';
+            else if (miles > 1) texto += convertirGrupo(miles) + ' MIL';
+            if (resto > 0) texto += (texto ? ' ' : '') + convertirGrupo(resto);
+            const moneda = entero === 1 ? 'BALBOA' : 'BALBOAS';
+            return `${texto.trim()} ${moneda} CON ${cc}/100`;
+        }
+
+        // Cálculo anual de ISR Panamá (13 meses = 12 + Décimo)
+        function calcMonthlyISR(monthlyGross) {
+            const annualIncome = Math.max(0, monthlyGross) * 13;
+            let annualIsr = 0;
+            if (annualIncome > 50000) {
+                annualIsr = 5850 + (annualIncome - 50000) * 0.25;
+            } else if (annualIncome > 11000) {
+                annualIsr = (annualIncome - 11000) * 0.15;
+            }
+            return annualIsr / 13;
+        }
+
+        function switchMode(mode) {
+            const vInd = document.getElementById('view-individual');
+            const vPla = document.getElementById('view-planilla');
+            const tInd = document.getElementById('tab-individual');
+            const tPla = document.getElementById('tab-planilla');
+
+            if (mode === 'individual') {
+                vInd.classList.remove('hidden');
+                vPla.classList.add('hidden');
+                tInd.className = 'inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-brand-blue shadow-sm transition cursor-pointer whitespace-nowrap';
+                tPla.className = 'inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer whitespace-nowrap';
+            } else {
+                vInd.classList.add('hidden');
+                vPla.classList.remove('hidden');
+                tPla.className = 'inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-brand-blue shadow-sm transition cursor-pointer whitespace-nowrap';
+                tInd.className = 'inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer whitespace-nowrap';
+                renderMultiPayroll();
+            }
+        }
+
+        function setFrequency(freq) {
+            frequency = freq;
+            const bQ = document.getElementById('freq-quincena');
+            const bM = document.getElementById('freq-mes');
+            const daysEl = document.getElementById('emp-days');
+
+            if (freq === 'quincena') {
+                bQ.className = 'py-1.5 rounded-lg text-xs font-bold bg-white text-brand-blue shadow-xs transition cursor-pointer';
+                bM.className = 'py-1.5 rounded-lg text-xs font-bold text-slate-600 transition cursor-pointer';
+                daysEl.value = 15;
+            } else {
+                bM.className = 'py-1.5 rounded-lg text-xs font-bold bg-white text-brand-blue shadow-xs transition cursor-pointer';
+                bQ.className = 'py-1.5 rounded-lg text-xs font-bold text-slate-600 transition cursor-pointer';
+                daysEl.value = 30;
+            }
+            calcIndividual();
+        }
+
+        function setCssPatRate(r) {
+            document.getElementById('rate-css-pat').value = r;
+            calcIndividual();
+        }
+
+        function setRpRate(r) {
+            document.getElementById('rate-rp').value = r;
+            calcIndividual();
+        }
+
+        function calcIndividual() {
+            const name = document.getElementById('emp-name').value.trim() || 'Colaborador';
+            const role = document.getElementById('emp-role').value.trim() || 'General';
+            const salaryMonthly = Math.max(0, parseFloat(document.getElementById('emp-salary').value) || 0);
+            const days = Math.min(31, Math.max(0, parseFloat(document.getElementById('emp-days').value) || 0));
+            const extras = Math.max(0, parseFloat(document.getElementById('emp-extras').value) || 0);
+            const otherDed = Math.max(0, parseFloat(document.getElementById('emp-other-ded').value) || 0);
+            const rateCssPat = Math.max(0, parseFloat(document.getElementById('rate-css-pat').value) || 0);
+            const rateRp = Math.max(0, parseFloat(document.getElementById('rate-rp').value) || 0);
+            const incProv = document.getElementById('chk-provisiones').checked;
+
+            const baseProp = (salaryMonthly / 30) * days;
+            const totalDev = baseProp + extras;
+
+            const cssEmp = totalDev * 0.0975;
+            const seEmp = totalDev * 0.0125;
+
+            const monthlyEquivGross = frequency === 'quincena' ? totalDev * 2 : totalDev;
+            const isrMonthly = calcMonthlyISR(monthlyEquivGross);
+            const isrPeriod = frequency === 'quincena' ? isrMonthly / 2 : isrMonthly;
+
+            const totalLegalDed = cssEmp + seEmp + isrPeriod;
+            const totalAllDed = totalLegalDed + otherDed;
+            const netPay = Math.max(0, totalDev - totalAllDed);
+
+            const netMonthlyEquiv = frequency === 'quincena' ? netPay * 2 : netPay;
+
+            // Patronal
+            const cssPat = totalDev * (rateCssPat / 100);
+            const sePat = totalDev * 0.015;
+            const rpPat = totalDev * (rateRp / 100);
+            const totalSipePat = cssPat + sePat + rpPat;
+            const totalSipeBill = totalSipePat + cssEmp + seEmp + isrPeriod;
+
+            const provDecimo = incProv ? totalDev / 12 : 0;
+            const provVac = incProv ? totalDev / 11 : 0;
+            const provPrima = incProv ? totalDev / 52 : 0;
+            const totalProv = provDecimo + provVac + provPrima;
+
+            const realEmployerCost = totalDev + totalSipePat + totalProv;
+            const overheadPct = totalDev > 0 ? ((realEmployerCost - totalDev) / totalDev) * 100 : 0;
+
+            const periodoLabel = frequency === 'quincena' ? 'Quincena' : 'Mes';
+
+            // KPIs
+            document.getElementById('lbl-neto-periodo').textContent = `Neto a recibir (${periodoLabel})`;
+            document.getElementById('kpi-neto').textContent = fmt(netPay);
+            document.getElementById('kpi-neto-mensual').textContent = `Equivalente mensual neto: ${fmt(netMonthlyEquiv)}`;
+            document.getElementById('det-bruto').textContent = fmt(totalDev);
+            document.getElementById('det-css-emp').textContent = `-${fmt(cssEmp)}`;
+            document.getElementById('det-se-emp').textContent = `-${fmt(seEmp)}`;
+            document.getElementById('det-isr-emp').textContent = isrPeriod > 0 ? `-${fmt(isrPeriod)}` : '$0.00';
+
+            document.getElementById('lbl-costo-periodo').textContent = `Costo Real Empresa (${periodoLabel})`;
+            document.getElementById('kpi-costo-real').textContent = fmt(realEmployerCost);
+            document.getElementById('kpi-sobrecosto').textContent = `+${overheadPct.toFixed(1)}% adicional sobre salario bruto`;
+            document.getElementById('lbl-rate-pat').textContent = `${rateCssPat.toFixed(2)}%`;
+            document.getElementById('lbl-rate-rp').textContent = `${rateRp.toFixed(2)}%`;
+            document.getElementById('det-css-pat').textContent = fmt(cssPat);
+            document.getElementById('det-serp-pat').textContent = fmt(sePat + rpPat);
+            document.getElementById('det-prov').textContent = fmt(totalProv);
+            document.getElementById('det-total-sipe').textContent = fmt(totalSipeBill);
+
+            // Talonario
+            document.getElementById('slip-name').textContent = name;
+            document.getElementById('slip-role').textContent = `Cargo: ${role}`;
+            document.getElementById('slip-period').textContent = `${periodoLabel} · ${days} días`;
+            document.getElementById('slip-net-top').textContent = fmt(netPay);
+            document.getElementById('slip-words').textContent = montoEnLetras(netPay);
+            document.getElementById('slip-days').textContent = days;
+            document.getElementById('slip-base').textContent = fmt(baseProp);
+            document.getElementById('slip-extras').textContent = fmt(extras);
+            document.getElementById('slip-total-dev').textContent = fmt(totalDev);
+            document.getElementById('slip-css').textContent = fmt(cssEmp);
+            document.getElementById('slip-se').textContent = fmt(seEmp);
+            document.getElementById('slip-isr-other').textContent = fmt(isrPeriod + otherDed);
+            document.getElementById('slip-total-ded').textContent = fmt(totalAllDed);
+            document.getElementById('slip-net-bottom').textContent = fmt(netPay);
+        }
+
+        // Modo 2: Multi-Colaborador
+        let payrollRows = [
+            { name: 'Juan Pérez', salary: 650 },
+            { name: 'Ana Sánchez', salary: 850 },
+            { name: 'José Cortez', salary: 1200 }
+        ];
+
+        function addPayrollRow() {
+            payrollRows.push({ name: `Colaborador ${payrollRows.length + 1}`, salary: 750 });
+            renderMultiPayroll();
+        }
+
+        function removePayrollRow(idx) {
+            if (payrollRows.length <= 1) return;
+            payrollRows.splice(idx, 1);
+            renderMultiPayroll();
+        }
+
+        function updateRowField(idx, field, val) {
+            if (field === 'name') payrollRows[idx].name = val;
+            else payrollRows[idx].salary = Math.max(0, parseFloat(val) || 0);
+            recalcMultiTotals();
+        }
+
+        function renderMultiPayroll() {
+            const tbody = document.getElementById('multi-payroll-body');
+            tbody.innerHTML = payrollRows.map((row, idx) => `
+                <tr>
+                    <td class="py-2.5 px-3">
+                        <input type="text" value="${escapeHtml(row.name)}" oninput="updateRowField(${idx}, 'name', this.value)"
+                            class="w-full min-w-[130px] px-2.5 py-1.5 text-xs font-semibold text-slate-900 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-blue">
+                    </td>
+                    <td class="py-2.5 px-3 text-right">
+                        <input type="number" min="0" step="25" value="${row.salary}" oninput="updateRowField(${idx}, 'salary', this.value)"
+                            class="w-24 px-2.5 py-1.5 text-right text-xs font-extrabold text-slate-900 bg-amber-50 border border-amber-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                    </td>
+                    <td id="mr-dev-${idx}" class="py-2.5 px-3 text-right font-semibold text-slate-700 whitespace-nowrap">$0.00</td>
+                    <td id="mr-css-${idx}" class="py-2.5 px-3 text-right font-semibold text-rose-600 whitespace-nowrap">$0.00</td>
+                    <td id="mr-isr-${idx}" class="py-2.5 px-3 text-right font-semibold text-rose-600 whitespace-nowrap">$0.00</td>
+                    <td id="mr-net-${idx}" class="py-2.5 px-3 text-right font-black text-brand-blue whitespace-nowrap">$0.00</td>
+                    <td id="mr-sipe-${idx}" class="py-2.5 px-3 text-right font-bold text-slate-900 whitespace-nowrap">$0.00</td>
+                    <td class="py-2.5 px-2 text-center no-print">
+                        <button type="button" onclick="removePayrollRow(${idx})" class="p-1.5 text-slate-400 hover:text-rose-600 transition cursor-pointer" aria-label="Eliminar fila">
+                            <i data-lucide="trash-2" class="w-4 h-4 shrink-0"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+            lucide.createIcons();
+            recalcMultiTotals();
+        }
+
+        function recalcMultiTotals() {
+            const rateCssPat = Math.max(0, parseFloat(document.getElementById('rate-css-pat').value) || 12.25);
+            const rateRp = Math.max(0, parseFloat(document.getElementById('rate-rp').value) || 2.10);
+
+            let sumDev = 0, sumNet = 0, sumSipe = 0;
+
+            payrollRows.forEach((row, idx) => {
+                const devQ = row.salary / 2;
+                const empDed = devQ * (0.0975 + 0.0125);
+                const isrQ = calcMonthlyISR(row.salary) / 2;
+                const netQ = Math.max(0, devQ - empDed - isrQ);
+                const patSipe = devQ * ((rateCssPat + 1.5 + rateRp) / 100);
+                const sipeTotal = empDed + isrQ + patSipe;
+
+                sumDev += devQ;
+                sumNet += netQ;
+                sumSipe += sipeTotal;
+
+                document.getElementById(`mr-dev-${idx}`).textContent = fmt(devQ);
+                document.getElementById(`mr-css-${idx}`).textContent = fmt(empDed);
+                document.getElementById(`mr-isr-${idx}`).textContent = fmt(isrQ);
+                document.getElementById(`mr-net-${idx}`).textContent = fmt(netQ);
+                document.getElementById(`mr-sipe-${idx}`).textContent = fmt(sipeTotal);
+            });
+
+            document.getElementById('multi-total-dev').textContent = fmt(sumDev);
+            document.getElementById('multi-total-neto').textContent = fmt(sumNet);
+            document.getElementById('multi-total-sipe').textContent = fmt(sumSipe);
+        }
+
+        function copiarResumen() {
+            const name = document.getElementById('emp-name').value.trim() || 'Colaborador';
+            const bruto = document.getElementById('det-bruto').textContent;
+            const neto = document.getElementById('kpi-neto').textContent;
+            const costoReal = document.getElementById('kpi-costo-real').textContent;
+            const sipe = document.getElementById('det-total-sipe').textContent;
+
+            const texto = [
+                `*Cálculo de Nómina Panamá - Aizprua S.E.*`,
+                `• Colaborador: ${name}`,
+                `• Devengado bruto: ${bruto}`,
+                `• Salario neto a pagar: ${neto}`,
+                `• Factura estimada SIPE (CSS + SE + RP + ISR): ${sipe}`,
+                `• Costo real total empresa: ${costoReal}`,
+                `Calculado en https://aizprua.com/calculadora-nomina`
+            ].join('\n');
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(texto).then(() => {
+                    const toast = document.getElementById('toast-notification');
+                    toast.classList.remove('translate-y-20', 'opacity-0');
+                    setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2500);
+                });
+            }
+        }
+
+        calcIndividual();
+    </script>
+</body>
+</html>

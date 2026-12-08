@@ -1039,6 +1039,16 @@ app.get(['/calculadora-honorarios.html', '/calculadora-consultor', '/calculadora
   res.redirect(301, '/calculadora-honorarios' + query);
 });
 
+// 10.8.5. Calculadora de Nómina, CSS (SIPE) y Salario Neto (Canónica: /calculadora-nomina)
+app.get('/calculadora-nomina', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'calculadora-nomina.html'));
+});
+
+app.get(['/calculadora-nomina.html', '/calculadora-planilla', '/calculadora-planilla.html', '/calculadora-css', '/calculadora-css.html', '/calculadora-salario-neto', '/calculadora-salario-neto.html'], (req, res) => {
+  const query = req.url.includes('?') ? req.url.substring(req.url.indexOf('?')) : '';
+  res.redirect(301, '/calculadora-nomina' + query);
+});
+
 // 10.9. Cotización Comercial Ejecutiva (Canónica: /cotizacion)
 app.get('/cotizacion', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'cotizacion.html'));
