@@ -1049,6 +1049,16 @@ app.get(['/calculadora-nomina.html', '/calculadora-planilla', '/calculadora-plan
   res.redirect(301, '/calculadora-nomina' + query);
 });
 
+// 10.8.6. Calculadora de Liquidación y Prestaciones Laborales (Canónica: /calculadora-liquidacion)
+app.get('/calculadora-liquidacion', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'calculadora-liquidacion.html'));
+});
+
+app.get(['/calculadora-liquidacion.html', '/calculadora-prestaciones', '/calculadora-prestaciones.html', '/liquidacion-panama', '/liquidacion-panama.html'], (req, res) => {
+  const query = req.url.includes('?') ? req.url.substring(req.url.indexOf('?')) : '';
+  res.redirect(301, '/calculadora-liquidacion' + query);
+});
+
 // 10.9. Cotización Comercial Ejecutiva (Canónica: /cotizacion)
 app.get('/cotizacion', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'cotizacion.html'));
