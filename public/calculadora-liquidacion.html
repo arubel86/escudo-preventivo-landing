@@ -148,8 +148,12 @@
     <!-- Header Canónico -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-            <a href="/" class="flex items-center shrink-0" aria-label="Aizprua S.E. Inicio">
-                <img src="/assets/logo-aizprua.png" alt="Aizprua S.E." class="h-28 w-auto object-contain">
+            <a href="/" class="flex items-center -my-4 group shrink-0" aria-label="Aizprua S.E. Inicio">
+                <img src="/assets/LOGOS PARA DIGITAL INDIVIDUALES-07.svg"
+                    onerror="this.onerror=null; this.src='assets/LOGOS PARA DIGITAL INDIVIDUALES-07.svg';"
+                    alt="Logo Aizprua S.E. - Firma Legal y Empresarial en Panamá"
+                    class="h-28 w-auto object-contain transition duration-200 sm:group-hover:scale-105"
+                    width="112" height="112">
             </a>
 
             <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
@@ -201,18 +205,32 @@
                     </button>
                 </div>
 
-                <!-- Tipo de Terminación -->
+                <!-- Tipo de Terminación (Dropdown Custom) -->
                 <div>
-                    <label for="tipoTerminacion" class="block text-xs font-bold text-slate-700 mb-1.5">Causa de terminación</label>
-                    <select id="tipoTerminacion" onchange="calcular()"
-                        class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 outline-none">
-                        <option value="despido_injustificado">Despido Injustificado (Art. 225)</option>
-                        <option value="renuncia_voluntaria">Renuncia Voluntaria</option>
-                        <option value="mutuo_acuerdo">Mutuo Acuerdo</option>
-                        <option value="despido_justificado">Despido Justificado</option>
-                        <option value="renuncia_justificada">Renuncia Justificada (Art. 223)</option>
-                        <option value="contrato_definido">Fin de Contrato Definido / Obra</option>
-                    </select>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Causa de terminación</label>
+                    <input type="hidden" id="tipoTerminacion" value="despido_injustificado">
+                    <div class="relative" id="dropdownTipoWrapper">
+                        <button type="button" id="dropdownTipoBtn" onclick="toggleTipoDropdown()"
+                            class="w-full flex items-center justify-between rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 hover:border-brand-blue focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 outline-none transition cursor-pointer">
+                            <span id="dropdownTipoLabel">Despido Injustificado (Art. 225)</span>
+                            <i data-lucide="chevron-down" id="dropdownTipoIcon" class="w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0"></i>
+                        </button>
+                        <div id="dropdownTipoMenu"
+                            class="hidden absolute left-0 right-0 mt-2 bg-white rounded-2xl border border-slate-200 shadow-xl p-1.5 z-30 space-y-0.5">
+                            <button type="button" onclick="selectTipo('despido_injustificado', 'Despido Injustificado (Art. 225)')"
+                                class="tipo-opt w-full text-left px-3 py-2 rounded-xl text-sm font-semibold bg-brand-blue/10 text-brand-blue transition cursor-pointer">Despido Injustificado (Art. 225)</button>
+                            <button type="button" onclick="selectTipo('renuncia_voluntaria', 'Renuncia Voluntaria')"
+                                class="tipo-opt w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer">Renuncia Voluntaria</button>
+                            <button type="button" onclick="selectTipo('mutuo_acuerdo', 'Mutuo Acuerdo')"
+                                class="tipo-opt w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer">Mutuo Acuerdo</button>
+                            <button type="button" onclick="selectTipo('despido_justificado', 'Despido Justificado')"
+                                class="tipo-opt w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer">Despido Justificado</button>
+                            <button type="button" onclick="selectTipo('renuncia_justificada', 'Renuncia Justificada (Art. 223)')"
+                                class="tipo-opt w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer">Renuncia Justificada (Art. 223)</button>
+                            <button type="button" onclick="selectTipo('contrato_definido', 'Fin de Contrato Definido / Obra')"
+                                class="tipo-opt w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer">Fin de Contrato Definido / Obra</button>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Fechas -->
@@ -489,8 +507,37 @@
             document.getElementById('fechaSalida').value = hoy.toISOString().split('T')[0];
         }
 
+        function toggleTipoDropdown() {
+            const menu = document.getElementById('dropdownTipoMenu');
+            const icon = document.getElementById('dropdownTipoIcon');
+            menu.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        function selectTipo(val, label) {
+            document.getElementById('tipoTerminacion').value = val;
+            document.getElementById('dropdownTipoLabel').textContent = label;
+            document.querySelectorAll('.tipo-opt').forEach(btn => {
+                const isSelected = btn.textContent.trim() === label;
+                btn.className = isSelected
+                    ? 'tipo-opt w-full text-left px-3 py-2 rounded-xl text-sm font-semibold bg-brand-blue/10 text-brand-blue transition cursor-pointer'
+                    : 'tipo-opt w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer';
+            });
+            document.getElementById('dropdownTipoMenu').classList.add('hidden');
+            document.getElementById('dropdownTipoIcon').classList.remove('rotate-180');
+            calcular();
+        }
+
+        document.addEventListener('click', (e) => {
+            const wrapper = document.getElementById('dropdownTipoWrapper');
+            if (wrapper && !wrapper.contains(e.target)) {
+                document.getElementById('dropdownTipoMenu').classList.add('hidden');
+                document.getElementById('dropdownTipoIcon').classList.remove('rotate-180');
+            }
+        });
+
         function resetForm() {
-            document.getElementById('tipoTerminacion').value = 'despido_injustificado';
+            selectTipo('despido_injustificado', 'Despido Injustificado (Art. 225)');
             setDefaultDates();
             document.getElementById('salarioMensual').value = 1200;
             document.getElementById('diasPendientes').value = 15;
