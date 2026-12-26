@@ -8,6 +8,7 @@
 
     <!-- SEO & Metatags -->
     <title>Aizprua S.E. | Firma Legal y Estructuración Empresarial en Panamá</title>
+    <meta name="author" content="Arubel Aizprua">
     <meta name="description"
         content="Blindaje legal, control financiero y trámites empresariales llave en mano en Panamá. Protege tu negocio de multas de DGI y CSS y escala con seguridad.">
     <link rel="canonical" href="https://aizprua.com/">
@@ -256,22 +257,57 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "LegalService",
-      "name": "Aizprua S.E. Firma Legal y Empresarial",
-      "image": "https://aizprua.com/assets/LOGOS%20PARA%20DIGITAL%20INDIVIDUALES-07.svg",
-      "telephone": "+50765461527",
-      "email": "info@aizprua.com",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Panamá",
-        "addressCountry": "PA"
-      },
-      "url": "https://aizprua.com/",
-      "priceRange": "$$",
-      "sameAs": [
-        "https://instagram.com/aizpruase",
-        "https://facebook.com/aizpruase",
-        "https://whatsapp.com/channel/0029Va64qHbJJhzeH6DHa61a"
+      "@graph": [
+        {
+          "@type": "LegalService",
+          "@id": "https://aizprua.com/#organization",
+          "name": "Aizprua S.E. Firma Legal y Empresarial",
+          "image": "https://aizprua.com/assets/LOGOS%20PARA%20DIGITAL%20INDIVIDUALES-07.svg",
+          "telephone": "+50765461527",
+          "email": "info@aizprua.com",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Panamá",
+            "addressCountry": "PA"
+          },
+          "url": "https://aizprua.com/",
+          "priceRange": "$$",
+          "founder": {
+            "@id": "https://aizprua.com/#author"
+          },
+          "sameAs": [
+            "https://instagram.com/aizpruase",
+            "https://facebook.com/aizpruase",
+            "https://whatsapp.com/channel/0029Va64qHbJJhzeH6DHa61a"
+          ]
+        },
+        {
+          "@type": "Person",
+          "@id": "https://aizprua.com/#author",
+          "name": "Arubel Aizprua",
+          "jobTitle": "Director General y Consultor Empresarial",
+          "description": "Especialista en estructuración empresarial, blindaje laboral preventivo ante MITRADEL y cumplimiento tributario ante la DGI y CSS en Panamá.",
+          "url": "https://aizprua.com/sobre-nosotros",
+          "image": "https://aizprua.com/assets/avatar-arubel.webp",
+          "worksFor": {
+            "@id": "https://aizprua.com/#organization"
+          },
+          "sameAs": [
+            "https://instagram.com/aizpruase",
+            "https://facebook.com/aizpruase"
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Inicio",
+              "item": "https://aizprua.com/"
+            }
+          ]
+        }
       ]
     }
     </script>
@@ -773,7 +809,8 @@
                     <div class="flex-1 flex flex-col">
                         <!-- Portada Showcase sin recortes (Full-Bleed Cover) -->
                         <div class="relative bg-slate-100 rounded-2xl overflow-hidden mb-5 aspect-[4/3] border border-slate-200/80">
-                            <img src="assets/portada-plan-360-digital.jpg" alt="Plan 360 Empresarial - Edición Digital"
+                            <img src="assets/portada-plan-360-digital.webp" alt="Plan 360 Empresarial - Edición Digital"
+                                width="1200" height="896" loading="lazy" decoding="async"
                                 data-title="Plan 360 Digital" data-icon="laptop" data-badge="Edición Digital Global"
                                 onerror="handleProductImageError(this)"
                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
@@ -820,7 +857,8 @@
                     <div class="flex-1 flex flex-col">
                         <!-- Portada Showcase con Badge Físico (Full-Bleed Cover) -->
                         <div class="relative bg-slate-100 rounded-2xl overflow-hidden mb-5 aspect-[4/3] border border-slate-200/80">
-                            <img src="assets/portada-plan-360-fisico.jpg" alt="Kit Plan 360 Físico + Digital"
+                            <img src="assets/portada-plan-360-fisico.webp" alt="Kit Plan 360 Físico + Digital"
+                                width="1200" height="896" loading="lazy" decoding="async"
                                 data-title="Plan 360 Kit Físico" data-icon="package" data-badge="Kit Físico Oficial"
                                 onerror="handleProductImageError(this)"
                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
@@ -867,7 +905,8 @@
                     <div class="flex-1 flex flex-col">
                         <!-- Portada Showcase sin recortes (Full-Bleed Cover) -->
                         <div class="relative bg-slate-100 rounded-2xl overflow-hidden mb-5 aspect-[4/3] border border-slate-200/80">
-                            <img src="assets/portada-kit-problemas-digital.jpg" alt="Kit de Resolución de Problemas Empresariales"
+                            <img src="assets/portada-kit-problemas-digital.webp" alt="Kit de Resolución de Problemas Empresariales"
+                                width="1200" height="896" loading="lazy" decoding="async"
                                 data-title="Kit de Resolución" data-icon="laptop" data-badge="Multi-Dispositivo"
                                 onerror="handleProductImageError(this)"
                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
@@ -1198,7 +1237,7 @@
                         <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 pb-6 border-b border-slate-100 text-center sm:text-left">
                             <div class="relative shrink-0">
                                 <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-brand-blue/30 shadow-md group-hover:scale-105 transition-transform duration-300 bg-brand-blue-dark">
-                                    <img src="assets/avatar-arubel.jpg" alt="Arubel Aizprua - Director General y Consultor Empresarial" class="w-full h-full object-cover">
+                                    <img src="assets/avatar-arubel.webp" alt="Arubel Aizprua - Director General y Consultor Empresarial" width="1024" height="1024" loading="lazy" decoding="async" class="w-full h-full object-cover">
                                 </div>
                                 <span class="absolute -bottom-2 -right-2 inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-200 shadow-xs">
                                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -1275,7 +1314,7 @@
                         <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 pb-6 border-b border-slate-100 text-center sm:text-left">
                             <div class="relative shrink-0">
                                 <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-brand-orange/30 shadow-md group-hover:scale-105 transition-transform duration-300 bg-brand-blue-dark">
-                                    <img src="assets/erika-aizprua.jpg" alt="Erika de Aizprua - Gestora Administrativa y Operaciones" class="w-full h-full object-cover">
+                                    <img src="assets/erika-aizprua.webp" alt="Erika de Aizprua - Gestora Administrativa y Operaciones" width="1024" height="1024" loading="lazy" decoding="async" class="w-full h-full object-cover">
                                 </div>
                                 <span class="absolute -bottom-2 -right-2 inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-200 shadow-xs">
                                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -1381,7 +1420,7 @@
                     </p>
                     <div class="mt-auto pt-4 border-t border-slate-100 flex items-center gap-3 min-h-[3.75rem] shrink-0">
                         <div class="w-10 h-10 rounded-full border border-slate-200/90 bg-white p-1 flex items-center justify-center shrink-0 shadow-xs overflow-hidden">
-                            <img src="assets/logo-adaias.jpg" alt="Logo Adaías Panamá" class="w-full h-full object-contain rounded-full">
+                            <img src="assets/logo-adaias.webp" alt="Logo Adaías Panamá" width="960" height="960" loading="lazy" decoding="async" class="w-full h-full object-contain rounded-full">
                         </div>
                         <div class="min-w-0">
                             <h5 class="text-xs sm:text-sm font-bold text-slate-900 truncate">Frederick De La Cruz</h5>
@@ -1404,7 +1443,7 @@
                     </p>
                     <div class="mt-auto pt-4 border-t border-slate-100 flex items-center gap-3 min-h-[3.75rem] shrink-0">
                         <div class="w-10 h-10 rounded-full border border-slate-200/90 bg-white p-1 flex items-center justify-center shrink-0 shadow-xs overflow-hidden">
-                            <img src="assets/logo-grupojm.jpg" alt="Logo Grupo JM Panamá" class="w-full h-full object-contain rounded-full">
+                            <img src="assets/logo-grupojm.webp" alt="Logo Grupo JM Panamá" width="735" height="485" loading="lazy" decoding="async" class="w-full h-full object-contain rounded-full">
                         </div>
                         <div class="min-w-0">
                             <h5 class="text-xs sm:text-sm font-bold text-slate-900 truncate">Angel Mojica</h5>
@@ -1427,7 +1466,7 @@
                     </p>
                     <div class="mt-auto pt-4 border-t border-slate-100 flex items-center gap-3 min-h-[3.75rem] shrink-0">
                         <div class="w-10 h-10 rounded-full border border-slate-200/90 bg-white p-1 flex items-center justify-center shrink-0 shadow-xs overflow-hidden">
-                            <img src="assets/logo-ade.png" alt="Logo Academia de Danza Elohim" class="w-full h-full object-contain rounded-full">
+                            <img src="assets/logo-ade.webp" alt="Logo Academia de Danza Elohim" width="1080" height="1080" loading="lazy" decoding="async" class="w-full h-full object-contain rounded-full">
                         </div>
                         <div class="min-w-0">
                             <h5 class="text-xs sm:text-sm font-bold text-slate-900 truncate">Norma Alabarca</h5>

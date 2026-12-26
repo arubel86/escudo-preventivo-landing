@@ -1175,7 +1175,18 @@ app.get(['/panel.html', '/panel-control.html', '/centro-mando.html'], (req, res)
 // ARCHIVOS ESTÁTICOS (Masterclass, Embudo Escudo, Verificador & Landing Page)
 app.use('/masterclass', express.static(masterclassDir, { extensions: ['html'] }));
 app.use('/Embudo-Escudo-Preventivo', express.static(escudoPreventivoDir, { index: false }));
-app.use(express.static(path.join(__dirname, 'public'), { index: false }));
+app.use(express.static(path.join(__dirname, 'public'), {
+  index: false,
+  maxAge: '7d',
+  etag: true,
+  setHeaders: (res, filePath) => {
+    if (filePath.endsWith('.html')) {
+      res.setHeader('Cache-Control', 'public, max-age=300');
+    } else if (/\.(webp|avif|png|jpg|jpeg|svg|ico|woff2|css|js)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
+    }
+  }
+}));
 // Favicon universal fallback (Sincronizado con YouTube)
 app.get(['/favicon.ico', '/favicon.svg'], (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'favicon.svg'));
