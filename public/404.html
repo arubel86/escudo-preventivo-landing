@@ -141,6 +141,10 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-CXEYK5X3WB');
+      gtag('event', 'page_404', {
+        page_path: window.location.pathname,
+        page_referrer: document.referrer || '(direct)'
+      });
     </script>
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KQJPPQXH"></script>
 </head>

@@ -1200,6 +1200,25 @@ app.get(['/404', '/404.html'], (req, res) => {
   res.status(404).sendFile(path.join(__dirname, 'public', '404.html'));
 });
 
+// Registro ligero de URLs 404 reales (excluye bots .php/.env/wp-*)
+const recent404Logs = [];
+function log404Request(req) {
+  const url = req.originalUrl || req.path || '';
+  if (/\.(php|env|git|asp|aspx)$/i.test(url) || /wp-admin|wp-login|xmlrpc/i.test(url)) return;
+  const entry = {
+    path: url,
+    referer: req.get('referer') || '(directo)',
+    at: new Date().toISOString()
+  };
+  recent404Logs.unshift(entry);
+  if (recent404Logs.length > 50) recent404Logs.pop();
+  console.warn(`[404] ${entry.path} | Referer: ${entry.referer}`);
+}
+
+app.get('/api/404-log', (req, res) => {
+  res.json({ total: recent404Logs.length, items: recent404Logs });
+});
+
 // Fallback: redirigir cada embudo o servir página 404 con código de estado HTTP 404
 app.get('*', (req, res) => {
   if (req.path.toLowerCase().startsWith('/verificador')) {
@@ -1211,6 +1230,7 @@ app.get('*', (req, res) => {
   if (req.path.startsWith('/api')) {
     return res.status(404).json({ error: 'Endpoint API no encontrado' });
   }
+  log404Request(req);
   res.status(404).sendFile(path.join(__dirname, 'public', '404.html'));
 });
 

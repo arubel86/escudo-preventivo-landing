@@ -480,13 +480,17 @@ function mostrarResultado(data) {
           <p style="font-size: 0.8rem; color: #475569; margin: 0; line-height: 1.5;">
             Tener el RUC y DV activo no garantiza estar exento de multas silenciosas por no declarar o inconsistencias contables. Conoce tu nivel de exposición fiscal.
           </p>
-          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 4px;">
-            <a href="/test-interactivo" style="display: inline-flex; align-items: center; gap: 6px; background: var(--brand-orange); color: #fff; font-weight: 700; font-size: 0.8rem; padding: 8px 16px; border-radius: 8px; text-decoration: none; transition: background 0.2s ease;">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 4px;">
+            <a href="/test-interactivo" onclick="trackRucEvent('ruc_test_click', '${safeRuc}')" style="display: inline-flex; align-items: center; gap: 6px; background: var(--brand-orange); color: #fff; font-weight: 700; font-size: 0.8rem; padding: 8px 16px; border-radius: 8px; text-decoration: none; transition: background 0.2s ease;">
               <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i>
               <span>Evaluar Riesgo en el Test Interactivo</span>
             </a>
-            <a href="/escudo-preventivo" style="display: inline-flex; align-items: center; gap: 6px; color: var(--brand-blue); font-weight: 600; font-size: 0.8rem; text-decoration: underline;">
-              <span>Conocer Diagnóstico Escudo Preventivo</span>
+            <a href="https://wa.me/50765461527?text=${encodeURIComponent('Hola Arubel, consulté el RUC ' + (data.ruc || '') + (data.dv ? ' (DV ' + data.dv + ')' : '') + ' y quiero revisar cumplimiento DGI / Paz y Salvo.')}" target="_blank" rel="noopener noreferrer" onclick="trackRucEvent('ruc_whatsapp_click', '${safeRuc}')" style="display: inline-flex; align-items: center; gap: 6px; background: #0F172A; color: #fff; font-weight: 700; font-size: 0.8rem; padding: 8px 14px; border-radius: 8px; text-decoration: none;">
+              <i data-lucide="message-circle" style="width: 14px; height: 14px;"></i>
+              <span>Consultar por WhatsApp</span>
+            </a>
+            <a href="/escudo-preventivo" onclick="trackRucEvent('ruc_escudo_click', '${safeRuc}')" style="display: inline-flex; align-items: center; gap: 6px; color: var(--brand-blue); font-weight: 600; font-size: 0.8rem; text-decoration: underline;">
+              <span>Ver Escudo Preventivo</span>
               <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
             </a>
           </div>
@@ -495,11 +499,21 @@ function mostrarResultado(data) {
     </div>
   `;
 
+  trackRucEvent('ruc_consulta', data.ruc || '');
   resultContainer.style.display = "block";
   resultContainer.classList.add("active");
   resultContainer.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
   if (typeof lucide !== "undefined") lucide.createIcons();
+}
+
+function trackRucEvent(eventName, rucLabel) {
+  if (typeof gtag === 'function') {
+    gtag('event', eventName, {
+      event_category: 'ruc_tool',
+      event_label: String(rucLabel || '')
+    });
+  }
 }
 
 // ── DESPLIEGUE DE ADVERTENCIA RUC NO ENCONTRADO ────────────
