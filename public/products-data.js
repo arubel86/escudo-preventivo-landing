@@ -641,7 +641,7 @@ const AIZPRUA_PRODUCTS = [
         "bullets": [
             "<strong>Contrato de servicios profesionales:</strong> Modelo blindado en Word (.docx) con cláusulas de autonomía e independencia.",
             "<strong>Suite disciplinaria y de salida:</strong> Carta de despido justificado, amonestación disciplinaria y renuncia voluntaria.",
-            "<strong>Cierre sin pasivos:</strong> Acuerdo de mutuo acuerdo y finiquito laboral para máxima certeza legal."
+            "<strong>Cierre sin pasivos:</strong> Acuerdo de mutuo acuerdo y finiquito laboral para mayor certeza legal."
         ],
         "buyButton": {
             "text": "Comprar Pack por $97.00 USD",
@@ -747,7 +747,7 @@ const AIZPRUA_PRODUCTS = [
         "bullets": [
             "<strong>Contrato a término fijo (Word):</strong> Cláusulas justificativas válidas ante Mitradel para evitar conversión a indefinido.",
             "<strong>Gestión y desvinculaciones:</strong> Amonestación disciplinaria, notificación de despido justificado y renuncia voluntaria.",
-            "<strong>Cierre de contrato blindado:</strong> Mutuo acuerdo y finiquito de liquidación para protección absoluta de la empresa."
+            "<strong>Cierre de contrato blindado:</strong> Mutuo acuerdo y finiquito de liquidación para protección para tu empresa."
         ],
         "buyButton": {
             "text": "Comprar Pack por $97.00 USD",
@@ -798,7 +798,7 @@ const AIZPRUA_PRODUCTS = [
         "alt": "Pack Laboral por Obra Determinada",
         "description": "Contrato de trabajo por cierta obra conforme al Art. 75 del Código de Trabajo con las 5 cartas de régimen disciplinario y culminación de proyecto.",
         "bullets": [
-            "<strong>Contrato por cierta obra (Word):</strong> Estipulación precisa de la obra para evitar demandas por terminación anticipada.",
+            "<strong>Contrato por cierta obra (Word):</strong> Estipulación precisa de la obra para reducir riesgos de demandas por terminación anticipada.",
             "<strong>Control de proyecto:</strong> Carta de amonestación disciplinaria, despido justificado y carta de renuncia voluntaria.",
             "<strong>Finiquito de obra:</strong> Mutuo acuerdo y finiquito laboral con liquidación formal de derechos adquiridos."
         ],
@@ -849,7 +849,7 @@ const AIZPRUA_PRODUCTS = [
         "customTitle": "Super Pack Laboral 360",
         "customSubtitle": "Las 4 Modalidades + Suite de Salida",
         "alt": "Super Pack Laboral & Contratación 360",
-        "description": "La suite definitiva con los 4 contratos oficiales de contratación en Panamá más las 5 cartas maestras disciplinarias y de salida para blindar toda tu empresa.",
+        "description": "Los 4 contratos oficiales en Panamá más las 5 cartas maestras. Incluye las 5 cartas maestras una sola vez: no pagas las cartas repetidas de cada pack individual.",
         "bullets": [
             "<strong>Los 4 contratos en Word:</strong> Servicios profesionales, tiempo indefinido, tiempo definido y obra determinada.",
             "<strong>Régimen disciplinario y salidas:</strong> Carta de despido justificado (Art. 213), amonestación disciplinaria y renuncia voluntaria.",
@@ -907,10 +907,10 @@ const AIZPRUA_PRODUCTS = [
         "customContainerClass": "bg-gradient-to-br from-emerald-50 via-slate-50 to-teal-50/70 border border-slate-200/80",
         "customIconBgClass": "bg-emerald-100 text-emerald-700",
         "alt": "Test de Auditoría Empresarial",
-        "description": "Semáforo de riesgo para evaluar tus áreas contable, legal y operativa en 3 minutos. Obtén tu diagnóstico y recomendaciones inmediatas.",
+        "description": "Semáforo de riesgo para evaluar tus áreas contable, legal y operativa en 60 segundos. Obtén tu diagnóstico y recomendaciones inmediatas.",
         "bullets": [
             "<strong>Matriz semáforo:</strong> Evaluación en 15 puntos (Legal, Finanzas y Operaciones).",
-            "<strong>Resultado inmediato:</strong> Conoce tu nivel de vulnerabilidad en 3 minutos.",
+            "<strong>Resultado inmediato:</strong> Conoce tu nivel de vulnerabilidad en 60 segundos.",
             "<strong>100% gratuito:</strong> Autoevaluación interactiva sin costo ni registro de tarjeta."
         ],
         "buyButton": {
