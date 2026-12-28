@@ -907,10 +907,10 @@ const AIZPRUA_PRODUCTS = [
         "customContainerClass": "bg-gradient-to-br from-emerald-50 via-slate-50 to-teal-50/70 border border-slate-200/80",
         "customIconBgClass": "bg-emerald-100 text-emerald-700",
         "alt": "Test de Auditoría Empresarial",
-        "description": "Semáforo de riesgo para evaluar tus áreas contable, legal y operativa en 60 segundos. Obtén tu diagnóstico y recomendaciones inmediatas.",
+        "description": "Semáforo de riesgo para evaluar tus áreas contable, legal y operativa en 3 minutos. Obtén tu diagnóstico y recomendaciones inmediatas.",
         "bullets": [
             "<strong>Matriz semáforo:</strong> Evaluación en 15 puntos (Legal, Finanzas y Operaciones).",
-            "<strong>Resultado inmediato:</strong> Conoce tu nivel de vulnerabilidad en 60 segundos.",
+            "<strong>Resultado inmediato:</strong> Conoce tu nivel de vulnerabilidad en 3 minutos.",
             "<strong>100% gratuito:</strong> Autoevaluación interactiva sin costo ni registro de tarjeta."
         ],
         "buyButton": {
