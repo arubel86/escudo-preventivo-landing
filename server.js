@@ -1189,9 +1189,9 @@ app.use(express.static(path.join(__dirname, 'public'), {
   maxAge: '7d',
   etag: true,
   setHeaders: (res, filePath) => {
-    if (filePath.endsWith('.html')) {
+    if (/\.(html|js|css)$/i.test(filePath)) {
       res.setHeader('Cache-Control', 'public, max-age=300');
-    } else if (/\.(webp|avif|png|jpg|jpeg|svg|ico|woff2|css|js)$/i.test(filePath)) {
+    } else if (/\.(webp|avif|png|jpg|jpeg|svg|ico|woff2)$/i.test(filePath)) {
       res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
     }
   }
