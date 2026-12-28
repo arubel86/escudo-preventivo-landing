@@ -376,6 +376,39 @@
                 <!-- 2. CUADRÍCULA DE ARTÍCULOS ADICIONALES -->
                 <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 scroll-mt-24">
 
+                    <!-- POST: CIERRE FISCAL 2026 PANAMÁ -->
+                    <article class="blog-post-card bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col justify-between group">
+                        <div class="relative aspect-[654/315] bg-slate-900 overflow-hidden">
+                            <img src="assets/portada-cierre-fiscal-2026.webp" onerror="this.onerror=null; this.src='/assets/portada-cierre-fiscal-2026.webp';" alt="Cierre fiscal en Panamá 2026: 7 errores antes del 31 de diciembre" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        </div>
+
+                        <div class="p-6 sm:p-7 space-y-3">
+                            <div class="flex items-center gap-2 text-[11px] text-slate-500 font-bold">
+                                <span class="text-brand-orange uppercase">TRIBUTARIO & CIERRE FISCAL</span>
+                                <span>•</span>
+                                <span>7 min lectura</span>
+                            </div>
+
+                            <h3 class="text-lg font-black text-slate-900 group-hover:text-brand-blue transition leading-snug">
+                                <a href="/articulo-cierre-fiscal-panama">
+                                    Cierre fiscal en Panamá 2026: 7 errores antes del 31 de diciembre que terminan en multas de la DGI y CSS
+                                </a>
+                            </h3>
+
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Evita sanciones por conciliación de facturación electrónica, RUC/DV de proveedores, planilla SIPE, omisos sin movimiento y prepárate para la Declaración de Renta 2027.
+                            </p>
+                        </div>
+
+                        <div class="p-6 pt-0 border-t border-slate-100 mt-auto flex items-center justify-between">
+                            <a href="/articulo-cierre-fiscal-panama" class="text-xs font-bold text-brand-blue hover:underline inline-flex items-center gap-1.5 pt-4">
+                                <span>Leer artículo</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </a>
+                            <span class="text-[11px] text-slate-400 pt-4">Por Arubel Aizprua</span>
+                        </div>
+                    </article>
+
                     <!-- POST: GUÍA RUC Y DÍGITO VERIFICADOR (DV) -->
                     <article class="blog-post-card bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col justify-between group">
                         <div class="relative aspect-[654/315] bg-slate-900 overflow-hidden">
@@ -546,7 +579,7 @@
                 <!-- 3. COMPONENTE DE PAGINACIÓN CANÓNICA -->
                 <div id="blog-pagination" class="pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
                     <p id="pagination-info" class="text-xs text-slate-500 font-medium">
-                        Mostrando <span id="pag-start" class="font-bold text-slate-900">1</span>–<span id="pag-end" class="font-bold text-slate-900">4</span> de <span id="pag-total" class="font-bold text-slate-900">4</span> artículos
+                        Mostrando <span id="pag-start" class="font-bold text-slate-900">1</span>–<span id="pag-end" class="font-bold text-slate-900">6</span> de <span id="pag-total" class="font-bold text-slate-900">6</span> artículos
                     </p>
                     <div class="flex items-center gap-2">
                         <button id="prev-page-btn" onclick="goToBlogPage(currentBlogPage - 1)" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 bg-white hover:bg-slate-50 border border-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1 shadow-xs">
@@ -933,7 +966,7 @@
         // ==============================================
         // LÓGICA DE PAGINACIÓN & BÚSQUEDA INTERACTIVA
         // ==============================================
-        const POSTS_PER_PAGE = 4;
+        const POSTS_PER_PAGE = 6;
         let currentBlogPage = 1;
 
         function getFilteredBlogCards() {

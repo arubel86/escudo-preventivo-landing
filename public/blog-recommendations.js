@@ -18,6 +18,19 @@
     // REGISTRO CENTRAL MAESTRO DE ARTÍCULOS DEL BLOG
     const BLOG_POSTS = [
         {
+            id: 'articulo-cierre-fiscal-panama',
+            slug: 'articulo-cierre-fiscal-panama',
+            url: '/articulo-cierre-fiscal-panama',
+            title: 'Cierre fiscal en Panamá 2026: 7 errores antes del 31 de diciembre que terminan en multas de la DGI y CSS',
+            category: 'Tributario & Cierre Fiscal',
+            categoryColor: 'text-brand-orange',
+            readTime: '7 min de lectura',
+            image: 'assets/portada-cierre-fiscal-2026.webp',
+            description: 'Checklist preventivo de cierre fiscal 2026 en Panamá: conciliación DGI, RUC/DV de proveedores, planilla SIPE, omisos y preparación para 2027.',
+            tags: ['tributario', 'dgi', 'css', 'ruc', 'multas', 'cierre fiscal'],
+            nextReads: ['articulo-dv-ruc-panama', 'articulo-multas-panama']
+        },
+        {
             id: 'articulo-dv-ruc-panama',
             slug: 'articulo-dv-ruc-panama',
             url: '/articulo-dv-ruc-panama',
