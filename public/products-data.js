@@ -982,11 +982,10 @@ const AIZPRUA_PRODUCTS = [
             "isHotmart": false
         },
         "detailButton": {
-            "text": "Ver vista visual por días («El calendario»)",
-            "link": "/el-calendario",
-            "icon": "arrow-right",
-            "iconClass": "text-brand-orange",
-            "isStaticBadge": false
+            "text": "Herramienta gratuita oficial Aizprua",
+            "icon": "zap",
+            "iconClass": "text-amber-500",
+            "isStaticBadge": true
         },
         "keywords": "calendario fiscal panama 2027 dgi css sipe tasa unica renta itbms decimo gratis alertas",
         "featuredInHome": false

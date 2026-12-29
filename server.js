@@ -1078,14 +1078,10 @@ app.get(['/calendario-fiscal.html', '/calendario-fiscal-2027', '/calendario-trib
   res.redirect(301, '/calendario-fiscal' + query);
 });
 
-// 10.8.8. El calendario — Vista Visual por Días 2027 (Canónica: /el-calendario)
-app.get('/el-calendario', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'el-calendario.html'));
-});
-
-app.get('/el-calendario.html', (req, res) => {
+// 10.8.8. El calendario — Redirección 301 a la URL canónica /calendario-fiscal
+app.get(['/el-calendario', '/el-calendario.html'], (req, res) => {
   const query = req.url.includes('?') ? req.url.substring(req.url.indexOf('?')) : '';
-  res.redirect(301, '/el-calendario' + query);
+  res.redirect(301, '/calendario-fiscal' + query);
 });
 
 const calendarioAlertLeads = [];
