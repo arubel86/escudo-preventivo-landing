@@ -125,6 +125,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
 
     <style>
         body {
@@ -193,7 +194,7 @@
                 <img src="/assets/LOGOS PARA DIGITAL INDIVIDUALES-07.svg"
                     onerror="this.onerror=null; this.src='assets/LOGOS PARA DIGITAL INDIVIDUALES-07.svg';"
                     alt="Logo Aizprua S.E. - Firma Legal y Empresarial en Panamá"
-                    class="h-28 w-auto object-contain transition duration-200 sm:group-hover:scale-105"
+                    class="h-28 w-auto object-contain transition duration-200"
                     width="112" height="112">
             </a>
 
@@ -242,39 +243,81 @@
 
             <!-- Caja de Escaneo -->
             <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-xl max-w-3xl mx-auto">
-                <form id="seoScanForm" class="flex flex-col sm:flex-row gap-3">
-                    <div class="relative flex-1">
-                        <i data-lucide="globe" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                        <input type="text" id="seoUrlInput" required placeholder="https://tudominio.com"
-                            class="w-full pl-10 pr-4 py-3.5 text-sm font-semibold text-slate-900 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-blue focus:bg-white transition">
-                    </div>
-                    <div class="relative sm:w-56">
-                        <i data-lucide="tag" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                        <input type="text" id="seoKeywordInput" placeholder="Keyword (opcional)"
-                            class="w-full pl-10 pr-4 py-3.5 text-sm font-medium text-slate-900 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange focus:bg-white transition">
-                    </div>
-                    <button type="submit" id="btnSeoScan"
-                        class="inline-flex items-center justify-center gap-2 bg-brand-blue hover:bg-brand-blue-dark text-white font-bold text-sm px-6 py-3.5 rounded-2xl shadow-lg shadow-brand-blue/20 transition cursor-pointer whitespace-nowrap shrink-0">
-                        <i data-lucide="zap" class="w-4 h-4 shrink-0"></i>
-                        <span>Auditar SEO</span>
+                <!-- Selector de Modo -->
+                <div class="flex flex-wrap items-center justify-center gap-2 mb-4 pb-3 border-b border-slate-100">
+                    <button type="button" id="tabBtnLive" onclick="switchSeoMode('live')"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-blue text-white shadow-sm transition cursor-pointer whitespace-nowrap">
+                        <i data-lucide="radar" class="w-3.5 h-3.5 shrink-0"></i>
+                        <span>Auditar URL en vivo</span>
                     </button>
-                </form>
+                    <button type="button" id="tabBtnGsc" onclick="switchSeoMode('gsc')"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer whitespace-nowrap">
+                        <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 shrink-0"></i>
+                        <span>Analizar Search Console (.zip / .csv)</span>
+                    </button>
+                </div>
 
-                <!-- Ejemplos rápidos -->
-                <div class="flex flex-wrap items-center justify-center gap-2 mt-3.5 text-xs">
-                    <span class="text-slate-400 font-medium">Probar rápido:</span>
-                    <button type="button" onclick="quickTest('https://aizprua.com', 'blindaje legal panama')"
-                        class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-blue/10 hover:text-brand-blue text-slate-600 font-semibold transition cursor-pointer">
-                        aizprua.com
-                    </button>
-                    <button type="button" onclick="quickTest('https://aizprua.com/ruc', 'consultar ruc y dv panama')"
-                        class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-blue/10 hover:text-brand-blue text-slate-600 font-semibold transition cursor-pointer">
-                        aizprua.com/ruc
-                    </button>
-                    <button type="button" onclick="quickTest('https://aizprua.com/simulador-estado-resultados', 'simulador estado de resultados')"
-                        class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-blue/10 hover:text-brand-blue text-slate-600 font-semibold transition cursor-pointer">
-                        Simulador Estado de Resultados
-                    </button>
+                <!-- Modo 1: Escaneo URL en vivo -->
+                <div id="liveModePanel">
+                    <form id="seoScanForm" class="flex flex-col sm:flex-row gap-3">
+                        <div class="relative flex-1">
+                            <i data-lucide="globe" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input type="text" id="seoUrlInput" required placeholder="https://tudominio.com"
+                                class="w-full pl-10 pr-4 py-3.5 text-sm font-semibold text-slate-900 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-blue focus:bg-white transition">
+                        </div>
+                        <div class="relative sm:w-56">
+                            <i data-lucide="tag" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input type="text" id="seoKeywordInput" placeholder="Keyword (opcional)"
+                                class="w-full pl-10 pr-4 py-3.5 text-sm font-medium text-slate-900 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange focus:bg-white transition">
+                        </div>
+                        <button type="submit" id="btnSeoScan"
+                            class="inline-flex items-center justify-center gap-2 bg-brand-blue hover:bg-brand-blue-dark text-white font-bold text-sm px-6 py-3.5 rounded-2xl shadow-lg shadow-brand-blue/20 transition cursor-pointer whitespace-nowrap shrink-0">
+                            <i data-lucide="zap" class="w-4 h-4 shrink-0"></i>
+                            <span>Auditar SEO</span>
+                        </button>
+                    </form>
+
+                    <!-- Ejemplos rápidos -->
+                    <div class="flex flex-wrap items-center justify-center gap-2 mt-3.5 text-xs">
+                        <span class="text-slate-400 font-medium">Probar rápido:</span>
+                        <button type="button" onclick="quickTest('https://aizprua.com', 'blindaje legal panama')"
+                            class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-blue/10 hover:text-brand-blue text-slate-600 font-semibold transition cursor-pointer">
+                            aizprua.com
+                        </button>
+                        <button type="button" onclick="quickTest('https://aizprua.com/ruc', 'consultar ruc y dv panama')"
+                            class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-blue/10 hover:text-brand-blue text-slate-600 font-semibold transition cursor-pointer">
+                            aizprua.com/ruc
+                        </button>
+                        <button type="button" onclick="quickTest('https://aizprua.com/simulador-estado-resultados', 'simulador estado de resultados')"
+                            class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-blue/10 hover:text-brand-blue text-slate-600 font-semibold transition cursor-pointer">
+                            Simulador Estado de Resultados
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Modo 2: Analizador Google Search Console -->
+                <div id="gscModePanel" class="hidden text-left">
+                    <label for="gscFileInput"
+                        class="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl border-2 border-dashed border-slate-300 hover:border-brand-blue bg-slate-50/70 hover:bg-brand-blue/5 transition cursor-pointer">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-11 h-11 rounded-2xl bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0">
+                                <i data-lucide="upload-cloud" class="w-5 h-5 shrink-0"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-sm font-bold text-slate-900">Sube tu exportación de Google Search Console (.zip o .csv)</p>
+                                <p id="gscFileStatus" class="text-xs text-slate-500 truncate">Soporta Páginas.csv, Consultas.csv o el archivo .zip completo de Rendimiento.</p>
+                            </div>
+                        </div>
+                        <span class="inline-flex items-center justify-center gap-2 bg-brand-orange hover:bg-brand-orange-dark text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm transition whitespace-nowrap shrink-0">
+                            <i data-lucide="folder-open" class="w-4 h-4 shrink-0"></i>
+                            <span>Seleccionar archivo</span>
+                        </span>
+                        <input id="gscFileInput" type="file" accept=".zip,.csv" multiple class="hidden" onchange="handleGscFiles(this.files)">
+                    </label>
+                    <div class="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-slate-500">
+                        <i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
+                        <span>Procesamiento 100% local en tu navegador. Tus métricas no se envían a ningún servidor.</span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -451,6 +494,91 @@
                 </div>
             </div>
 
+        </section>
+
+        <!-- DASHBOARD DE GOOGLE SEARCH CONSOLE -->
+        <section id="gscDashboard" class="hidden space-y-6 mb-10">
+            <!-- Encabezado y KPIs -->
+            <div class="bg-slate-900 text-white rounded-3xl p-6 shadow-xl print-card">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <span class="text-[11px] font-black uppercase tracking-wider text-brand-orange-light block mb-1">Diagnóstico Google Search Console</span>
+                        <h2 id="gscSummaryTitle" class="text-xl sm:text-2xl font-black tracking-tight">Oportunidades de Clics, CTR y Posicionamiento</h2>
+                    </div>
+                    <button type="button" onclick="copyGscReport()"
+                        class="inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-4 py-2.5 rounded-xl border border-white/15 transition cursor-pointer whitespace-nowrap shrink-0">
+                        <i data-lucide="copy" class="w-3.5 h-3.5 shrink-0"></i>
+                        <span>Copiar diagnóstico GSC</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+                        <span class="text-[11px] text-slate-300 font-bold uppercase block">Clics Totales</span>
+                        <span id="gscKpiClicks" class="text-2xl font-black text-white mt-1 block">0</span>
+                    </div>
+                    <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+                        <span class="text-[11px] text-slate-300 font-bold uppercase block">Impresiones</span>
+                        <span id="gscKpiImpr" class="text-2xl font-black text-white mt-1 block">0</span>
+                    </div>
+                    <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+                        <span class="text-[11px] text-slate-300 font-bold uppercase block">CTR Promedio</span>
+                        <span id="gscKpiCtr" class="text-2xl font-black text-brand-orange-light mt-1 block">0%</span>
+                    </div>
+                    <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+                        <span class="text-[11px] text-slate-300 font-bold uppercase block">Posición Media</span>
+                        <span id="gscKpiPos" class="text-2xl font-black text-white mt-1 block">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bloques de Oportunidades -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+                <!-- Oportunidades rápidas de CTR -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col">
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <div class="w-8 h-8 rounded-xl bg-brand-orange/10 text-brand-orange flex items-center justify-center shrink-0">
+                            <i data-lucide="mouse-pointer-click" class="w-4 h-4 shrink-0"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-black uppercase tracking-wider text-brand-orange block">Prioridad Alta</span>
+                            <h3 class="text-base font-black text-slate-900">Páginas con altas impresiones y bajo CTR</h3>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-4">Reescribe el Meta Title (máx. 65 caracteres) y la Meta Description (máx. 160 caracteres) para captar más clics sin esperar subir posiciones.</p>
+                    <div id="gscLowCtrList" class="space-y-3 flex-1"></div>
+                </div>
+
+                <!-- Páginas cerca del Top 3 -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col">
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <div class="w-8 h-8 rounded-xl bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0">
+                            <i data-lucide="trending-up" class="w-4 h-4 shrink-0"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-black uppercase tracking-wider text-brand-blue block">Enlazado Interno</span>
+                            <h3 class="text-base font-black text-slate-900">Páginas cerca del Top 3 (posiciones 4 a 15)</h3>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-4">URLs a un paso de los primeros lugares. Enlázalas desde tus páginas con mayor tráfico y refuerza sus encabezados H2.</p>
+                    <div id="gscNearTopList" class="space-y-3 flex-1"></div>
+                </div>
+            </div>
+
+            <!-- Consultas con alta visibilidad sin clics -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                <div class="flex items-center gap-2.5 mb-2">
+                    <div class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="search" class="w-4 h-4 shrink-0"></i>
+                    </div>
+                    <div>
+                        <span class="text-[10px] font-black uppercase tracking-wider text-slate-500 block">Intención de Búsqueda</span>
+                        <h3 class="text-base font-black text-slate-900">Consultas con mayor visibilidad y oportunidad de clic</h3>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-500 mb-4">Búsquedas reales donde tu sitio ya aparece en Google. Úsalas como H2, preguntas frecuentes o títulos de nuevos artículos.</p>
+                <div id="gscQueriesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+            </div>
         </section>
 
         <!-- Banner CTA Plan 360 Digital / Verificador Legal -->
@@ -838,6 +966,267 @@
             document.getElementById('toast-message').textContent = msg;
             toast.classList.remove('translate-y-20', 'opacity-0');
             setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2500);
+        }
+
+        // --- MÓDULO GOOGLE SEARCH CONSOLE (100% LOCAL) ---
+        let latestGscReport = null;
+
+        function switchSeoMode(mode) {
+            const livePanel = document.getElementById('liveModePanel');
+            const gscPanel = document.getElementById('gscModePanel');
+            const btnLive = document.getElementById('tabBtnLive');
+            const btnGsc = document.getElementById('tabBtnGsc');
+            const gscDash = document.getElementById('gscDashboard');
+            const liveDash = document.getElementById('resultsDashboard');
+
+            if (mode === 'gsc') {
+                livePanel.classList.add('hidden');
+                gscPanel.classList.remove('hidden');
+                btnLive.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer whitespace-nowrap';
+                btnGsc.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-blue text-white shadow-sm transition cursor-pointer whitespace-nowrap';
+                if (latestGscReport) gscDash.classList.remove('hidden');
+                liveDash.classList.add('hidden');
+            } else {
+                gscPanel.classList.add('hidden');
+                livePanel.classList.remove('hidden');
+                btnGsc.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer whitespace-nowrap';
+                btnLive.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-blue text-white shadow-sm transition cursor-pointer whitespace-nowrap';
+                gscDash.classList.add('hidden');
+                if (latestReport) liveDash.classList.remove('hidden');
+            }
+        }
+
+        function parseCsvRows(csvText) {
+            const clean = String(csvText || '').replace(/^\uFEFF/, '');
+            const lines = clean.split(/\r?\n/).filter((l) => l.trim().length > 0);
+            if (lines.length < 2) return [];
+
+            const splitLine = (line) => {
+                const out = [];
+                let cur = '';
+                let inQuotes = false;
+                for (let i = 0; i < line.length; i++) {
+                    const ch = line[i];
+                    if (ch === '"') {
+                        if (inQuotes && line[i + 1] === '"') {
+                            cur += '"';
+                            i++;
+                        } else {
+                            inQuotes = !inQuotes;
+                        }
+                    } else if (ch === ',' && !inQuotes) {
+                        out.push(cur.trim());
+                        cur = '';
+                    } else {
+                        cur += ch;
+                    }
+                }
+                out.push(cur.trim());
+                return out;
+            };
+
+            const headers = splitLine(lines[0]).map((h) => h.toLowerCase());
+            return lines.slice(1).map((line) => {
+                const cols = splitLine(line);
+                const obj = {};
+                headers.forEach((h, idx) => {
+                    obj[h] = cols[idx] || '';
+                });
+                return obj;
+            });
+        }
+
+        function parseNum(val) {
+            const s = String(val || '').replace(/[% ,]/g, '').trim();
+            const n = parseFloat(s);
+            return Number.isFinite(n) ? n : 0;
+        }
+
+        function normalizeGscRows(rows) {
+            return rows.map((r) => {
+                const keys = Object.keys(r);
+                const labelKey = keys[0];
+                const clicksKey = keys.find((k) => k.includes('clic') || k.includes('click')) || keys[1];
+                const imprKey = keys.find((k) => k.includes('impres')) || keys[2];
+                const ctrKey = keys.find((k) => k.includes('ctr')) || keys[3];
+                const posKey = keys.find((k) => k.includes('pos')) || keys[4];
+                const impressions = parseNum(r[imprKey]);
+                const clicks = parseNum(r[clicksKey]);
+                const ctr = parseNum(r[ctrKey]);
+                const position = parseNum(r[posKey]);
+                return {
+                    label: String(r[labelKey] || '').trim(),
+                    clicks,
+                    impressions,
+                    ctr,
+                    position
+                };
+            }).filter((item) => item.label);
+        }
+
+        async function handleGscFiles(fileList) {
+            if (!fileList || fileList.length === 0) return;
+            const statusEl = document.getElementById('gscFileStatus');
+            statusEl.textContent = 'Procesando métricas localmente...';
+
+            try {
+                const csvTexts = {};
+                for (const file of Array.from(fileList)) {
+                    const lower = file.name.toLowerCase();
+                    if (lower.endsWith('.zip')) {
+                        if (typeof JSZip === 'undefined') {
+                            throw new Error('No se cargó el lector ZIP. Recarga la página e intenta de nuevo.');
+                        }
+                        const zip = await JSZip.loadAsync(file);
+                        for (const entryName of Object.keys(zip.files)) {
+                            if (entryName.toLowerCase().endsWith('.csv') && !zip.files[entryName].dir) {
+                                csvTexts[entryName] = await zip.files[entryName].async('string');
+                            }
+                        }
+                    } else if (lower.endsWith('.csv')) {
+                        csvTexts[file.name] = await file.text();
+                    }
+                }
+
+                let pages = [];
+                let queries = [];
+                let chart = [];
+
+                Object.entries(csvTexts).forEach(([fname, content]) => {
+                    const normName = fname.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                    const rows = normalizeGscRows(parseCsvRows(content));
+                    if (normName.includes('pagina') || normName.includes('page')) {
+                        pages = pages.concat(rows);
+                    } else if (normName.includes('consulta') || normName.includes('quer')) {
+                        queries = queries.concat(rows);
+                    } else if (normName.includes('grafico') || normName.includes('chart')) {
+                        chart = chart.concat(rows);
+                    } else if (rows.length > 0 && rows[0].label.startsWith('http')) {
+                        pages = pages.concat(rows);
+                    } else if (rows.length > 0 && !/^\d{4}-\d{2}-\d{2}$/.test(rows[0].label)) {
+                        queries = queries.concat(rows);
+                    }
+                });
+
+                if (pages.length === 0 && queries.length === 0) {
+                    throw new Error('No se encontraron datos de Páginas o Consultas de Search Console en el archivo.');
+                }
+
+                const baseRows = pages.length > 0 ? pages : queries;
+                const totalClicks = (chart.length > 0 ? chart : baseRows).reduce((s, r) => s + r.clicks, 0);
+                const totalImpr = (chart.length > 0 ? chart : baseRows).reduce((s, r) => s + r.impressions, 0);
+                const avgCtr = totalImpr > 0 ? ((totalClicks / totalImpr) * 100).toFixed(2) + '%' : '0%';
+                const weightedPosSum = baseRows.reduce((s, r) => s + (r.position * Math.max(r.impressions, 1)), 0);
+                const totalWeight = baseRows.reduce((s, r) => s + Math.max(r.impressions, 1), 0);
+                const avgPos = totalWeight > 0 ? (weightedPosSum / totalWeight).toFixed(2) : '-';
+
+                const lowCtrPages = pages
+                    .filter((p) => p.impressions >= 50 && p.ctr < 2.5)
+                    .sort((a, b) => b.impressions - a.impressions)
+                    .slice(0, 6);
+
+                const nearTopPages = pages
+                    .filter((p) => p.position >= 4 && p.position <= 15 && p.impressions >= 30)
+                    .sort((a, b) => b.impressions - a.impressions)
+                    .slice(0, 6);
+
+                const topQueries = queries
+                    .filter((q) => q.impressions >= 15)
+                    .sort((a, b) => b.impressions - a.impressions)
+                    .slice(0, 9);
+
+                latestGscReport = {
+                    totalClicks,
+                    totalImpr,
+                    avgCtr,
+                    avgPos,
+                    lowCtrPages,
+                    nearTopPages,
+                    topQueries
+                };
+
+                renderGscDashboard(latestGscReport);
+                statusEl.textContent = `Archivo analizado: ${pages.length} páginas y ${queries.length} consultas cargadas.`;
+                showToast('Diagnóstico de Search Console generado');
+            } catch (err) {
+                statusEl.textContent = err.message || 'No se pudo leer el archivo.';
+                showToast(statusEl.textContent);
+            }
+        }
+
+        function auditUrlFromGsc(url) {
+            switchSeoMode('live');
+            quickTest(url, '');
+        }
+
+        function renderGscDashboard(rep) {
+            document.getElementById('gscKpiClicks').textContent = rep.totalClicks.toLocaleString('es-PA');
+            document.getElementById('gscKpiImpr').textContent = rep.totalImpr.toLocaleString('es-PA');
+            document.getElementById('gscKpiCtr').textContent = rep.avgCtr;
+            document.getElementById('gscKpiPos').textContent = rep.avgPos;
+
+            const lowCtrEl = document.getElementById('gscLowCtrList');
+            lowCtrEl.innerHTML = rep.lowCtrPages.length ? rep.lowCtrPages.map((p) => `
+                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(p.label)}</p>
+                        <p class="text-[11px] text-slate-600 mt-0.5">${p.impressions.toLocaleString('es-PA')} impresiones · ${p.clicks} clics · CTR <strong class="text-brand-orange">${p.ctr}%</strong> · Pos. ${p.position}</p>
+                    </div>
+                    <button type="button" onclick="auditUrlFromGsc('${escapeHtml(p.label)}')"
+                        class="inline-flex items-center gap-1 text-[11px] font-bold text-brand-blue hover:text-white bg-brand-blue/10 hover:bg-brand-blue px-3 py-1.5 rounded-xl transition cursor-pointer whitespace-nowrap shrink-0">
+                        <span>Auditar URL</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 shrink-0"></i>
+                    </button>
+                </div>
+            `).join('') : '<p class="text-xs text-slate-500">No se detectaron páginas con >= 50 impresiones y CTR menor a 2.5%.</p>';
+
+            const nearTopEl = document.getElementById('gscNearTopList');
+            nearTopEl.innerHTML = rep.nearTopPages.length ? rep.nearTopPages.map((p) => `
+                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(p.label)}</p>
+                        <p class="text-[11px] text-slate-600 mt-0.5">Posición <strong class="text-brand-blue">${p.position}</strong> · ${p.impressions.toLocaleString('es-PA')} impresiones · ${p.clicks} clics</p>
+                    </div>
+                    <button type="button" onclick="auditUrlFromGsc('${escapeHtml(p.label)}')"
+                        class="inline-flex items-center gap-1 text-[11px] font-bold text-brand-blue hover:text-white bg-brand-blue/10 hover:bg-brand-blue px-3 py-1.5 rounded-xl transition cursor-pointer whitespace-nowrap shrink-0">
+                        <span>Auditar URL</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 shrink-0"></i>
+                    </button>
+                </div>
+            `).join('') : '<p class="text-xs text-slate-500">No hay páginas en rango de posición 4 a 15 con volumen suficiente.</p>';
+
+            const queriesEl = document.getElementById('gscQueriesGrid');
+            queriesEl.innerHTML = rep.topQueries.length ? rep.topQueries.map((q) => `
+                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5">
+                    <p class="text-xs font-bold text-slate-900 truncate mb-1">${escapeHtml(q.label)}</p>
+                    <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-600">
+                        <span>${q.impressions.toLocaleString('es-PA')} imp.</span>
+                        <span>·</span>
+                        <span>${q.clicks} clics</span>
+                        <span>·</span>
+                        <span class="font-bold text-brand-orange">${q.ctr}% CTR</span>
+                        <span>·</span>
+                        <span>Pos. ${q.position}</span>
+                    </div>
+                </div>
+            `).join('') : '<p class="col-span-full text-xs text-slate-500">Sube un archivo con Consultas.csv para ver palabras clave.</p>';
+
+            document.getElementById('gscDashboard').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function copyGscReport() {
+            if (!latestGscReport) return;
+            const r = latestGscReport;
+            const lines = [
+                '*Diagnóstico Search Console (Aizprua S.E.)*',
+                `• Clics: ${r.totalClicks} | Impresiones: ${r.totalImpr} | CTR: ${r.avgCtr} | Posición Media: ${r.avgPos}`,
+                r.lowCtrPages.length ? '\nOportunidades de CTR:\n' + r.lowCtrPages.map((p) => `• ${p.label} (${p.impressions} imp, ${p.ctr}% CTR, pos ${p.position})`).join('\n') : '',
+                r.nearTopPages.length ? '\nCerca del Top 3:\n' + r.nearTopPages.map((p) => `• ${p.label} (pos ${p.position}, ${p.impressions} imp)`).join('\n') : ''
+            ].filter(Boolean).join('\n');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(lines).then(() => showToast('Diagnóstico GSC copiado al portapapeles'));
+            }
         }
     </script>
 </body>
