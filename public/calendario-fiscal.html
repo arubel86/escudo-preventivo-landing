@@ -113,6 +113,16 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         body { font-family: 'Inter', system-ui, sans-serif; }
+        @keyframes bellRing {
+            0%, 60%, 100% { transform: rotate(0deg); }
+            10%, 30% { transform: rotate(14deg); }
+            20%, 40% { transform: rotate(-14deg); }
+            50% { transform: rotate(6deg); }
+        }
+        .animate-bell-ring {
+            transform-origin: top center;
+            animation: bellRing 2.8s ease-in-out infinite;
+        }
     </style>
 
     <!-- GA4 & GTM -->
@@ -218,7 +228,7 @@
                 <div class="pt-5 mt-5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
                     <a href="#alertas-gratis"
                         class="inline-flex items-center gap-2 bg-brand-orange hover:bg-brand-orange-dark text-white font-bold text-xs px-4 py-2.5 rounded-xl transition">
-                        <i data-lucide="bell-ring" class="w-4 h-4 shrink-0"></i>
+                        <i data-lucide="bell-ring" class="w-4 h-4 shrink-0 animate-bell-ring"></i>
                         <span>Activar alertas gratis</span>
                     </a>
                     <button type="button" id="nextCalendarBtn"
@@ -264,25 +274,39 @@
         <section class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                    <label for="filterPerfil" class="block text-xs font-bold text-slate-700 mb-1.5">Tu tipo de contribuyente</label>
-                    <select id="filterPerfil" onchange="renderCalendar()"
-                        class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:border-brand-blue outline-none">
-                        <option value="all">Ver todas las obligaciones</option>
-                        <option value="natural">Persona Natural (Aviso de Operación)</option>
-                        <option value="sa_jul_dic">Sociedad / S.A. inscrita julio–diciembre</option>
-                        <option value="sa_ene_jun">Sociedad / S.A. inscrita enero–junio</option>
-                    </select>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Tu tipo de contribuyente</label>
+                    <input type="hidden" id="filterPerfil" value="all">
+                    <div class="relative cal-dd-wrap" id="wrap-filterPerfil">
+                        <button type="button" onclick="toggleCalDropdown('filterPerfil')"
+                            class="w-full flex items-center justify-between gap-2 rounded-xl border border-slate-300 bg-white hover:border-brand-blue px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 outline-none transition cursor-pointer">
+                            <span id="label-filterPerfil" class="truncate">Ver todas las obligaciones</span>
+                            <i data-lucide="chevron-down" id="icon-filterPerfil" class="w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0"></i>
+                        </button>
+                        <div id="menu-filterPerfil" class="hidden absolute left-0 right-0 mt-2 bg-white rounded-2xl border border-slate-200 shadow-xl p-1.5 z-30 space-y-0.5">
+                            <button type="button" onclick="selectCalDropdown('filterPerfil','all','Ver todas las obligaciones',true)" class="opt-filterPerfil w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-blue/10 text-brand-blue transition cursor-pointer">Ver todas las obligaciones</button>
+                            <button type="button" onclick="selectCalDropdown('filterPerfil','natural','Persona Natural (Aviso de Operación)',true)" class="opt-filterPerfil w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer">Persona Natural (Aviso de Operación)</button>
+                            <button type="button" onclick="selectCalDropdown('filterPerfil','sa_jul_dic','Sociedad / S.A. inscrita julio–diciembre',true)" class="opt-filterPerfil w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer">Sociedad / S.A. inscrita julio–diciembre</button>
+                            <button type="button" onclick="selectCalDropdown('filterPerfil','sa_ene_jun','Sociedad / S.A. inscrita enero–junio',true)" class="opt-filterPerfil w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer">Sociedad / S.A. inscrita enero–junio</button>
+                        </div>
+                    </div>
                 </div>
                 <div>
-                    <label for="filterEntidad" class="block text-xs font-bold text-slate-700 mb-1.5">Filtrar por institución</label>
-                    <select id="filterEntidad" onchange="renderCalendar()"
-                        class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:border-brand-blue outline-none">
-                        <option value="all">Todas (DGI, CSS/MITRADEL, Municipio)</option>
-                        <option value="dgi">DGI (Impuestos Nacionales)</option>
-                        <option value="css">CSS / MITRADEL (Laboral)</option>
-                        <option value="municipio">Municipio</option>
-                        <option value="prep">Meses de Preparación</option>
-                    </select>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Filtrar por institución</label>
+                    <input type="hidden" id="filterEntidad" value="all">
+                    <div class="relative cal-dd-wrap" id="wrap-filterEntidad">
+                        <button type="button" onclick="toggleCalDropdown('filterEntidad')"
+                            class="w-full flex items-center justify-between gap-2 rounded-xl border border-slate-300 bg-white hover:border-brand-blue px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 outline-none transition cursor-pointer">
+                            <span id="label-filterEntidad" class="truncate">Todas (DGI, CSS/MITRADEL, Municipio)</span>
+                            <i data-lucide="chevron-down" id="icon-filterEntidad" class="w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0"></i>
+                        </button>
+                        <div id="menu-filterEntidad" class="hidden absolute left-0 right-0 mt-2 bg-white rounded-2xl border border-slate-200 shadow-xl p-1.5 z-30 space-y-0.5">
+                            <button type="button" onclick="selectCalDropdown('filterEntidad','all','Todas (DGI, CSS/MITRADEL, Municipio)',true)" class="opt-filterEntidad w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-blue/10 text-brand-blue transition cursor-pointer">Todas (DGI, CSS/MITRADEL, Municipio)</button>
+                            <button type="button" onclick="selectCalDropdown('filterEntidad','dgi','DGI (Impuestos Nacionales)',true)" class="opt-filterEntidad w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer">DGI (Impuestos Nacionales)</button>
+                            <button type="button" onclick="selectCalDropdown('filterEntidad','css','CSS / MITRADEL (Laboral)',true)" class="opt-filterEntidad w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer">CSS / MITRADEL (Laboral)</button>
+                            <button type="button" onclick="selectCalDropdown('filterEntidad','municipio','Municipio',true)" class="opt-filterEntidad w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer">Municipio</button>
+                            <button type="button" onclick="selectCalDropdown('filterEntidad','prep','Meses de Preparación',true)" class="opt-filterEntidad w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer">Meses de Preparación</button>
+                        </div>
+                    </div>
                 </div>
                 <div>
                     <label for="searchCal" class="block text-xs font-bold text-slate-700 mb-1.5">Buscar trámite o mes</label>
@@ -333,18 +357,25 @@
                                 class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:border-brand-blue outline-none">
                         </div>
                         <div>
-                            <label for="leadPerfil" class="block text-xs font-bold text-slate-700 mb-1">Tipo de contribuyente</label>
-                            <select id="leadPerfil"
-                                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:border-brand-blue outline-none bg-white">
-                                <option value="Persona Jurídica (S.A.)">Persona Jurídica (S.A.)</option>
-                                <option value="Persona Natural">Persona Natural</option>
-                                <option value="Emprendedor / Por formalizar">Por formalizar</option>
-                            </select>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Tipo de contribuyente</label>
+                            <input type="hidden" id="leadPerfil" value="Persona Jurídica (S.A.)">
+                            <div class="relative cal-dd-wrap" id="wrap-leadPerfil">
+                                <button type="button" onclick="toggleCalDropdown('leadPerfil')"
+                                    class="w-full flex items-center justify-between gap-2 rounded-xl border border-slate-300 bg-white hover:border-brand-blue px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 outline-none transition cursor-pointer">
+                                    <span id="label-leadPerfil" class="truncate">Persona Jurídica (S.A.)</span>
+                                    <i data-lucide="chevron-down" id="icon-leadPerfil" class="w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0"></i>
+                                </button>
+                                <div id="menu-leadPerfil" class="hidden absolute left-0 right-0 mt-2 bg-white rounded-2xl border border-slate-200 shadow-xl p-1.5 z-30 space-y-0.5">
+                                    <button type="button" onclick="selectCalDropdown('leadPerfil','Persona Jurídica (S.A.)','Persona Jurídica (S.A.)',false)" class="opt-leadPerfil w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-blue/10 text-brand-blue transition cursor-pointer">Persona Jurídica (S.A.)</button>
+                                    <button type="button" onclick="selectCalDropdown('leadPerfil','Persona Natural','Persona Natural',false)" class="opt-leadPerfil w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer">Persona Natural</button>
+                                    <button type="button" onclick="selectCalDropdown('leadPerfil','Emprendedor / Por formalizar','Por formalizar',false)" class="opt-leadPerfil w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer">Por formalizar</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <button type="submit" id="alertSubmitBtn"
                         class="w-full py-3 bg-brand-orange hover:bg-brand-orange-dark text-white font-bold text-xs sm:text-sm rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
-                        <i data-lucide="bell-ring" class="w-4 h-4 shrink-0"></i>
+                        <i data-lucide="bell-ring" class="w-4 h-4 shrink-0 animate-bell-ring"></i>
                         <span>Activar recordatorios gratis</span>
                     </button>
                     <p id="alertFeedback" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3"></p>
@@ -657,6 +688,44 @@
             }
         ];
 
+        function toggleCalDropdown(id) {
+            ['filterPerfil', 'filterEntidad', 'leadPerfil'].forEach(other => {
+                if (other !== id) {
+                    const m = document.getElementById('menu-' + other);
+                    const ic = document.getElementById('icon-' + other);
+                    if (m) m.classList.add('hidden');
+                    if (ic) ic.classList.remove('rotate-180');
+                }
+            });
+            document.getElementById('menu-' + id).classList.toggle('hidden');
+            document.getElementById('icon-' + id).classList.toggle('rotate-180');
+        }
+
+        function selectCalDropdown(id, val, label, rerender) {
+            document.getElementById(id).value = val;
+            document.getElementById('label-' + id).textContent = label;
+            document.querySelectorAll('.opt-' + id).forEach(btn => {
+                const isSelected = btn.textContent.trim() === label;
+                btn.className = isSelected
+                    ? `opt-${id} w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-blue/10 text-brand-blue transition cursor-pointer`
+                    : `opt-${id} w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer`;
+            });
+            document.getElementById('menu-' + id).classList.add('hidden');
+            document.getElementById('icon-' + id).classList.remove('rotate-180');
+            if (rerender) renderCalendar();
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.cal-dd-wrap')) {
+                ['filterPerfil', 'filterEntidad', 'leadPerfil'].forEach(id => {
+                    const m = document.getElementById('menu-' + id);
+                    const ic = document.getElementById('icon-' + id);
+                    if (m) m.classList.add('hidden');
+                    if (ic) ic.classList.remove('rotate-180');
+                });
+            }
+        });
+
         const STORAGE_KEY = 'aizprua_cal_2027_checks';
         let checkedIds = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
 
@@ -792,7 +861,13 @@
                     body: JSON.stringify(payload)
                 });
                 const data = await res.json();
-                fb.textContent = data.message || 'Listo. Tus recordatorios del Calendario Fiscal 2027 han quedado registrados.';
+                const icsUrl = `/api/calendario.ics?perfil=${encodeURIComponent(payload.perfil)}`;
+                fb.innerHTML = `
+                    <p class="mb-2">${data.message || 'Listo. Tus recordatorios del Calendario Fiscal 2027 han quedado registrados.'}</p>
+                    <a href="${icsUrl}" download="calendario-fiscal-panama-2027.ics"
+                        class="inline-flex items-center gap-2 bg-brand-blue hover:bg-brand-blue-dark text-white font-bold text-xs px-4 py-2.5 rounded-xl transition">
+                        <span>Descargar Calendario 2027 completo (.ics para Google Calendar)</span>
+                    </a>`;
                 fb.classList.remove('hidden');
                 if (typeof gtag === 'function') {
                     gtag('event', 'calendario_alerta_registro', { event_category: 'calendario_fiscal', event_label: payload.perfil });

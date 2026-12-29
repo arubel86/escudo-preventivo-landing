@@ -1088,17 +1088,100 @@ app.get('/el-calendario.html', (req, res) => {
   res.redirect(301, '/el-calendario' + query);
 });
 
+const CALENDARIO_SHEET_WEBHOOK = 'https://script.google.com/macros/s/AKfycbwWvEs1skfTZZoqFdVZQgALnLqJrI-gW5C56FFKXvjLPfLwJoHo9UsbJtxsrf1iwF50Cw/exec';
 const calendarioAlertLeads = [];
-app.post('/api/calendario-alerta', (req, res) => {
-  const { name, phone, email, perfil } = req.body || {};
+app.post('/api/calendario-alerta', async (req, res) => {
+  const { name, phone, email, perfil, origen } = req.body || {};
   if (!name || !email) {
     return res.status(400).json({ ok: false, message: 'Nombre y correo son obligatorios.' });
   }
-  const lead = { name, phone: phone || '', email, perfil: perfil || '', at: new Date().toISOString() };
+  const lead = { name, phone: phone || '', email, perfil: perfil || '', origen: origen || 'Calendario Fiscal 2027', at: new Date().toISOString() };
   calendarioAlertLeads.unshift(lead);
   if (calendarioAlertLeads.length > 200) calendarioAlertLeads.pop();
   console.log('[CALENDARIO_ALERTA]', JSON.stringify(lead));
+
+  try {
+    await fetch(CALENDARIO_SHEET_WEBHOOK, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        tipo: 'calendario',
+        nombre: name,
+        email: email,
+        telefono: phone || '',
+        perfil: perfil || '',
+        origen: lead.origen
+      })
+    });
+  } catch (err) {
+    console.warn('[CALENDARIO_WEBHOOK_WARN]', err.message);
+  }
+
   res.json({ ok: true, message: 'Listo. Quedaste registrado para recibir recordatorios antes de cada fecha clave.' });
+});
+
+app.get('/api/calendario.ics', (req, res) => {
+  const perfil = String(req.query.perfil || '').toLowerCase();
+  const isNatural = perfil.includes('natural');
+  const events = [];
+
+  for (let m = 0; m < 12; m++) {
+    const mm = String(m + 1).padStart(2, '0');
+    const lastDay = String(new Date(2027, m + 1, 0).getDate()).padStart(2, '0');
+    events.push({ date: `2027${mm}15`, title: m === 0 ? 'DGI: ITBMS dic 2026 (Form. 430/431)' : 'DGI: ITBMS mensual (Form. 430/431)', desc: 'Declarar y pagar dentro de los primeros 15 días del mes.' });
+    events.push({ date: `2027${mm}20`, title: 'CSS: Presentación Planilla SIPE', desc: 'Presentar planilla mensual en SIPE hasta el día 20.' });
+    events.push({ date: `2027${mm}${lastDay}`, title: 'CSS: Fecha límite Pago Cuota SIPE', desc: 'Cancelar factura SIPE antes de finalizar el mes.' });
+  }
+
+  if (!isNatural) {
+    events.push({ date: '20270115', title: 'DGI: Tasa Única (Sociedades jul-dic)', desc: 'Pago anual Tasa Única para sociedades inscritas julio-diciembre.' });
+    events.push({ date: '20270715', title: 'DGI: Tasa Única (Sociedades ene-jun)', desc: 'Pago anual Tasa Única para sociedades inscritas enero-junio.' });
+    events.push({ date: '20270331', title: 'DGI: Renta Persona Jurídica + Impuesto de Aviso', desc: 'Presentar Declaración Jurada de Renta Jurídica e Impuesto de Aviso.' });
+    events.push({ date: '20270430', title: 'DGI: Prórroga Renta Jurídica (solo presentación)', desc: 'El pago del impuesto venció en marzo.' });
+  } else {
+    events.push({ date: '20270315', title: 'DGI: Renta Persona Natural (Período 2026)', desc: 'Presentar Declaración Jurada de Renta Persona Natural.' });
+    events.push({ date: '20270415', title: 'DGI: Prórroga Renta Natural (solo presentación)', desc: 'El pago del impuesto venció en marzo.' });
+  }
+
+  events.push(
+    { date: '20270415', title: 'MITRADEL: 1ra partida Décimo Tercer Mes', desc: 'Pago primera partida del Décimo Tercer Mes.' },
+    { date: '20270630', title: 'DGI: 1ra cuota Impuesto Estimado', desc: 'Primer pago adelantado de Impuesto Estimado.' },
+    { date: '20270815', title: 'MITRADEL: 2da partida Décimo Tercer Mes', desc: 'Pago segunda partida del Décimo Tercer Mes.' },
+    { date: '20270930', title: 'DGI: 2da cuota Impuesto Estimado', desc: 'Segundo pago adelantado de Impuesto Estimado.' },
+    { date: '20271215', title: 'MITRADEL: 3ra partida Décimo Tercer Mes', desc: 'Pago tercera partida del Décimo Tercer Mes.' },
+    { date: '20271231', title: 'DGI: 3ra cuota Estimado y Cierre Fiscal 2027', desc: 'Última cuota del estimado y cierre contable del año.' }
+  );
+
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Aizprua S.E.//Calendario Fiscal Panama 2027//ES',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'X-WR-CALNAME:Aizprua S.E. - Calendario Fiscal Panama 2027'
+  ];
+
+  events.forEach((ev, idx) => {
+    lines.push(
+      'BEGIN:VEVENT',
+      `UID:aizprua-2027-${idx}-${ev.date}@aizprua.com`,
+      `DTSTART;VALUE=DATE:${ev.date}`,
+      `DTEND;VALUE=DATE:${ev.date}`,
+      `SUMMARY:${ev.title}`,
+      `DESCRIPTION:${ev.desc} — https://aizprua.com/calendario-fiscal`,
+      'BEGIN:VALARM',
+      'ACTION:DISPLAY',
+      `DESCRIPTION:Recordatorio Aizprua S.E.: ${ev.title}`,
+      'TRIGGER:-P3D',
+      'END:VALARM',
+      'END:VEVENT'
+    );
+  });
+
+  lines.push('END:VCALENDAR');
+  res.setHeader('Content-Type', 'text/calendar; charset=utf-8');
+  res.setHeader('Content-Disposition', 'attachment; filename="calendario-fiscal-panama-2027.ics"');
+  res.send(lines.join('\r\n'));
 });
 
 // 10.9. Cotización Comercial Ejecutiva (Canónica: /cotizacion)

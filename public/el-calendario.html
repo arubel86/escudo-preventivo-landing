@@ -270,10 +270,10 @@
                 class="absolute right-4 top-4 text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
-            <div class="space-y-1">
-                <span class="text-[11px] font-black uppercase text-brand-orange">Recordatorios 2027 Gratis</span>
-                <h3 class="text-xl font-black text-slate-900">Recibe avisos antes de cada fecha límite</h3>
-                <p class="text-xs text-slate-600">Te avisaremos antes de vencimientos de DGI, Tasa Única, Décimo y Renta.</p>
+            <div class="space-y-1.5 pr-6">
+                <span class="text-[11px] font-black uppercase text-brand-orange block">Recordatorios 2027 Gratis</span>
+                <h3 class="text-lg sm:text-[19px] font-black text-slate-900 leading-snug">Recibe avisos antes de cada fecha límite</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Te avisaremos antes de vencimientos de DGI, Tasa Única, Décimo y Renta.</p>
             </div>
             <form id="modalAlertForm" onsubmit="submitModalAlert(event)" class="space-y-3">
                 <input type="text" id="mName" required placeholder="Nombre completo"
@@ -282,11 +282,23 @@
                     class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-blue outline-none">
                 <input type="tel" id="mPhone" required placeholder="WhatsApp (ej. 6546-1527)"
                     class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-blue outline-none">
-                <select id="mPerfil" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-brand-blue outline-none">
-                    <option value="Persona Jurídica (S.A.)">Persona Jurídica (S.A.)</option>
-                    <option value="Persona Natural">Persona Natural</option>
-                    <option value="Por formalizar">Por formalizar</option>
-                </select>
+                <input type="hidden" id="mPerfil" value="Persona Jurídica (S.A.)">
+                <div class="relative" id="dropdownMPerfilWrapper">
+                    <button type="button" onclick="toggleMPerfilDropdown()"
+                        class="w-full flex items-center justify-between gap-3 rounded-xl border border-slate-300 bg-white hover:border-brand-blue px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 outline-none transition cursor-pointer">
+                        <span id="dropdownMPerfilLabel">Persona Jurídica (S.A.)</span>
+                        <i data-lucide="chevron-down" id="dropdownMPerfilIcon" class="w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0"></i>
+                    </button>
+                    <div id="dropdownMPerfilMenu"
+                        class="hidden absolute left-0 right-0 mt-2 bg-white rounded-2xl border border-slate-200 shadow-xl p-1.5 z-30 space-y-0.5">
+                        <button type="button" onclick="selectMPerfil('Persona Jurídica (S.A.)')"
+                            class="mperfil-opt w-full text-left px-3 py-2 rounded-xl text-sm font-semibold bg-brand-blue/10 text-brand-blue transition cursor-pointer">Persona Jurídica (S.A.)</button>
+                        <button type="button" onclick="selectMPerfil('Persona Natural')"
+                            class="mperfil-opt w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer">Persona Natural</button>
+                        <button type="button" onclick="selectMPerfil('Por formalizar')"
+                            class="mperfil-opt w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer">Por formalizar</button>
+                    </div>
+                </div>
                 <button type="submit" id="mSubmitBtn"
                     class="w-full py-3 bg-brand-orange hover:bg-brand-orange-dark text-white font-bold text-sm rounded-xl transition cursor-pointer">
                     Activar recordatorios gratis
@@ -517,6 +529,29 @@
         function closeAlertModal() {
             document.getElementById('alertModal').classList.add('hidden');
         }
+        function toggleMPerfilDropdown() {
+            document.getElementById('dropdownMPerfilMenu').classList.toggle('hidden');
+            document.getElementById('dropdownMPerfilIcon').classList.toggle('rotate-180');
+        }
+        function selectMPerfil(val) {
+            document.getElementById('mPerfil').value = val;
+            document.getElementById('dropdownMPerfilLabel').textContent = val;
+            document.querySelectorAll('.mperfil-opt').forEach(btn => {
+                const isSelected = btn.textContent.trim() === val;
+                btn.className = isSelected
+                    ? 'mperfil-opt w-full text-left px-3 py-2 rounded-xl text-sm font-semibold bg-brand-blue/10 text-brand-blue transition cursor-pointer'
+                    : 'mperfil-opt w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer';
+            });
+            document.getElementById('dropdownMPerfilMenu').classList.add('hidden');
+            document.getElementById('dropdownMPerfilIcon').classList.remove('rotate-180');
+        }
+        document.addEventListener('click', (e) => {
+            const mw = document.getElementById('dropdownMPerfilWrapper');
+            if (mw && !mw.contains(e.target)) {
+                document.getElementById('dropdownMPerfilMenu').classList.add('hidden');
+                document.getElementById('dropdownMPerfilIcon').classList.remove('rotate-180');
+            }
+        });
 
         async function submitModalAlert(e) {
             e.preventDefault();
@@ -536,7 +571,13 @@
                     body: JSON.stringify(payload)
                 });
                 const data = await res.json();
-                fb.textContent = data.message || 'Listo. Recordatorios activados.';
+                const icsUrl = `/api/calendario.ics?perfil=${encodeURIComponent(payload.perfil)}`;
+                fb.innerHTML = `
+                    <p class="mb-2">${data.message || 'Listo. Recordatorios activados.'}</p>
+                    <a href="${icsUrl}" download="calendario-fiscal-panama-2027.ics"
+                        class="inline-flex items-center justify-center w-full gap-2 bg-brand-blue hover:bg-brand-blue-dark text-white font-bold text-xs px-4 py-2.5 rounded-xl transition">
+                        <span>Agregar todo 2027 a Google Calendar (.ics)</span>
+                    </a>`;
                 fb.classList.remove('hidden');
                 if (typeof gtag === 'function') {
                     gtag('event', 'calendario_alerta_registro', { event_category: 'el_calendario', event_label: payload.perfil });
