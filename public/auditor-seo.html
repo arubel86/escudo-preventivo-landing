@@ -504,11 +504,18 @@
                         <span class="text-[11px] font-black uppercase tracking-wider text-brand-orange-light block mb-1">Diagnóstico Google Search Console</span>
                         <h2 id="gscSummaryTitle" class="text-xl sm:text-2xl font-black tracking-tight">Oportunidades de Clics, CTR y Posicionamiento</h2>
                     </div>
-                    <button type="button" onclick="copyGscReport()"
-                        class="inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-4 py-2.5 rounded-xl border border-white/15 transition cursor-pointer whitespace-nowrap shrink-0">
-                        <i data-lucide="copy" class="w-3.5 h-3.5 shrink-0"></i>
-                        <span>Copiar diagnóstico GSC</span>
-                    </button>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" onclick="downloadGscPlanCsv()"
+                            class="inline-flex items-center justify-center gap-1.5 bg-brand-orange hover:bg-brand-orange-dark text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer whitespace-nowrap shrink-0">
+                            <i data-lucide="download" class="w-3.5 h-3.5 shrink-0"></i>
+                            <span>Descargar Plan CSV</span>
+                        </button>
+                        <button type="button" onclick="copyGscReport()"
+                            class="inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-4 py-2.5 rounded-xl border border-white/15 transition cursor-pointer whitespace-nowrap shrink-0">
+                            <i data-lucide="copy" class="w-3.5 h-3.5 shrink-0"></i>
+                            <span>Copiar diagnóstico</span>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -577,6 +584,67 @@
                 </div>
                 <p class="text-xs text-slate-500 mb-4">Búsquedas reales donde tu sitio ya aparece en Google. Úsalas como H2, preguntas frecuentes o títulos de nuevos artículos.</p>
                 <div id="gscQueriesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+            </div>
+
+            <!-- Detector de 4 Patrones (Gráfico.csv) -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                <div class="flex items-center gap-2.5 mb-2">
+                    <div class="w-8 h-8 rounded-xl bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0">
+                        <i data-lucide="activity" class="w-4 h-4 shrink-0"></i>
+                    </div>
+                    <div>
+                        <span class="text-[10px] font-black uppercase tracking-wider text-brand-blue block">Diagnóstico de Tendencia</span>
+                        <h3 class="text-base font-black text-slate-900">Detección Automática de Patrones SEO</h3>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-500 mb-4">Evaluación basada en la serie temporal de Search Console, separando hechos observados de hipótesis técnicas.</p>
+                <div id="gscPatternsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            </div>
+
+            <!-- Plan de Acción Semanal (3 acciones + Revisión 30 días) -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-xl bg-brand-orange/10 text-brand-orange flex items-center justify-center shrink-0">
+                            <i data-lucide="calendar-check" class="w-4 h-4 shrink-0"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-black uppercase tracking-wider text-brand-orange block">Hoja de Ruta</span>
+                            <h3 class="text-base font-black text-slate-900">3 acciones para esta semana y revisión a 30 días</h3>
+                        </div>
+                    </div>
+                    <span class="text-[11px] font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full whitespace-nowrap">Medir resultados a los 30 días</span>
+                </div>
+                <div id="gscActionPlan" class="space-y-3"></div>
+            </div>
+
+            <!-- Desglose por Dispositivo y País -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+                <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                            <i data-lucide="smartphone" class="w-4 h-4 shrink-0"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-black uppercase tracking-wider text-slate-500 block">Experiencia</span>
+                            <h3 class="text-base font-black text-slate-900">Rendimiento por Dispositivo</h3>
+                        </div>
+                    </div>
+                    <div id="gscDevicesList" class="space-y-2.5"></div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                            <i data-lucide="map-pin" class="w-4 h-4 shrink-0"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-black uppercase tracking-wider text-slate-500 block">Mercados</span>
+                            <h3 class="text-base font-black text-slate-900">Top Países en Búsqueda</h3>
+                        </div>
+                    </div>
+                    <div id="gscCountriesList" class="space-y-2.5"></div>
+                </div>
             </div>
         </section>
 
@@ -1134,6 +1202,8 @@
                 let pages = [];
                 let queries = [];
                 let chart = [];
+                let countries = [];
+                let devices = [];
 
                 Object.entries(csvTexts).forEach(([fname, content]) => {
                     const normName = fname.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -1144,6 +1214,10 @@
                         queries = queries.concat(rows);
                     } else if (normName.includes('grafico') || normName.includes('chart')) {
                         chart = chart.concat(rows);
+                    } else if (normName.includes('pais') || normName.includes('countr')) {
+                        countries = countries.concat(rows);
+                    } else if (normName.includes('dispositivo') || normName.includes('device')) {
+                        devices = devices.concat(rows);
                     } else if (rows.length > 0 && rows[0].label.startsWith('http')) {
                         pages = pages.concat(rows);
                     } else if (rows.length > 0 && !/^\d{4}-\d{2}-\d{2}$/.test(rows[0].label)) {
@@ -1158,7 +1232,8 @@
                 const baseRows = pages.length > 0 ? pages : queries;
                 const totalClicks = (chart.length > 0 ? chart : baseRows).reduce((s, r) => s + r.clicks, 0);
                 const totalImpr = (chart.length > 0 ? chart : baseRows).reduce((s, r) => s + r.impressions, 0);
-                const avgCtr = totalImpr > 0 ? ((totalClicks / totalImpr) * 100).toFixed(2) + '%' : '0%';
+                const avgCtrNum = totalImpr > 0 ? (totalClicks / totalImpr) * 100 : 0;
+                const avgCtr = avgCtrNum.toFixed(2) + '%';
                 const weightedPosSum = baseRows.reduce((s, r) => s + (r.position * Math.max(r.impressions, 1)), 0);
                 const totalWeight = baseRows.reduce((s, r) => s + Math.max(r.impressions, 1), 0);
                 const avgPos = totalWeight > 0 ? (weightedPosSum / totalWeight).toFixed(2) : '-';
@@ -1178,6 +1253,99 @@
                     .sort((a, b) => b.impressions - a.impressions)
                     .slice(0, 9);
 
+                // Detección automática de los 4 patrones
+                const patterns = [];
+                if (avgCtrNum < 2.0 && totalImpr >= 100) {
+                    patterns.push({
+                        type: 'warning',
+                        title: 'Patrón: Impresiones sin clics (CTR bajo)',
+                        fact: `Hecho: ${totalImpr.toLocaleString('es-PA')} impresiones totales con CTR medio de ${avgCtr}.`,
+                        action: 'Hipótesis: los títulos actuales no reflejan el beneficio buscado. Reescribe Meta Title (<= 65 caracteres) y descripción en tus URLs principales.'
+                    });
+                }
+
+                if (chart.length >= 10) {
+                    const sortedChart = [...chart].sort((a, b) => a.label.localeCompare(b.label));
+                    const mid = Math.floor(sortedChart.length / 2);
+                    const firstHalf = sortedChart.slice(0, mid);
+                    const secondHalf = sortedChart.slice(mid);
+                    const sumImpr1 = firstHalf.reduce((s, r) => s + r.impressions, 0) / Math.max(firstHalf.length, 1);
+                    const sumImpr2 = secondHalf.reduce((s, r) => s + r.impressions, 0) / Math.max(secondHalf.length, 1);
+                    const recent5 = sortedChart.slice(-5);
+                    const prevWindow = sortedChart.slice(-20, -5);
+                    const avgRecent = recent5.reduce((s, r) => s + r.impressions, 0) / Math.max(recent5.length, 1);
+                    const avgPrev = prevWindow.reduce((s, r) => s + r.impressions, 0) / Math.max(prevWindow.length, 1);
+
+                    if (avgPrev > 10 && avgRecent < avgPrev * 0.6) {
+                        patterns.push({
+                            type: 'fail',
+                            title: 'Patrón: Posible caída brusca reciente',
+                            fact: `Hecho: promedio de los últimos 5 días (${Math.round(avgRecent)} imp/día) cayó más de 40% frente a los días previos (${Math.round(avgPrev)} imp/día).`,
+                            action: 'Verifica en la pestaña "Auditar URL en vivo" que no haya bloqueo en robots.txt, etiqueta noindex o errores HTTP 4xx/5xx.'
+                        });
+                    } else if (sumImpr1 > 5 && sumImpr2 < sumImpr1 * 0.85) {
+                        patterns.push({
+                            type: 'warning',
+                            title: 'Patrón: Descenso gradual de visibilidad',
+                            fact: `Hecho: la segunda mitad del período promedia ${Math.round(sumImpr2)} imp/día frente a ${Math.round(sumImpr1)} imp/día al inicio.`,
+                            action: 'Actualiza el contenido de las páginas principales, revisa estacionalidad y descarta canibalización entre URLs similares.'
+                        });
+                    } else if (sumImpr1 > 0 && sumImpr2 > sumImpr1 * 1.15) {
+                        const pct = Math.round(((sumImpr2 - sumImpr1) / sumImpr1) * 100);
+                        patterns.push({
+                            type: 'pass',
+                            title: 'Patrón: Crecimiento orgánico sostenido',
+                            fact: `Hecho: las impresiones diarias subieron +${pct}% en la segunda mitad del período (${Math.round(sumImpr1)} -> ${Math.round(sumImpr2)} imp/día).`,
+                            action: 'Aprovecha la tendencia creando artículos satélite para consultas sin clics y enlazándolos hacia tus calculadoras.'
+                        });
+                    }
+                }
+
+                if (patterns.length === 0) {
+                    patterns.push({
+                        type: 'pass',
+                        title: 'Patrón: Comportamiento estable',
+                        fact: `Hecho: ${totalClicks.toLocaleString('es-PA')} clics y ${totalImpr.toLocaleString('es-PA')} impresiones sin anomalías bruscas.`,
+                        action: 'Enfócate en optimizar el CTR de las páginas con mayor volumen y reforzar el enlazado interno.'
+                    });
+                }
+
+                // Plan de 3 acciones para esta semana
+                const actionPlan = [];
+                if (lowCtrPages[0]) {
+                    const p = lowCtrPages[0];
+                    actionPlan.push({
+                        priority: 'Alta · Esta semana',
+                        target: p.label,
+                        evidence: `${p.impressions.toLocaleString('es-PA')} impresiones, ${p.clicks} clics, CTR ${p.ctr}%, Pos. ${p.position}`,
+                        hypothesis: 'El título o descripción actual no capta el clic frente a la competencia en el Top 10.',
+                        action: 'Reescribir Meta Title (<= 65 caracteres) con beneficio directo y Meta Description (<= 160 caracteres) con llamado a la acción.',
+                        metric: 'Subir CTR por encima de 2.5% en 30 días'
+                    });
+                }
+                if (nearTopPages[0]) {
+                    const p = nearTopPages[0];
+                    actionPlan.push({
+                        priority: 'Media · Esta semana',
+                        target: p.label,
+                        evidence: `Posición ${p.position} con ${p.impressions.toLocaleString('es-PA')} impresiones`,
+                        hypothesis: 'Está a pocos puestos del Top 3 pero necesita mayor autoridad interna y contexto semántico.',
+                        action: 'Agregar 3 enlaces internos desde páginas con mayor tráfico y ampliar encabezados H2 con preguntas frecuentes reales.',
+                        metric: 'Entrar en Top 5 en 30 días'
+                    });
+                }
+                if (topQueries[0]) {
+                    const q = topQueries.find((item) => item.clicks === 0) || topQueries[0];
+                    actionPlan.push({
+                        priority: 'Crecimiento · Esta semana',
+                        target: q.label,
+                        evidence: `${q.impressions.toLocaleString('es-PA')} impresiones, ${q.clicks} clics, Pos. ${q.position}`,
+                        hypothesis: 'Existe demanda real sin una respuesta específica o sección dedicada en la página actual.',
+                        action: 'Incluir esta consulta exacta en un H2/FAQ o crear un artículo satélite enlazado a tu herramienta principal.',
+                        metric: 'Captar primeros clics sostenidos en 30 días'
+                    });
+                }
+
                 latestGscReport = {
                     totalClicks,
                     totalImpr,
@@ -1185,7 +1353,11 @@
                     avgPos,
                     lowCtrPages,
                     nearTopPages,
-                    topQueries
+                    topQueries,
+                    patterns,
+                    actionPlan,
+                    countries: countries.slice(0, 5),
+                    devices: devices.slice(0, 4)
                 };
 
                 renderGscDashboard(latestGscReport);
@@ -1254,8 +1426,74 @@
                 </div>
             `).join('') : '<p class="col-span-full text-xs text-slate-500">Sube un archivo con Consultas.csv para ver palabras clave.</p>';
 
+            const patternsEl = document.getElementById('gscPatternsGrid');
+            const pStyles = {
+                pass: 'border-emerald-200 bg-emerald-50/50 text-emerald-900',
+                warning: 'border-amber-200 bg-amber-50/50 text-amber-900',
+                fail: 'border-rose-200 bg-rose-50/50 text-rose-900'
+            };
+            patternsEl.innerHTML = rep.patterns.map((pt) => `
+                <div class="rounded-2xl border p-4 ${pStyles[pt.type] || pStyles.warning}">
+                    <p class="text-xs font-black mb-1">${escapeHtml(pt.title)}</p>
+                    <p class="text-[11px] leading-relaxed mb-1.5">${escapeHtml(pt.fact)}</p>
+                    <p class="text-[11px] opacity-90 leading-relaxed"><strong>Qué verificar:</strong> ${escapeHtml(pt.action)}</p>
+                </div>
+            `).join('');
+
+            const planEl = document.getElementById('gscActionPlan');
+            planEl.innerHTML = rep.actionPlan.length ? rep.actionPlan.map((step, idx) => `
+                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                        <span class="text-xs font-black text-slate-900">${idx + 1}. ${escapeHtml(step.target)}</span>
+                        <span class="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-brand-blue/10 text-brand-blue">${escapeHtml(step.priority)}</span>
+                    </div>
+                    <p class="text-[11px] text-slate-600 mb-1"><strong>Evidencia:</strong> ${escapeHtml(step.evidence)}</p>
+                    <p class="text-[11px] text-slate-600 mb-1"><strong>Hipótesis:</strong> ${escapeHtml(step.hypothesis)}</p>
+                    <p class="text-[11px] text-slate-800"><strong>Acción:</strong> ${escapeHtml(step.action)} <span class="text-brand-orange font-bold">(${escapeHtml(step.metric)})</span></p>
+                </div>
+            `).join('') : '<p class="text-xs text-slate-500">Sube Páginas.csv y Consultas.csv para generar el plan semanal.</p>';
+
+            const devEl = document.getElementById('gscDevicesList');
+            devEl.innerHTML = rep.devices.length ? rep.devices.map((d) => `
+                <div class="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs">
+                    <span class="font-bold text-slate-900">${escapeHtml(d.label)}</span>
+                    <span class="text-slate-600">${d.impressions.toLocaleString('es-PA')} imp · ${d.clicks} clics · <strong class="text-brand-orange">${d.ctr}%</strong> · Pos. ${d.position}</span>
+                </div>
+            `).join('') : '<p class="text-xs text-slate-500">Sin datos de Dispositivos.csv en el archivo.</p>';
+
+            const ctyEl = document.getElementById('gscCountriesList');
+            ctyEl.innerHTML = rep.countries.length ? rep.countries.map((c) => `
+                <div class="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs">
+                    <span class="font-bold text-slate-900">${escapeHtml(c.label)}</span>
+                    <span class="text-slate-600">${c.impressions.toLocaleString('es-PA')} imp · ${c.clicks} clics · <strong class="text-brand-blue">${c.ctr}%</strong> · Pos. ${c.position}</span>
+                </div>
+            `).join('') : '<p class="text-xs text-slate-500">Sin datos de Países.csv en el archivo.</p>';
+
             document.getElementById('gscDashboard').classList.remove('hidden');
             lucide.createIcons();
+        }
+
+        function downloadGscPlanCsv() {
+            if (!latestGscReport || !latestGscReport.actionPlan.length) {
+                showToast('Primero carga un reporte de Search Console.');
+                return;
+            }
+            const esc = (v) => '"' + String(v || '').replace(/"/g, '""') + '"';
+            const rows = [['Prioridad', 'URL o Consulta', 'Evidencia', 'Hipotesis', 'Accion Recomendada', 'Metrica Seguimiento']];
+            latestGscReport.actionPlan.forEach((s) => {
+                rows.push([s.priority, s.target, s.evidence, s.hypothesis, s.action, s.metric]);
+            });
+            const csv = '\uFEFF' + rows.map((r) => r.map(esc).join(',')).join('\r\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Plan_SEO_Search_Console_Aizprua.csv';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast('Plan SEO descargado en CSV');
         }
 
         function copyGscReport() {
@@ -1264,8 +1502,8 @@
             const lines = [
                 '*Diagnóstico Search Console (Aizprua S.E.)*',
                 `• Clics: ${r.totalClicks} | Impresiones: ${r.totalImpr} | CTR: ${r.avgCtr} | Posición Media: ${r.avgPos}`,
-                r.lowCtrPages.length ? '\nOportunidades de CTR:\n' + r.lowCtrPages.map((p) => `• ${p.label} (${p.impressions} imp, ${p.ctr}% CTR, pos ${p.position})`).join('\n') : '',
-                r.nearTopPages.length ? '\nCerca del Top 3:\n' + r.nearTopPages.map((p) => `• ${p.label} (pos ${p.position}, ${p.impressions} imp)`).join('\n') : ''
+                r.patterns.length ? '\nPatrones detectados:\n' + r.patterns.map((p) => `• ${p.title}: ${p.fact}`).join('\n') : '',
+                r.actionPlan.length ? '\nPlan de esta semana:\n' + r.actionPlan.map((s, i) => `${i + 1}. ${s.target} -> ${s.action} (${s.metric})`).join('\n') : ''
             ].filter(Boolean).join('\n');
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(lines).then(() => showToast('Diagnóstico GSC copiado al portapapeles'));
