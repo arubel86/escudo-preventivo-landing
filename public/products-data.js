@@ -932,6 +932,66 @@ const AIZPRUA_PRODUCTS = [
         "featuredInHome": false
     },
     {
+        "id": "calendario-fiscal-2027",
+        "sku": "REC-CAL-2027",
+        "crmCategory": "Recursos Gratis",
+        "cost": 0,
+        "stock": 999,
+        "title": "Calendario fiscal Panamá 2027",
+        "category": "blindaje",
+        "categoryLabel": "Herramienta Tributaria",
+        "delivery": "free",
+        "price": 0,
+        "priceOld": null,
+        "priceDisplay": "GRATIS",
+        "currency": "USD",
+        "discountBadge": null,
+        "paymentNotice": "Acceso inmediato",
+        "homePaymentNotice": "Acceso en línea",
+        "badgeLeft": {
+            "text": "Gratis ($0)",
+            "homeText": "Recurso gratuito",
+            "class": "bg-emerald-600 text-white"
+        },
+        "badgeRight": {
+            "text": "En Línea",
+            "homeText": "En línea",
+            "class": "bg-slate-900 text-white"
+        },
+        "image": null,
+        "isCustomShowcase": true,
+        "customIcon": "calendar-check",
+        "customTitle": "Calendario Fiscal 2027",
+        "customSubtitle": "100% Gratuito",
+        "customContainerClass": "bg-gradient-to-br from-blue-50 via-slate-50 to-indigo-50/70 border border-slate-200/80",
+        "customIconBgClass": "bg-brand-blue/10 text-brand-blue",
+        "alt": "Calendario Fiscal Interactivo Panamá 2027",
+        "description": "Todas las fechas límite de DGI, CSS (SIPE / Décimo) y Municipio en 2027 con filtros por tipo de empresa y alertas gratis.",
+        "bullets": [
+            "<strong>Fechas DGI y CSS 2027:</strong> Renta, Tasa Única, ITBMS, SIPE, Estimado y Décimo.",
+            "<strong>Filtro por perfil:</strong> Persona Natural o Sociedad Anónima (ene–jun / jul–dic).",
+            "<strong>Google Calendar en 1 clic:</strong> Activa alertas gratis y añade todo 2027 a tu agenda."
+        ],
+        "buyButton": {
+            "text": "Abrir calendario 2027",
+            "homeText": "Abrir calendario 2027",
+            "link": "/calendario-fiscal",
+            "homeLink": "/calendario-fiscal",
+            "icon": "calendar-days",
+            "class": "bg-brand-blue hover:bg-brand-blue-dark text-white",
+            "isHotmart": false
+        },
+        "detailButton": {
+            "text": "Ver vista visual por días («El calendario»)",
+            "link": "/el-calendario",
+            "icon": "arrow-right",
+            "iconClass": "text-brand-orange",
+            "isStaticBadge": false
+        },
+        "keywords": "calendario fiscal panama 2027 dgi css sipe tasa unica renta itbms decimo gratis alertas",
+        "featuredInHome": false
+    },
+    {
         "id": "guia-anti-multas",
         "sku": "GUIA-MULTAS",
         "crmCategory": "Recursos Gratis",
