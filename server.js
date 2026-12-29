@@ -1068,6 +1068,39 @@ app.get(['/calculadora-liquidacion.html', '/calculadora-prestaciones', '/calcula
   res.redirect(301, '/calculadora-liquidacion' + query);
 });
 
+// 10.8.7. Calendario Fiscal Interactivo 2027 (Canónica: /calendario-fiscal)
+app.get('/calendario-fiscal', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'calendario-fiscal.html'));
+});
+
+app.get(['/calendario-fiscal.html', '/calendario-fiscal-2027', '/calendario-tributario'], (req, res) => {
+  const query = req.url.includes('?') ? req.url.substring(req.url.indexOf('?')) : '';
+  res.redirect(301, '/calendario-fiscal' + query);
+});
+
+// 10.8.8. El calendario — Vista Visual por Días 2027 (Canónica: /el-calendario)
+app.get('/el-calendario', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'el-calendario.html'));
+});
+
+app.get('/el-calendario.html', (req, res) => {
+  const query = req.url.includes('?') ? req.url.substring(req.url.indexOf('?')) : '';
+  res.redirect(301, '/el-calendario' + query);
+});
+
+const calendarioAlertLeads = [];
+app.post('/api/calendario-alerta', (req, res) => {
+  const { name, phone, email, perfil } = req.body || {};
+  if (!name || !email) {
+    return res.status(400).json({ ok: false, message: 'Nombre y correo son obligatorios.' });
+  }
+  const lead = { name, phone: phone || '', email, perfil: perfil || '', at: new Date().toISOString() };
+  calendarioAlertLeads.unshift(lead);
+  if (calendarioAlertLeads.length > 200) calendarioAlertLeads.pop();
+  console.log('[CALENDARIO_ALERTA]', JSON.stringify(lead));
+  res.json({ ok: true, message: 'Listo. Quedaste registrado para recibir recordatorios antes de cada fecha clave.' });
+});
+
 // 10.9. Cotización Comercial Ejecutiva (Canónica: /cotizacion)
 app.get('/cotizacion', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'cotizacion.html'));

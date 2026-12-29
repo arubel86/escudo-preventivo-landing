@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth overflow-x-hidden">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <title>Calendario Fiscal Interactivo Panamá 2027 | DGI, CSS y Municipio | Aizprua S.E.</title>
+    <meta name="author" content="Arubel Aizprua">
+    <meta name="description"
+        content="Calendario fiscal y laboral interactivo de Panamá 2027: fechas límite de DGI (ITBMS, Renta, Tasa Única, Estimado), CSS (SIPE, Décimo) y Municipio. Activa recordatorios gratis.">
+    <link rel="canonical" href="https://aizprua.com/calendario-fiscal">
+
+    <!-- Favicon & Iconos Oficiales -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#3849C8">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://aizprua.com/calendario-fiscal">
+    <meta property="og:title" content="Calendario Fiscal Interactivo Panamá 2027 | Aizprua S.E.">
+    <meta property="og:description"
+        content="Consulta todas las fechas clave de DGI, CSS y Municipio en Panamá 2027 con filtros por perfil, checklist mensual y alertas gratis.">
+    <meta property="og:image" content="https://aizprua.com/assets/aizprua-shield-og.jpg">
+    <meta property="og:locale" content="es_PA">
+    <meta property="og:site_name" content="Aizprua S.E.">
+
+    <!-- Schema.org WebApplication, BreadcrumbList & FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Calendario Fiscal Interactivo de Panamá 2027",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "All",
+          "url": "https://aizprua.com/calendario-fiscal",
+          "description": "Calendario tributario y laboral interactivo de Panamá 2027 con vencimientos de DGI (ITBMS, Declaración de Renta, Tasa Única, Impuesto Estimado, Aviso de Operación), CSS (SIPE, Décimo Tercer Mes) y obligaciones municipales.",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "provider": {
+            "@type": "LegalService",
+            "name": "Aizprua S.E.",
+            "url": "https://aizprua.com",
+            "telephone": "+50765461527"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://aizprua.com/" },
+            { "@type": "ListItem", "position": 2, "name": "Recursos", "item": "https://aizprua.com/recursos" },
+            { "@type": "ListItem", "position": 3, "name": "Calendario Fiscal 2027", "item": "https://aizprua.com/calendario-fiscal" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Cuándo vence la Tasa Única de las sociedades anónimas en Panamá en 2027?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Las sociedades inscritas entre julio y diciembre pagan hasta el 15 de enero de 2027, y las sociedades inscritas entre enero y junio pagan hasta el 15 de julio de 2027."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Qué día vence la planilla SIPE de la CSS y su pago cada mes?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "La planilla mensual en el sistema SIPE de la CSS se presenta hasta el día 20 de cada mes y el pago correspondiente vence el último día del mes."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cuándo se paga el Décimo Tercer Mes en Panamá?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "En tres partidas iguales: 15 de abril, 15 de agosto y 15 de diciembre."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-blue': '#3849C8',
+                        'brand-blue-dark': '#2D3A9F',
+                        'brand-blue-light': '#4F5ED4',
+                        'brand-orange': '#FF8A1E',
+                        'brand-orange-dark': '#E67A15',
+                        'brand-orange-light': '#FFA04A'
+                    },
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', system-ui, sans-serif; }
+    </style>
+
+    <!-- GA4 & GTM -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CXEYK5X3WB"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-CXEYK5X3WB');
+    </script>
+</head>
+
+<body class="bg-slate-50 text-slate-900 antialiased flex flex-col min-h-screen">
+
+    <!-- Barra de Progreso -->
+    <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-brand-orange z-[60] transition-all duration-75" style="width:0%"></div>
+
+    <!-- Barra de Anuncios -->
+    <div id="announcement-bar" class="relative bg-slate-900 text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium">
+        <span class="inline-flex items-center justify-center gap-2 flex-wrap">
+            <i data-lucide="calendar-check" class="w-4 h-4 text-brand-orange shrink-0"></i>
+            <span>Calendario Tributario y Laboral Panamá 2027. <a href="#alertas-gratis" class="underline text-brand-orange font-bold hover:text-brand-orange-light">Activa recordatorios gratis</a></span>
+        </span>
+    </div>
+
+    <!-- Header Canónico -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center -my-4 group shrink-0" aria-label="Aizprua S.E. Inicio">
+                <img src="/assets/LOGOS PARA DIGITAL INDIVIDUALES-07.svg"
+                    onerror="this.onerror=null; this.src='assets/LOGOS PARA DIGITAL INDIVIDUALES-07.svg';"
+                    alt="Logo Aizprua S.E." class="h-28 w-auto object-contain transition duration-200 sm:group-hover:scale-105" width="112" height="112">
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+                <a href="/" class="hover:text-brand-blue transition">Inicio</a>
+                <a href="/recursos" class="text-brand-blue font-bold">Recursos</a>
+                <a href="/ruc" class="hover:text-brand-blue transition">Validador RUC</a>
+                <a href="/calculadora-nomina" class="hover:text-brand-blue transition">Nómina</a>
+                <a href="/blog" class="hover:text-brand-blue transition">Blog</a>
+            </nav>
+
+            <a href="https://wa.me/50765461527?text=Hola%20Arubel,%20quiero%20agendar%20una%20sesi%C3%B3n%20del%20Escudo%20Preventivo%20(martes%20o%20jueves%209:30%20o%2010:30%20a.%20m.)."
+                target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 bg-brand-orange hover:bg-brand-orange-dark text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition whitespace-nowrap shrink-0">
+                <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+                <span>Escudo Preventivo</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+
+        <!-- Hero + Próximo Vencimiento en Vivo -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div class="lg:col-span-7 space-y-4">
+                <div class="inline-flex items-center gap-2 bg-brand-blue/10 text-brand-blue px-3.5 py-1 rounded-full text-xs font-bold border border-brand-blue/20">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span>Panamá 2027 · DGI, CSS / MITRADEL y Municipio</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="/el-calendario"
+                        class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+                        <i data-lucide="calendar-days" class="w-3.5 h-3.5 text-brand-orange shrink-0"></i>
+                        <span>Cambiar a vista visual por días («El calendario»)</span>
+                    </a>
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+                    Super Calendario Fiscal Interactivo de Panamá 2027
+                </h1>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    Filtra por tu tipo de empresa, revisa qué documentos preparar en cada mes, marca tus obligaciones cumplidas, agrega fechas a Google Calendar y activa recordatorios gratuitos por correo o WhatsApp.
+                </p>
+
+                <!-- Progreso de Cumplimiento Anual -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+                    <div class="flex items-center justify-between text-xs font-bold mb-2">
+                        <span class="text-slate-700 inline-flex items-center gap-1.5">
+                            <i data-lucide="check-square" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                            <span>Tu progreso de cumplimiento 2027</span>
+                        </span>
+                        <span class="text-brand-blue" id="progressSummary">0 de 0 completados</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="annualProgressBar" class="h-full bg-emerald-500 transition-all duration-300" style="width:0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta Dinámica: Próximo Vencimiento -->
+            <div class="lg:col-span-5 bg-slate-900 text-white rounded-3xl p-6 sm:p-7 shadow-xl flex flex-col justify-between">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center gap-1.5 bg-brand-orange/20 text-brand-orange-light px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider">
+                            <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0"></i>
+                            <span>Próximo Vencimiento</span>
+                        </span>
+                        <span class="text-xs text-slate-400 font-semibold" id="countdownBadge">Calculando...</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-black leading-snug" id="nextDeadlineTitle">Cargando fecha...</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" id="nextDeadlineDesc"></p>
+                </div>
+                <div class="pt-5 mt-5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                    <a href="#alertas-gratis"
+                        class="inline-flex items-center gap-2 bg-brand-orange hover:bg-brand-orange-dark text-white font-bold text-xs px-4 py-2.5 rounded-xl transition">
+                        <i data-lucide="bell-ring" class="w-4 h-4 shrink-0"></i>
+                        <span>Activar alertas gratis</span>
+                    </a>
+                    <button type="button" id="nextCalendarBtn"
+                        class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+                        <i data-lucide="calendar-plus" class="w-4 h-4 shrink-0"></i>
+                        <span>Agregar a Google Calendar</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recordatorios Mensuales Fijos -->
+        <section class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-4">
+            <div class="flex items-center gap-2">
+                <i data-lucide="repeat" class="w-5 h-5 text-brand-orange shrink-0"></i>
+                <h2 class="text-base sm:text-lg font-black text-slate-900">Recordatorios mensuales fijos (todos los meses)</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="rounded-2xl border border-rose-200 bg-rose-50/50 p-4 space-y-1.5">
+                    <span class="text-[11px] font-black uppercase text-rose-700">DGI · Hasta el día 15</span>
+                    <h3 class="text-sm font-extrabold text-slate-900">ITBMS Mensual (Form. 430/431)</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Declarar y pagar dentro de los primeros 15 días de cada mes si eres contribuyente de ITBMS.</p>
+                </div>
+                <div class="rounded-2xl border border-blue-200 bg-blue-50/50 p-4 space-y-1.5">
+                    <span class="text-[11px] font-black uppercase text-brand-blue">CSS · Hasta el día 20</span>
+                    <h3 class="text-sm font-extrabold text-slate-900">Presentación Planilla SIPE</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Declaración mensual de salarios y novedades ante la Caja de Seguro Social en SIPE.</p>
+                </div>
+                <div class="rounded-2xl border border-blue-200 bg-blue-50/50 p-4 space-y-1.5">
+                    <span class="text-[11px] font-black uppercase text-brand-blue">CSS · Último día del mes</span>
+                    <h3 class="text-sm font-extrabold text-slate-900">Pago de Cuota CSS</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Cancelación de la factura SIPE generada para evitar recargos e intereses moratorios.</p>
+                </div>
+                <div class="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 space-y-1.5">
+                    <span class="text-[11px] font-black uppercase text-emerald-700">Municipio · Mensual</span>
+                    <h3 class="text-sm font-extrabold text-slate-900">Tributo Municipal</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Varía según tu municipio (Panamá, Arraiján, La Chorrera, etc.). Verifica la fecha local.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Barra de Filtros Inteligentes -->
+        <section class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label for="filterPerfil" class="block text-xs font-bold text-slate-700 mb-1.5">Tu tipo de contribuyente</label>
+                    <select id="filterPerfil" onchange="renderCalendar()"
+                        class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:border-brand-blue outline-none">
+                        <option value="all">Ver todas las obligaciones</option>
+                        <option value="natural">Persona Natural (Aviso de Operación)</option>
+                        <option value="sa_jul_dic">Sociedad / S.A. inscrita julio–diciembre</option>
+                        <option value="sa_ene_jun">Sociedad / S.A. inscrita enero–junio</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="filterEntidad" class="block text-xs font-bold text-slate-700 mb-1.5">Filtrar por institución</label>
+                    <select id="filterEntidad" onchange="renderCalendar()"
+                        class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:border-brand-blue outline-none">
+                        <option value="all">Todas (DGI, CSS/MITRADEL, Municipio)</option>
+                        <option value="dgi">DGI (Impuestos Nacionales)</option>
+                        <option value="css">CSS / MITRADEL (Laboral)</option>
+                        <option value="municipio">Municipio</option>
+                        <option value="prep">Meses de Preparación</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="searchCal" class="block text-xs font-bold text-slate-700 mb-1.5">Buscar trámite o mes</label>
+                    <input type="text" id="searchCal" placeholder="Ej. Tasa Única, Décimo, Renta, Agosto..." oninput="renderCalendar()"
+                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 focus:border-brand-blue outline-none">
+                </div>
+            </div>
+        </section>
+
+        <!-- Cuadrícula de los 12 Meses de 2027 -->
+        <section>
+            <div id="calendarGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- Formulario de Recordatorios Gratis (Nombre, Correo y WhatsApp) -->
+        <section id="alertas-gratis" class="bg-gradient-to-br from-brand-blue to-brand-blue-dark text-white rounded-3xl p-6 sm:p-10 shadow-xl scroll-mt-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-6 space-y-3">
+                    <span class="inline-flex items-center gap-1.5 bg-white/15 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider text-brand-orange-light">
+                        <i data-lucide="bell" class="w-3.5 h-3.5 shrink-0"></i>
+                        <span>Servicio Gratuito de Alertas 2027</span>
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black leading-tight">
+                        Activa recordatorios antes de cada fecha límite
+                    </h2>
+                    <p class="text-xs sm:text-sm text-blue-100 leading-relaxed">
+                        Déjanos tu nombre, correo y WhatsApp para enviarte avisos preventivos antes de los vencimientos clave de DGI, Tasa Única, Décimo y Declaración de Renta 2027.
+                    </p>
+                </div>
+
+                <form id="alertForm" onsubmit="submitAlertForm(event)" class="lg:col-span-6 bg-white text-slate-900 rounded-2xl p-5 sm:p-6 space-y-4 shadow-lg">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="leadName" class="block text-xs font-bold text-slate-700 mb-1">Nombre completo</label>
+                            <input type="text" id="leadName" required placeholder="Ej. Carlos Mendoza"
+                                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:border-brand-blue outline-none">
+                        </div>
+                        <div>
+                            <label for="leadPhone" class="block text-xs font-bold text-slate-700 mb-1">WhatsApp (+507)</label>
+                            <input type="tel" id="leadPhone" required placeholder="Ej. 6546-1527"
+                                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:border-brand-blue outline-none">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="leadEmail" class="block text-xs font-bold text-slate-700 mb-1">Correo electrónico</label>
+                            <input type="email" id="leadEmail" required placeholder="empresa@correo.com"
+                                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:border-brand-blue outline-none">
+                        </div>
+                        <div>
+                            <label for="leadPerfil" class="block text-xs font-bold text-slate-700 mb-1">Tipo de contribuyente</label>
+                            <select id="leadPerfil"
+                                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:border-brand-blue outline-none bg-white">
+                                <option value="Persona Jurídica (S.A.)">Persona Jurídica (S.A.)</option>
+                                <option value="Persona Natural">Persona Natural</option>
+                                <option value="Emprendedor / Por formalizar">Por formalizar</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" id="alertSubmitBtn"
+                        class="w-full py-3 bg-brand-orange hover:bg-brand-orange-dark text-white font-bold text-xs sm:text-sm rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i data-lucide="bell-ring" class="w-4 h-4 shrink-0"></i>
+                        <span>Activar recordatorios gratis</span>
+                    </button>
+                    <p id="alertFeedback" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Tips de Experto + Cierre Escudo Preventivo -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 space-y-4">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="lightbulb" class="w-5 h-5 text-brand-orange shrink-0"></i>
+                    <h2 class="text-lg font-black text-slate-900">Tips preventivos clave para 2027</h2>
+                </div>
+                <ul class="space-y-3 text-xs sm:text-sm text-slate-600">
+                    <li class="flex items-start gap-2.5">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0 mt-0.5"></i>
+                        <span><strong>RUC activo sin ingresos:</strong> Toda persona natural con aviso de operación y toda sociedad autorizada a operar debe presentar su Declaración de Renta e Impuesto de Aviso de Operación, aunque sea en cero.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0 mt-0.5"></i>
+                        <span><strong>AMPYME:</strong> Si estás registrado como nueva microempresa en AMPYME, puedes aplicar a exoneración de Impuesto sobre la Renta los dos primeros años bajo condiciones legales vigentes.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0 mt-0.5"></i>
+                        <span><strong>Municipio:</strong> Los recargos y descuentos por anualidad varían según tu municipio. Verifica siempre en el municipio donde opera tu Aviso de Operación.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 flex flex-col justify-between space-y-4">
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="calendar-clock" class="w-5 h-5 text-brand-blue shrink-0"></i>
+                        <h2 class="text-lg font-black text-slate-900">Agenda tu sesión del Escudo Preventivo (40 minutos)</h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed pl-7">
+                        Revisamos los riesgos de tu negocio ante DGI, CSS y MITRADEL y te entregamos un informe con hoja de ruta. Sesiones los <strong>martes y jueves a las 9:30 y 10:30 a. m.</strong> agendando por WhatsApp.
+                    </p>
+                </div>
+                <div class="pl-7 flex flex-wrap gap-3">
+                    <a href="https://wa.me/50765461527?text=Hola%20Arubel,%20quiero%20agendar%20una%20sesi%C3%B3n%20del%20Escudo%20Preventivo%20(martes%20o%20jueves%209:30%20o%2010:30%20a.%20m.)."
+                        target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold px-5 py-3 rounded-xl transition">
+                        <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+                        <span>Agendar por WhatsApp</span>
+                    </a>
+                    <a href="/test-interactivo"
+                        class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-5 py-3 rounded-xl transition">
+                        <span>Hacer Test (3 minutos)</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Canónico -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 text-xs">
+            <div>
+                <a href="/" class="text-xl font-bold text-white tracking-tight mb-3 hover:text-brand-orange transition inline-block">Aizprua S.E.</a>
+                <p class="leading-relaxed">Blindaje preventivo, formalización empresarial y asesoría legal-tributaria en Panamá.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-3 uppercase tracking-wider">Herramientas</h4>
+                <ul class="space-y-2">
+                    <li><a href="/calendario-fiscal" class="hover:text-white transition">Calendario Fiscal 2027</a></li>
+                    <li><a href="/ruc" class="hover:text-white transition">Validador RUC & DV</a></li>
+                    <li><a href="/calculadora-nomina" class="hover:text-white transition">Calculadora de Nómina</a></li>
+                    <li><a href="/calculadora-liquidacion" class="hover:text-white transition">Calculadora de Liquidación</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-3 uppercase tracking-wider">Contacto</h4>
+                <ul class="space-y-2">
+                    <li>Panamá Oeste, República de Panamá</li>
+                    <li><a href="https://wa.me/50765461527" class="hover:text-white transition">+507 6546-1527</a></li>
+                    <li><a href="mailto:info@aizprua.com" class="hover:text-white transition">info@aizprua.com</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-3 uppercase tracking-wider">Legal</h4>
+                <ul class="space-y-2">
+                    <li><a href="/privacidad" class="hover:text-white transition">Política de Privacidad</a></li>
+                    <li><a href="/terminos" class="hover:text-white transition">Términos de Uso</a></li>
+                    <li><a href="/blog" class="hover:text-white transition">Blog Corporativo</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-slate-800 text-center text-[11px] text-slate-500">
+            © 2026–2027 Aizprua S.E. · Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <script>
+        const MONTHS_2027 = [
+            {
+                id: 'ene', num: 1, name: 'Enero', highlight: true,
+                items: [
+                    {
+                        id: 'ene-tasa', date: '2027-01-15', dateLabel: '15 de enero', entity: 'dgi', perfil: ['sa_jul_dic'],
+                        title: 'Tasa Única Anual (Sociedades inscritas julio–diciembre)',
+                        detail: 'Obligatoria para mantener vigente tu S.A. o Fundación inscrita en el segundo semestre.',
+                        docs: 'RUC y DV de la sociedad, boleta en e-Tax 2.0.',
+                        risk: 'Recargo por mora y eventual suspensión de derechos corporativos en Registro Público.',
+                        tool: { label: 'Validar RUC y DV', url: '/ruc' }
+                    },
+                    {
+                        id: 'ene-itbms', date: '2027-01-15', dateLabel: '15 de enero', entity: 'dgi', perfil: ['natural', 'sa_jul_dic', 'sa_ene_jun'],
+                        title: 'ITBMS de diciembre 2026 (Form. 430/431)',
+                        detail: 'Declaración y pago del último período mensual de 2026.',
+                        docs: 'Facturación electrónica emitida y recibida de diciembre.',
+                        risk: 'Multa e intereses desde el día 16.',
+                        tool: { label: 'Simular Resultados', url: '/simulador-estado-resultados' }
+                    },
+                    {
+                        id: 'ene-sipe', date: '2027-01-20', dateLabel: '20 / 31 de enero', entity: 'css', perfil: ['natural', 'sa_jul_dic', 'sa_ene_jun'],
+                        title: 'Planilla SIPE de diciembre y cuota CSS',
+                        detail: 'Presentar planilla SIPE de diciembre hasta el 20 de enero y pagar hasta el 31.',
+                        docs: 'Nómina de diciembre y tercera partida de décimo.',
+                        risk: 'Recargos en CSS y bloqueo de Paz y Salvo patronal.',
+                        tool: { label: 'Calculadora Nómina', url: '/calculadora-nomina' }
+                    },
+                    {
+                        id: 'ene-mun', date: '2027-01-31', dateLabel: 'Según municipio', entity: 'municipio', perfil: ['natural', 'sa_jul_dic', 'sa_ene_jun'],
+                        title: 'Revisión de Anualidad y Declaración Municipal',
+                        detail: 'Verifica los plazos y posibles descuentos vigentes en tu municipio específico.',
+                        docs: 'Aviso de Operación y estado de cuenta municipal.',
+                        risk: 'Pérdida de descuentos locales o recargos municipales.',
+                        tool: null
+                    }
+                ]
+            },
+            {
+                id: 'feb', num: 2, name: 'Febrero', highlight: false,
+                items: [
+                    {
+                        id: 'feb-prep', date: '2027-02-28', dateLabel: 'Todo el mes', entity: 'prep', perfil: ['natural', 'sa_jul_dic', 'sa_ene_jun'],
+                        title: 'Preparación de Declaración de Renta 2026',
+                        detail: 'Conciliación de ingresos facturados, gastos deducibles y estados financieros.',
+                        docs: 'Balance general, estado de resultados, facturas de compra con RUC/DV válido.',
+                        risk: 'Presentar de afán en marzo aumenta errores y riesgo de auditoría.',
+                        tool: { label: 'Estado de Resultados', url: '/simulador-estado-resultados' }
+                    }
+                ]
+            },
+            {
+                id: 'mar', num: 3, name: 'Marzo', highlight: true,
+                items: [
+                    {
+                        id: 'mar-nat', date: '2027-03-15', dateLabel: '15 de marzo', entity: 'dgi', perfil: ['natural'],
+                        title: 'Declaración de Renta Persona Natural (Período 2026)',
+                        detail: 'Fecha límite para personas naturales con Aviso de Operación o actividad comercial, incluso sin ingresos.',
+                        docs: 'Ingresos, gastos deducibles y retenciones.',
+                        risk: 'Multa por omisión de B/.100 y problemas para obtener Paz y Salvo.',
+                        tool: { label: 'Validar RUC', url: '/ruc' }
+                    },
+                    {
+                        id: 'mar-jur', date: '2027-03-31', dateLabel: '31 de marzo', entity: 'dgi', perfil: ['sa_jul_dic', 'sa_ene_jun'],
+                        title: 'Declaración de Renta Persona Jurídica e Impuesto de Aviso de Operación',
+                        detail: 'Vencimiento ordinario para sociedades e Impuesto de Aviso de Operación (incluso sin operaciones).',
+                        docs: 'Estados financieros auditados/certificados según categoría y RUC activo.',
+                        risk: 'Multa por omisión de B/.500 para personas jurídicas más recargos.',
+                        tool: { label: 'Test Anti-Multas', url: '/test-interactivo' }
+                    }
+                ]
+            },
+            {
+                id: 'abr', num: 4, name: 'Abril', highlight: true,
+                items: [
+                    {
+                        id: 'abr-decimo', date: '2027-04-15', dateLabel: '15 de abril', entity: 'css', perfil: ['natural', 'sa_jul_dic', 'sa_ene_jun'],
+                        title: 'Primera partida del Décimo Tercer Mes',
+                        detail: 'Pago obligatorio a colaboradores (cubre del 16 de diciembre al 15 de abril).',
+                        docs: 'Cálculo de planilla ordinaria y deducción 7.25% CSS.',
+                        risk: 'Sanciones ante MITRADEL y reclamos laborales.',
+                        tool: { label: 'Calculadora Nómina', url: '/calculadora-nomina' }
+                    },
+                    {
+                        id: 'abr-prorroga-nat', date: '2027-04-15', dateLabel: '15 de abril', entity: 'dgi', perfil: ['natural'],
+                        title: 'Fecha límite de prórroga Persona Natural',
+                        detail: 'Solo prórroga de presentación (si fue solicitada a tiempo); el pago venció el 15 de marzo.',
+                        docs: 'Constancia de prórroga aprobada en e-Tax 2.0.',
+                        risk: 'Multa e intereses si no se presentó dentro de la prórroga.',
+                        tool: null
+                    },
+                    {
+                        id: 'abr-prorroga-jur', date: '2027-04-30', dateLabel: '30 de abril', entity: 'dgi', perfil: ['sa_jul_dic', 'sa_ene_jun'],
+                        title: 'Fecha límite de prórroga Persona Jurídica',
+                        detail: 'Solo prórroga de presentación de Renta Jurídica; el pago del impuesto venció en marzo.',
+                        docs: 'Constancia de prórroga y estados financieros cerrados.',
+                        risk: 'Multa de B/.500 por presentación tardía.',
+                        tool: null
+                    }
+                ]
+            },
+            {
+                id: 'may', num: 5, name: 'Mayo', highlight: false,
+                items: [
+                    {
+                        id: 'may-css', date: '2027-05-31', dateLabel: 'Todo el mes', entity: 'prep', perfil: ['natural', 'sa_jul_dic', 'sa_ene_jun'],
+                        title: 'Auditoría interna de planillas CSS y contratos',
+                        detail: 'Revisión preventiva de expedientes laborales, contratos vigentes y cuotas SIPE.',
+                        docs: 'Contratos firmados, recibos de pago y fichas SIPE.',
+                        risk: 'Contingencias ante inspecciones de CSS o MITRADEL.',
+                        tool: { label: 'Calculadora Liquidación', url: '/calculadora-liquidacion' }
+                    }
+                ]
+            },
+            {
+                id: 'jun', num: 6, name: 'Junio', highlight: true,
+                items: [
+                    {
+                        id: 'jun-est', date: '2027-06-30', dateLabel: '30 de junio', entity: 'dgi', perfil: ['natural', 'sa_jul_dic', 'sa_ene_jun'],
+                        title: 'Primera cuota de Impuesto Estimado (DGI)',
+                        detail: 'Primer pago adelantado del impuesto estimado calculado en la Declaración de Renta.',
+                        docs: 'Boleta de pago en e-Tax 2.0.',
+                        risk: 'Intereses moratorios y afectación del Paz y Salvo.',
+                        tool: null
+                    }
+                ]
+            },
+            {
+                id: 'jul', num: 7, name: 'Julio', highlight: true,
+                items: [
+                    {
+                        id: 'jul-tasa', date: '2027-07-15', dateLabel: '15 de julio', entity: 'dgi', perfil: ['sa_ene_jun'],
+                        title: 'Tasa Única Anual (Sociedades inscritas enero–junio)',
+                        detail: 'Pago anual obligatorio para mantener vigente tu S.A. o Fundación inscrita en el primer semestre.',
+                        docs: 'RUC y DV de la sociedad.',
+                        risk: 'Recargo por mora y bloqueo de Paz y Salvo.',
+                        tool: { label: 'Validar RUC y DV', url: '/ruc' }
+                    }
+                ]
+            },
+            {
+                id: 'ago', num: 8, name: 'Agosto', highlight: true,
+                items: [
+                    {
+                        id: 'ago-decimo', date: '2027-08-15', dateLabel: '15 de agosto', entity: 'css', perfil: ['natural', 'sa_jul_dic', 'sa_ene_jun'],
+                        title: 'Segunda partida del Décimo Tercer Mes',
+                        detail: 'Pago obligatorio a colaboradores correspondiente al segundo cuatrimestre (16 abril – 15 agosto).',
+                        docs: 'Registro de salarios ordinarios, horas extra y comisiones del período.',
+                        risk: 'Multas MITRADEL y conflictos laborales.',
+                        tool: { label: 'Calculadora Nómina', url: '/calculadora-nomina' }
+                    }
+                ]
+            },
+            {
+                id: 'sep', num: 9, name: 'Septiembre', highlight: true,
+                items: [
+                    {
+                        id: 'sep-est', date: '2027-09-30', dateLabel: '30 de septiembre', entity: 'dgi', perfil: ['natural', 'sa_jul_dic', 'sa_ene_jun'],
+                        title: 'Segunda cuota de Impuesto Estimado (DGI)',
+                        detail: 'Segundo pago del impuesto estimado ante la DGI.',
+                        docs: 'Boleta de pago en e-Tax 2.0.',
+                        risk: 'Recargos e intereses acumulados.',
+                        tool: null
+                    }
+                ]
+            },
+            {
+                id: 'oct', num: 10, name: 'Octubre', highlight: false,
+                items: [
+                    {
+                        id: 'oct-prep', date: '2027-10-31', dateLabel: 'Todo el mes', entity: 'prep', perfil: ['natural', 'sa_jul_dic', 'sa_ene_jun'],
+                        title: 'Verificación de cumplimiento CSS y DGI',
+                        detail: 'Revisión trimestral de omisos, cuentas por pagar tributarias y estado de cuenta e-Tax 2.0.',
+                        docs: 'Estado de cuenta e-Tax 2.0 y SIPE.',
+                        risk: 'Acumulación de omisos sin detectar hasta fin de año.',
+                        tool: { label: 'Test Anti-Multas', url: '/test-interactivo' }
+                    }
+                ]
+            },
+            {
+                id: 'nov', num: 11, name: 'Noviembre', highlight: false,
+                items: [
+                    {
+                        id: 'nov-prep', date: '2027-11-30', dateLabel: 'Todo el mes', entity: 'prep', perfil: ['natural', 'sa_jul_dic', 'sa_ene_jun'],
+                        title: 'Pre-cierre fiscal y organización de comprobantes',
+                        detail: 'Revisa facturas de gastos, RUC/DV de proveedores y proyección de utilidades antes de diciembre.',
+                        docs: 'Facturas electrónicas de proveedores y conciliaciones bancarias.',
+                        risk: 'Gastos no deducibles por errores en comprobantes.',
+                        tool: { label: 'Validar RUC y DV', url: '/ruc' }
+                    }
+                ]
+            },
+            {
+                id: 'dic', num: 12, name: 'Diciembre', highlight: true,
+                items: [
+                    {
+                        id: 'dic-decimo', date: '2027-12-15', dateLabel: '15 de diciembre', entity: 'css', perfil: ['natural', 'sa_jul_dic', 'sa_ene_jun'],
+                        title: 'Tercera partida del Décimo Tercer Mes',
+                        detail: 'Pago obligatorio del tercer cuatrimestre (16 agosto – 15 diciembre).',
+                        docs: 'Nómina del período y retención CSS 7.25%.',
+                        risk: 'Incumplimiento laboral ante MITRADEL.',
+                        tool: { label: 'Calculadora Nómina', url: '/calculadora-nomina' }
+                    },
+                    {
+                        id: 'dic-est', date: '2027-12-31', dateLabel: '31 de diciembre', entity: 'dgi', perfil: ['natural', 'sa_jul_dic', 'sa_ene_jun'],
+                        title: 'Tercera cuota de Impuesto Estimado y Cierre Fiscal',
+                        detail: 'Última cuota del estimado y corte contable del ejercicio fiscal 2027.',
+                        docs: 'Conciliación completa de facturación, compras e inventarios.',
+                        risk: 'Recargos DGI y descuadre contable para la Renta.',
+                        tool: { label: 'Estado de Resultados', url: '/simulador-estado-resultados' }
+                    }
+                ]
+            }
+        ];
+
+        const STORAGE_KEY = 'aizprua_cal_2027_checks';
+        let checkedIds = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+        function toggleCheck(id) {
+            if (checkedIds.includes(id)) {
+                checkedIds = checkedIds.filter(x => x !== id);
+            } else {
+                checkedIds.push(id);
+            }
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedIds));
+            renderCalendar();
+        }
+
+        function gcalUrl(title, dateStr, detail) {
+            const d = dateStr.replace(/-/g, '');
+            return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Aizprua S.E. · ' + title)}&dates=${d}/${d}&details=${encodeURIComponent(detail + ' — https://aizprua.com/calendario-fiscal')}`;
+        }
+
+        function entityBadge(entity) {
+            if (entity === 'dgi') return '<span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-rose-100 text-rose-700">DGI</span>';
+            if (entity === 'css') return '<span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-blue-100 text-brand-blue">CSS / MITRADEL</span>';
+            if (entity === 'municipio') return '<span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-emerald-100 text-emerald-700">Municipio</span>';
+            return '<span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-slate-100 text-slate-700">Preparación</span>';
+        }
+
+        function updateCountdown() {
+            const now = new Date();
+            const allDeadlines = [];
+            MONTHS_2027.forEach(m => m.items.forEach(it => allDeadlines.push(it)));
+            allDeadlines.sort((a, b) => a.date.localeCompare(b.date));
+
+            const upcoming = allDeadlines.find(it => new Date(it.date + 'T23:59:59') >= now) || allDeadlines[0];
+            const target = new Date(upcoming.date + 'T00:00:00');
+            const diffDays = Math.max(0, Math.ceil((target - now) / (1000 * 60 * 60 * 24)));
+
+            document.getElementById('countdownBadge').textContent = diffDays === 0 ? 'Vence hoy' : `Faltan ${diffDays} días (${upcoming.dateLabel})`;
+            document.getElementById('nextDeadlineTitle').textContent = upcoming.title;
+            document.getElementById('nextDeadlineDesc').textContent = upcoming.detail;
+            document.getElementById('nextCalendarBtn').onclick = () => window.open(gcalUrl(upcoming.title, upcoming.date, upcoming.detail), '_blank');
+        }
+
+        function renderCalendar() {
+            const perfil = document.getElementById('filterPerfil').value;
+            const entidad = document.getElementById('filterEntidad').value;
+            const query = document.getElementById('searchCal').value.toLowerCase().trim();
+            const grid = document.getElementById('calendarGrid');
+
+            let visibleItems = 0;
+            let completedVisible = 0;
+            let html = '';
+
+            MONTHS_2027.forEach(month => {
+                const filtered = month.items.filter(it => {
+                    const matchPerfil = perfil === 'all' || it.perfil.includes(perfil);
+                    const matchEnt = entidad === 'all' || it.entity === entidad;
+                    const matchQuery = !query || month.name.toLowerCase().includes(query) || it.title.toLowerCase().includes(query) || it.detail.toLowerCase().includes(query);
+                    return matchPerfil && matchEnt && matchQuery;
+                });
+
+                if (filtered.length === 0) return;
+
+                html += `
+                <article class="bg-white rounded-3xl border ${month.highlight ? 'border-brand-blue/30' : 'border-slate-200'} p-6 shadow-xs flex flex-col justify-between space-y-4">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-xl ${month.highlight ? 'bg-brand-blue text-white' : 'bg-slate-100 text-slate-700'} text-xs font-black flex items-center justify-center">${month.num}</span>
+                                <h3 class="text-lg font-black text-slate-900">${month.name} 2027</h3>
+                            </div>
+                            ${month.highlight ? '<span class="text-[10px] font-black uppercase text-brand-orange bg-brand-orange/10 px-2.5 py-0.5 rounded-full">Mes clave</span>' : ''}
+                        </div>
+
+                        <div class="space-y-3">
+                            ${filtered.map(it => {
+                                visibleItems++;
+                                const done = checkedIds.includes(it.id);
+                                if (done) completedVisible++;
+                                return `
+                                <div class="rounded-2xl border ${done ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-slate-50/60'} p-3.5 space-y-2">
+                                    <div class="flex items-start justify-between gap-2">
+                                        <label class="flex items-start gap-2.5 cursor-pointer flex-1">
+                                            <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleCheck('${it.id}')"
+                                                class="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+                                            <span class="text-xs font-extrabold ${done ? 'line-through text-slate-400' : 'text-slate-900'} leading-snug">${it.title}</span>
+                                        </label>
+                                        ${entityBadge(it.entity)}
+                                    </div>
+                                    <div class="text-[11px] font-bold text-slate-500 pl-6">Fecha: ${it.dateLabel}</div>
+                                    <p class="text-xs text-slate-600 pl-6 leading-relaxed">${it.detail}</p>
+                                    <details class="pl-6">
+                                        <summary class="text-[11px] font-bold text-brand-blue cursor-pointer hover:underline">Ver requisitos, riesgo y enlaces</summary>
+                                        <div class="mt-2 space-y-1.5 text-[11px] text-slate-600 bg-white p-2.5 rounded-xl border border-slate-200">
+                                            <p><strong>Qué necesitas:</strong> ${it.docs}</p>
+                                            <p><strong>Si te atrasas:</strong> ${it.risk}</p>
+                                            <div class="pt-1 flex flex-wrap gap-3">
+                                                <a href="${gcalUrl(it.title, it.date, it.detail)}" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-orange hover:underline inline-flex items-center gap-1">
+                                                    <span>+ Google Calendar</span>
+                                                </a>
+                                                ${it.tool ? `<a href="${it.tool.url}" class="font-bold text-brand-blue hover:underline">${it.tool.label}</a>` : ''}
+                                            </div>
+                                        </div>
+                                    </details>
+                                </div>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                </article>`;
+            });
+
+            grid.innerHTML = html || '<div class="col-span-full text-center py-12 bg-white rounded-3xl border border-slate-200 text-sm text-slate-500">No hay obligaciones para ese filtro.</div>';
+
+            const pct = visibleItems > 0 ? Math.round((completedVisible / visibleItems) * 100) : 0;
+            document.getElementById('progressSummary').textContent = `${completedVisible} de ${visibleItems} completados (${pct}%)`;
+            document.getElementById('annualProgressBar').style.width = pct + '%';
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        async function submitAlertForm(e) {
+            e.preventDefault();
+            const btn = document.getElementById('alertSubmitBtn');
+            const fb = document.getElementById('alertFeedback');
+            const payload = {
+                name: document.getElementById('leadName').value.trim(),
+                phone: document.getElementById('leadPhone').value.trim(),
+                email: document.getElementById('leadEmail').value.trim(),
+                perfil: document.getElementById('leadPerfil').value
+            };
+            btn.disabled = true;
+            try {
+                const res = await fetch('/api/calendario-alerta', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                fb.textContent = data.message || 'Listo. Tus recordatorios del Calendario Fiscal 2027 han quedado registrados.';
+                fb.classList.remove('hidden');
+                if (typeof gtag === 'function') {
+                    gtag('event', 'calendario_alerta_registro', { event_category: 'calendario_fiscal', event_label: payload.perfil });
+                }
+                document.getElementById('alertForm').reset();
+            } catch (err) {
+                fb.textContent = 'Registro recibido. También puedes confirmar por WhatsApp al +507 6546-1527.';
+                fb.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            const doc = document.documentElement;
+            const scrolled = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100;
+            const bar = document.getElementById('progress-bar');
+            if (bar) bar.style.width = Math.min(100, Math.max(0, scrolled)) + '%';
+        });
+
+        updateCountdown();
+        renderCalendar();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
