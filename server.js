@@ -1088,9 +1088,8 @@ app.get('/el-calendario.html', (req, res) => {
   res.redirect(301, '/el-calendario' + query);
 });
 
-const CALENDARIO_SHEET_WEBHOOK = 'https://script.google.com/macros/s/AKfycbwWvEs1skfTZZoqFdVZQgALnLqJrI-gW5C56FFKXvjLPfLwJoHo9UsbJtxsrf1iwF50Cw/exec';
 const calendarioAlertLeads = [];
-app.post('/api/calendario-alerta', async (req, res) => {
+app.post('/api/calendario-alerta', (req, res) => {
   const { name, phone, email, perfil, origen } = req.body || {};
   if (!name || !email) {
     return res.status(400).json({ ok: false, message: 'Nombre y correo son obligatorios.' });
@@ -1099,23 +1098,6 @@ app.post('/api/calendario-alerta', async (req, res) => {
   calendarioAlertLeads.unshift(lead);
   if (calendarioAlertLeads.length > 200) calendarioAlertLeads.pop();
   console.log('[CALENDARIO_ALERTA]', JSON.stringify(lead));
-
-  try {
-    await fetch(CALENDARIO_SHEET_WEBHOOK, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        tipo: 'calendario',
-        nombre: name,
-        email: email,
-        telefono: phone || '',
-        perfil: perfil || '',
-        origen: lead.origen
-      })
-    });
-  } catch (err) {
-    console.warn('[CALENDARIO_WEBHOOK_WARN]', err.message);
-  }
 
   res.json({ ok: true, message: 'Listo. Quedaste registrado para recibir recordatorios antes de cada fecha clave.' });
 });

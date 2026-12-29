@@ -565,19 +565,39 @@
             };
             btn.disabled = true;
             try {
+                fetch('https://script.google.com/macros/s/AKfycbwWvEs1skfTZZoqFdVZQgALnLqJrI-gW5C56FFKXvjLPfLwJoHo9UsbJtxsrf1iwF50Cw/exec', {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        tipo: 'calendario',
+                        nombre: payload.name,
+                        email: payload.email,
+                        telefono: payload.phone,
+                        perfil: payload.perfil,
+                        origen: 'El Calendario 2027'
+                    })
+                }).catch(function() {});
+
                 const res = await fetch('/api/calendario-alerta', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
                 });
                 const data = await res.json();
-                const icsUrl = `/api/calendario.ics?perfil=${encodeURIComponent(payload.perfil)}`;
+                const icsPath = `/api/calendario.ics?perfil=${encodeURIComponent(payload.perfil)}`;
+                const gcalSubUrl = `https://calendar.google.com/calendar/r?cid=${encodeURIComponent('webcal://aizprua.com' + icsPath)}`;
                 fb.innerHTML = `
-                    <p class="mb-2">${data.message || 'Listo. Recordatorios activados.'}</p>
-                    <a href="${icsUrl}" download="calendario-fiscal-panama-2027.ics"
+                    <p class="mb-2.5">${data.message || 'Listo. Recordatorios activados.'}</p>
+                    <a href="${gcalSubUrl}" target="_blank" rel="noopener noreferrer"
                         class="inline-flex items-center justify-center w-full gap-2 bg-brand-blue hover:bg-brand-blue-dark text-white font-bold text-xs px-4 py-2.5 rounded-xl transition">
-                        <span>Agregar todo 2027 a Google Calendar (.ics)</span>
-                    </a>`;
+                        <span>Agregar todo 2027 a Google Calendar (1 clic)</span>
+                    </a>
+                    <div class="mt-2 text-center">
+                        <a href="${icsPath}" download="calendario-fiscal-panama-2027.ics" class="text-[11px] font-semibold text-slate-500 hover:text-brand-blue underline">
+                            ¿Usas iPhone o Outlook? Descargar archivo .ics
+                        </a>
+                    </div>`;
                 fb.classList.remove('hidden');
                 if (typeof gtag === 'function') {
                     gtag('event', 'calendario_alerta_registro', { event_category: 'el_calendario', event_label: payload.perfil });
