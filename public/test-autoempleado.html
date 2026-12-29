@@ -953,6 +953,20 @@
             leadData.email = document.getElementById('lead-email').value.trim();
             leadData.phone = document.getElementById('lead-phone').value.trim();
 
+            fetch('https://script.google.com/macros/s/AKfycbwWvEs1skfTZZoqFdVZQgALnLqJrI-gW5C56FFKXvjLPfLwJoHo9UsbJtxsrf1iwF50Cw/exec', {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    tipo: 'test_autoempleado',
+                    nombre: leadData.name,
+                    empresa: leadData.company,
+                    email: leadData.email,
+                    telefono: leadData.phone,
+                    origen: 'test-autoempleado'
+                })
+            }).catch(function() {});
+
             calculateAndShowResults();
         }
 

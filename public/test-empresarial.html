@@ -219,6 +219,18 @@
                 localStorage.setItem('aizprua_lead_email', email);
             } catch(e){}
 
+            fetch('https://script.google.com/macros/s/AKfycbwWvEs1skfTZZoqFdVZQgALnLqJrI-gW5C56FFKXvjLPfLwJoHo9UsbJtxsrf1iwF50Cw/exec', {
+                method: 'POST',
+                mode: 'no-cors',
+                keepalive: true,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    tipo: 'test_empresarial',
+                    email: email,
+                    origen: 'test-empresarial'
+                })
+            }).catch(function() {});
+
             // Redirección inmediata a la Página de Gracias + Oferta Tripwire
             setTimeout(() => {
                 window.location.href = '/gracias-test';
