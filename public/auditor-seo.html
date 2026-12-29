@@ -125,7 +125,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
 
     <style>
         body {
@@ -1064,6 +1063,57 @@
             }).filter((item) => item.label);
         }
 
+        async function readZipCsvs(buffer) {
+            const bytes = new Uint8Array(buffer);
+            const view = new DataView(buffer);
+            const decoder = new TextDecoder('utf-8');
+            let eocd = -1;
+            for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+                if (view.getUint32(i, true) === 0x06054b50) {
+                    eocd = i;
+                    break;
+                }
+            }
+            if (eocd === -1) {
+                throw new Error('El archivo ZIP no es válido o está dañado.');
+            }
+            const totalEntries = view.getUint16(eocd + 10, true);
+            let ptr = view.getUint32(eocd + 16, true);
+            const result = {};
+
+            for (let n = 0; n < totalEntries; n++) {
+                if (view.getUint32(ptr, true) !== 0x02014b50) break;
+                const method = view.getUint16(ptr + 10, true);
+                const compSize = view.getUint32(ptr + 20, true);
+                const nameLen = view.getUint16(ptr + 28, true);
+                const extraLen = view.getUint16(ptr + 30, true);
+                const commentLen = view.getUint16(ptr + 32, true);
+                const localOffset = view.getUint32(ptr + 42, true);
+                const name = decoder.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
+                ptr += 46 + nameLen + extraLen + commentLen;
+
+                if (!name.toLowerCase().endsWith('.csv') || name.endsWith('/')) continue;
+                if (view.getUint32(localOffset, true) !== 0x04034b50) continue;
+
+                const lNameLen = view.getUint16(localOffset + 26, true);
+                const lExtraLen = view.getUint16(localOffset + 28, true);
+                const dataStart = localOffset + 30 + lNameLen + lExtraLen;
+                const compSlice = bytes.subarray(dataStart, dataStart + compSize);
+
+                if (method === 0) {
+                    result[name] = decoder.decode(compSlice);
+                } else if (method === 8) {
+                    if (typeof DecompressionStream === 'undefined') {
+                        throw new Error('Tu navegador no soporta descompresión nativa. Sube los archivos .csv sueltos.');
+                    }
+                    const ds = new DecompressionStream('deflate-raw');
+                    const stream = new Blob([compSlice]).stream().pipeThrough(ds);
+                    result[name] = await new Response(stream).text();
+                }
+            }
+            return result;
+        }
+
         async function handleGscFiles(fileList) {
             if (!fileList || fileList.length === 0) return;
             const statusEl = document.getElementById('gscFileStatus');
@@ -1074,15 +1124,8 @@
                 for (const file of Array.from(fileList)) {
                     const lower = file.name.toLowerCase();
                     if (lower.endsWith('.zip')) {
-                        if (typeof JSZip === 'undefined') {
-                            throw new Error('No se cargó el lector ZIP. Recarga la página e intenta de nuevo.');
-                        }
-                        const zip = await JSZip.loadAsync(file);
-                        for (const entryName of Object.keys(zip.files)) {
-                            if (entryName.toLowerCase().endsWith('.csv') && !zip.files[entryName].dir) {
-                                csvTexts[entryName] = await zip.files[entryName].async('string');
-                            }
-                        }
+                        const extracted = await readZipCsvs(await file.arrayBuffer());
+                        Object.assign(csvTexts, extracted);
                     } else if (lower.endsWith('.csv')) {
                         csvTexts[file.name] = await file.text();
                     }
