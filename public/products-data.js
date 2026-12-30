@@ -873,6 +873,58 @@ const AIZPRUA_PRODUCTS = [
         "featuredInHome": false
     },
     {
+        "id": "manual-ley-23-ssnf",
+        "sku": "MANUAL-SSNF-23",
+        "crmCategory": "Blindaje Legal",
+        "cost": 0,
+        "stock": 999,
+        "title": "Manual de cumplimiento Ley 23 de 2015",
+        "category": "blindaje",
+        "categoryLabel": "Cumplimiento & SSNF",
+        "delivery": "digital",
+        "price": 450,
+        "priceLabelTop": "Inversión desde",
+        "priceDisplay": "$450.00",
+        "deliveryNoticeCustom": "Según tamaño y riesgo",
+        "deliveryIconCustom": "sliders-horizontal",
+        "currency": "USD",
+        "badgeLeft": {
+            "text": "Ley 23 / SSNF",
+            "class": "bg-brand-blue text-white"
+        },
+        "badgeRight": {
+            "text": "Plan a Medida",
+            "class": "bg-brand-orange text-white"
+        },
+        "image": null,
+        "isCustomShowcase": true,
+        "customIcon": "shield-check",
+        "customTitle": "Manual Ley 23 & SSNF",
+        "customSubtitle": "UAF · KYC · Matriz Excel",
+        "alt": "Manual de Cumplimiento Ley 23 de 2015 y SSNF",
+        "description": "¿Tu empresa realiza actividades supervisadas por la SSNF? Evita improvisar ante inspecciones o bancos con estructura documental alineada a Ley 23, Ley 124 y UAF.",
+        "bullets": [
+            "<strong>Manual maestro editable:</strong> Estructura documental alineada a Ley 23 de 2015, Ley 124 de 2020 y directrices UAF.",
+            "<strong>Formularios KYC y debida diligencia:</strong> Formatos de cliente, declaración PEP y Beneficiario Final listos para implementar.",
+            "<strong>Matriz de riesgo y señales de alerta:</strong> Matriz automatizada en Excel y guía práctica por sector supervisado."
+        ],
+        "buyButton": {
+            "text": "Evaluar mi empresa ahora",
+            "onClick": "openSsnfModal()",
+            "icon": "clipboard-check",
+            "class": "bg-brand-blue hover:bg-brand-blue-dark text-white",
+            "isHotmart": false
+        },
+        "detailButton": {
+            "text": "Responde 4 preguntas breves para asignar tu plan",
+            "isStaticBadge": true,
+            "icon": "clock",
+            "iconClass": "text-brand-orange"
+        },
+        "keywords": "manual cumplimiento ley 23 2015 ley 124 2020 ssnf uaf kyc pep beneficiario final matriz riesgo senales alerta sujeto obligado",
+        "featuredInHome": false
+    },
+    {
         "id": "test-auditoria",
         "sku": "TEST-AUDIT",
         "crmCategory": "Diagnóstico Gratis",
@@ -1300,14 +1352,19 @@ function renderShopProducts(containerId = "products-grid") {
             `;
         } else {
             const oldPriceHTML = product.priceOld ? `<span class="text-[11px] text-slate-400 line-through leading-none">${product.priceOld}</span>` : "";
-            const deliveryNotice = product.delivery === "physical" ? "Envíos en Panamá" : "Descarga inmediata";
-            const deliveryIcon = product.delivery === "physical" ? "truck" : "download";
+            const topLabelHTML = product.priceLabelTop ? `<span class="text-[11px] text-slate-500 font-bold leading-none">${product.priceLabelTop}</span>` : "";
+            const suffixHTML = product.priceSuffix ? `<span class="text-[11px] font-bold text-slate-500 ml-1">${product.priceSuffix}</span>` : "";
+            const deliveryNotice = product.deliveryNoticeCustom || (product.delivery === "physical" ? "Envíos en Panamá" : "Descarga inmediata");
+            const deliveryIcon = product.deliveryIconCustom || (product.delivery === "physical" ? "truck" : "download");
 
             priceAreaHTML = `
                 <div class="flex items-end justify-between min-h-[3rem]">
                     <div class="flex flex-col">
-                        ${oldPriceHTML}
-                        <span class="text-2xl font-black text-slate-900 tracking-tight leading-tight">${product.priceDisplay}</span>
+                        ${oldPriceHTML}${topLabelHTML}
+                        <div class="flex items-baseline">
+                            <span class="text-2xl font-black text-slate-900 tracking-tight leading-tight">${product.priceDisplay}</span>
+                            ${suffixHTML}
+                        </div>
                     </div>
                     <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 pb-0.5">
                         <i data-lucide="${deliveryIcon}" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
@@ -1353,7 +1410,16 @@ function renderShopProducts(containerId = "products-grid") {
             buyTextIdAttr = `id="${textId}"`;
         }
 
-        if (product.price > 0) {
+        if (product.buyButton && product.buyButton.onClick) {
+            // Acción personalizada (ej. modal de evaluación SSNF)
+            mainButtonHTML = `
+                <button type="button" ${buyBtnIdAttr}onclick="${product.buyButton.onClick}"
+                    class="w-full inline-flex items-center justify-center gap-2 py-3 ${product.buyButton.class || 'bg-brand-blue hover:bg-brand-blue-dark text-white'} rounded-xl text-xs sm:text-sm font-bold transition shadow hover:shadow-md cursor-pointer">
+                    <i data-lucide="${product.buyButton.icon || 'clipboard-check'}" class="w-4 h-4 shrink-0"></i>
+                    <span>${product.buyButton.text}</span>
+                </button>
+            `;
+        } else if (product.price > 0) {
             // Producto comercial: Añadir al Carrito con Panel Deslizante
             mainButtonHTML = `
                 <button type="button" ${buyBtnIdAttr}onclick="addToCart('${product.id}')"
